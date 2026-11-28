@@ -59,6 +59,8 @@ The bot reads its starter bank from `data/question_bank.json` and automatically 
 
 When a learner has 16 or fewer unanswered questions left, the bot warns them and messages the owner to request a new batch. Ask Codex in this chat to prepare the next batch from the Telegram materials and add it as a new JSON file in `data/batches`. If the bot and Codex are using this same local project folder, it will pick up the saved file automatically. If the file is committed remotely instead, first sync it to this laptop (for example, with `git pull`); the running bot will then load it on the next Telegram update. New questions must use IDs not already present in the bank. Automatic AI drafting inside the bot requires an API key with separate usage billing; ordinary quiz delivery does not.
 
+For the saved step-by-step procedure, see [Generate the next question batch](docs/GENERATE_QUESTION_BATCH.md).
+
 ## GitHub
 
 Keep the source as a standalone repository. Do not commit the original PDFs, .env, or SQLite progress database. A private repository is recommended because the question bank includes its answer key.

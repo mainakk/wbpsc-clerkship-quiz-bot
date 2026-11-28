@@ -3,6 +3,7 @@
 !.env.example
 __pycache__/
 *.py[cod]
+.venv/
 data/bot_state.sqlite3
 data/bot_state.sqlite3-*
 logs/
