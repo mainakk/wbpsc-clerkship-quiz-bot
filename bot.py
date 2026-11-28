@@ -32,6 +32,7 @@ load_dotenv(ROOT / ".env")
 TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
 ADMIN_ID = os.getenv("ADMIN_TELEGRAM_ID", "").strip()
 BANK_PATH = Path(os.getenv("QUESTION_BANK_PATH", str(ROOT / "data" / "question_bank.json")))
+BATCH_DIR = Path(os.getenv("QUESTION_BATCH_DIR", str(ROOT / "data" / "batches")))
 DB_PATH = Path(os.getenv("BOT_DB_PATH", str(ROOT / "data" / "bot_state.sqlite3")))
 API_ROOT = f"https://api.telegram.org/bot{TOKEN}"
 POLL_SECONDS = 25
@@ -99,12 +100,38 @@ def load_bank(path: Path) -> tuple[list[dict[str, Any]], dict[str, dict[str, Any
     if not isinstance(questions, list) or not questions:
         raise ValueError(f"No questions found in {path}")
     by_id: dict[str, dict[str, Any]] = {}
-    for q in questions:
-        needed = ("id", "section", "topic", "prompt", "options", "answer", "explanation")
-        if any(field not in q for field in needed) or q["answer"] not in q["options"]:
-            raise ValueError(f"Invalid question record: {q!r}")
+    accepted: list[dict[str, Any]] = []
+
+    def validate(records: Any, source: Path) -> list[dict[str, Any]]:
+        if not isinstance(records, list) or not records:
+            raise ValueError(f"No questions found in {source}")
+        checked: list[dict[str, Any]] = []
+        ids: set[str] = set()
+        for q in records:
+            needed = ("id", "section", "topic", "prompt", "options", "answer", "explanation")
+            if not isinstance(q, dict) or any(field not in q for field in needed):
+                raise ValueError(f"Invalid question record in {source}: {q!r}")
+            qid = str(q["id"])
+            if qid in ids or not isinstance(q["options"], dict) or q["answer"] not in q["options"]:
+                raise ValueError(f"Invalid or duplicate question ID/options in {source}: {qid}")
+            ids.add(qid)
+            checked.append(q)
+        return checked
+
+    accepted.extend(validate(questions, path))
+    for batch_path in sorted(BATCH_DIR.glob("*.json")):
+        try:
+            batch_data = json.loads(batch_path.read_text(encoding="utf-8"))
+            batch_questions = validate(batch_data.get("questions"), batch_path)
+            batch_ids = {str(q["id"]) for q in batch_questions}
+            if batch_ids.intersection(by_id) or batch_ids.intersection(str(q["id"]) for q in accepted):
+                raise ValueError("question IDs already exist in the loaded bank")
+            accepted.extend(batch_questions)
+        except (OSError, json.JSONDecodeError, ValueError, AttributeError) as exc:
+            log.warning("Ignoring question batch %s: %s", batch_path.name, exc)
+    for q in accepted:
         by_id[str(q["id"])] = q
-    return questions, by_id
+    return accepted, by_id
 
 
 def api(method: str, payload: dict[str, Any]) -> Any:
@@ -475,6 +502,13 @@ def main() -> None:
             updates = api("getUpdates", payload) or []
             for update in updates:
                 try:
+                    previous_count = len(questions)
+                    try:
+                        questions, by_id = load_bank(BANK_PATH)
+                    except Exception:
+                        log.exception("Could not reload the question bank; keeping the last valid version.")
+                    if len(questions) != previous_count:
+                        log.info("Reloaded question bank: %d questions available.", len(questions))
                     handle_update(update, questions, by_id)
                 except Exception:
                     log.exception("Could not process update %s", update.get("update_id"))
