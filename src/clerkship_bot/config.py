@@ -34,7 +34,8 @@ class Settings:
 
     @classmethod
     def from_environment(cls, root: Path = PROJECT_ROOT) -> "Settings":
-        load_dotenv(root / ".env")
+        env_path = Path(os.getenv("BOT_ENV_FILE", str(root / ".env")))
+        load_dotenv(env_path)
         return cls(
             token=os.getenv("TELEGRAM_BOT_TOKEN", "").strip(),
             admin_id=os.getenv("ADMIN_TELEGRAM_ID", "").strip(),

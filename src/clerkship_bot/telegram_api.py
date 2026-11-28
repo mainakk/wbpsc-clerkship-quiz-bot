@@ -3,9 +3,13 @@
 from __future__ import annotations
 
 import json
+import logging
+import time
 import urllib.error
 import urllib.request
 from typing import Any
+
+log = logging.getLogger(__name__)
 
 
 class TelegramClient:
@@ -14,6 +18,7 @@ class TelegramClient:
         self.timeout = timeout
 
     def call(self, method: str, payload: dict[str, Any]) -> Any:
+        started = time.perf_counter()
         body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
         request = urllib.request.Request(
             f"{self.api_root}/{method}", data=body,
@@ -23,9 +28,14 @@ class TelegramClient:
             with urllib.request.urlopen(request, timeout=self.timeout) as response:
                 result = json.loads(response.read().decode("utf-8"))
         except urllib.error.URLError as exc:
+            elapsed_ms = (time.perf_counter() - started) * 1000
+            log.warning("telegram_api method=%s outcome=network_error duration_ms=%.1f", method, elapsed_ms)
             raise RuntimeError(f"Telegram request failed: {exc}") from exc
+        elapsed_ms = (time.perf_counter() - started) * 1000
         if not result.get("ok"):
+            log.warning("telegram_api method=%s outcome=api_error duration_ms=%.1f", method, elapsed_ms)
             raise RuntimeError(f"Telegram API error in {method}: {result}")
+        log.info("telegram_api method=%s outcome=ok duration_ms=%.1f", method, elapsed_ms)
         return result.get("result")
 
     def send_message(self, chat_id: int, text: str, markup: dict[str, Any] | None = None) -> None:

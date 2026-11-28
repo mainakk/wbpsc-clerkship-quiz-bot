@@ -25,14 +25,16 @@ class FakeTelegram:
     def __init__(self):
         self.messages: list[tuple[int, str, dict | None]] = []
         self.edits: list[tuple[int, int, dict]] = []
+        self.events: list[str] = []
 
     def send_message(self, chat_id: int, text: str, markup: dict | None = None) -> None:
         self.messages.append((chat_id, text, markup))
 
     def answer_callback(self, callback_id: str, text: str) -> None:
-        pass
+        self.events.append("answer_callback")
 
     def edit_message_reply_markup(self, chat_id: int, message_id: int, markup: dict) -> None:
+        self.events.append("edit_message_reply_markup")
         self.edits.append((chat_id, message_id, markup))
 
 
@@ -134,6 +136,7 @@ class QuizServiceTests(unittest.TestCase):
             })
 
             self.assertEqual(len(telegram.edits), 1)
+            self.assertEqual(telegram.events, ["answer_callback", "edit_message_reply_markup"])
             markup = telegram.edits[0][2]
             labels = [row[0]["text"] for row in markup["inline_keyboard"]]
             self.assertTrue(labels[1].startswith("✅ B)"))

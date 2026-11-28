@@ -465,8 +465,8 @@ class QuizBot:
                 "UPDATE session_questions SET draft=? WHERE session_id=? AND position=?",
                 (letter, session_id, position),
             )
-        self._mark_draft_answer(int(chat["id"]), message.get("message_id"), session_id, position, letter)
         self._answer_callback(callback_id, f"Draft selected: {letter}")
+        self._mark_draft_answer(int(chat["id"]), message.get("message_id"), session_id, position, letter)
 
     def submit_batch(self, chat_id: int, user_id: int, callback_id: str, session_id: int) -> None:
         with self.database.connect() as conn:

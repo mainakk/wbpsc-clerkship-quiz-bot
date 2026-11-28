@@ -75,6 +75,7 @@ Set `QUIZ_LENGTH` in `.env` to control both the practice-batch size and the numb
 
 Project instructions and durable decisions are in [AGENTS.md](AGENTS.md).
 Owner commands and admin responsibilities are in the [admin guide](docs/ADMIN_GUIDE.md).
+The repeatable staging and Telegram Desktop smoke-test procedure is in the [Telegram E2E runbook](docs/TELEGRAM_E2E.md).
 
 ## Development
 

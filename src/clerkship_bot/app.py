@@ -47,6 +47,7 @@ def main() -> None:
                 try:
                     updates = telegram.get_updates(offset, settings.poll_seconds)
                     for update in updates:
+                        update_started = time.perf_counter()
                         try:
                             try:
                                 previous_count = len(bot.catalog.questions)
@@ -66,6 +67,10 @@ def main() -> None:
                             bot.report_error(update, int(update["update_id"]), exc)
                         offset = int(update["update_id"]) + 1
                         database.offset_set(offset)
+                        log.info(
+                            "telegram_update update_id=%s outcome=processed duration_ms=%.1f",
+                            update.get("update_id"), (time.perf_counter() - update_started) * 1000,
+                        )
                 except KeyboardInterrupt:
                     log.info("Bot stopped.")
                     return
