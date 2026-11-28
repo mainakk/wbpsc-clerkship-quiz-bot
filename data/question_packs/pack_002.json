@@ -1,0 +1,3009 @@
+{
+  "title": "WBPSC Clerkship Question Pack 2",
+  "version": 2,
+  "prepared_on": "2026-11-28",
+  "question_count": 200,
+  "notes": "Paraphrased MCQs with checked answers and explanations; source filenames retained for review.",
+  "questions": [
+    {
+      "section": "English",
+      "topic": "synonym",
+      "prompt": "Choose the synonym of 'abundant'.",
+      "options": {
+        "A": "scarce",
+        "B": "plentiful",
+        "C": "fragile",
+        "D": "ancient"
+      },
+      "answer": "B",
+      "explanation": "Abundant means plentiful or available in large quantity.",
+      "source": "English_Mock_Test_Day01_Aakash_Sarkar-2.pdf",
+      "id": "Q051"
+    },
+    {
+      "section": "Arithmetic",
+      "topic": "percentage",
+      "prompt": "A number increased by 20% becomes 360. The original number was:",
+      "options": {
+        "A": "280",
+        "B": "300",
+        "C": "320",
+        "D": "340"
+      },
+      "answer": "B",
+      "explanation": "Original = 360/1.20 = 300.",
+      "source": "FOCUS_WBCS_Advanced_Arithmetic_Mock_Test_Set01.pdf",
+      "id": "Q052"
+    },
+    {
+      "section": "General Studies",
+      "topic": "history",
+      "prompt": "Who was the first President of India?",
+      "options": {
+        "A": "Dr Rajendra Prasad",
+        "B": "Jawaharlal Nehru",
+        "C": "S Radhakrishnan",
+        "D": "Zakir Husain"
+      },
+      "answer": "A",
+      "explanation": "Dr Rajendra Prasad was India's first President.",
+      "source": "1000_OneLiners_Part1_Q1-500_FocusWBCS.pdf",
+      "id": "Q053"
+    },
+    {
+      "section": "English",
+      "topic": "synonym",
+      "prompt": "Choose the synonym of 'brief'.",
+      "options": {
+        "A": "short",
+        "B": "bright",
+        "C": "rough",
+        "D": "late"
+      },
+      "answer": "A",
+      "explanation": "Brief means short in duration or length.",
+      "source": "English_Mock_Test_Day01_Aakash_Sarkar-2.pdf",
+      "id": "Q054"
+    },
+    {
+      "section": "Arithmetic",
+      "topic": "percentage",
+      "prompt": "35% of 240 is:",
+      "options": {
+        "A": "72",
+        "B": "84",
+        "C": "96",
+        "D": "108"
+      },
+      "answer": "B",
+      "explanation": "240 x 35/100 = 84.",
+      "source": "FOCUS_WBCS_Advanced_Arithmetic_Mock_Test_Set01.pdf",
+      "id": "Q055"
+    },
+    {
+      "section": "General Studies",
+      "topic": "history",
+      "prompt": "Who was the first Prime Minister of independent India?",
+      "options": {
+        "A": "Sardar Patel",
+        "B": "Jawaharlal Nehru",
+        "C": "Rajendra Prasad",
+        "D": "B R Ambedkar"
+      },
+      "answer": "B",
+      "explanation": "Jawaharlal Nehru became the first Prime Minister in 1947.",
+      "source": "1000_OneLiners_Part1_Q1-500_FocusWBCS.pdf",
+      "id": "Q056"
+    },
+    {
+      "section": "English",
+      "topic": "synonym",
+      "prompt": "Choose the synonym of 'candid'.",
+      "options": {
+        "A": "secretive",
+        "B": "frank",
+        "C": "careless",
+        "D": "angry"
+      },
+      "answer": "B",
+      "explanation": "Candid means frank and truthful.",
+      "source": "English_Mock_Test_Day01_Aakash_Sarkar-2.pdf",
+      "id": "Q057"
+    },
+    {
+      "section": "Arithmetic",
+      "topic": "percentage",
+      "prompt": "A 10% discount on 800 gives a selling price of:",
+      "options": {
+        "A": "700",
+        "B": "720",
+        "C": "740",
+        "D": "760"
+      },
+      "answer": "B",
+      "explanation": "Selling price = 800 x 90/100 = 720.",
+      "source": "FOCUS_WBCS_Advanced_Arithmetic_Mock_Test_Set01.pdf",
+      "id": "Q058"
+    },
+    {
+      "section": "General Studies",
+      "topic": "history",
+      "prompt": "The Quit India Movement was launched in:",
+      "options": {
+        "A": "1930",
+        "B": "1935",
+        "C": "1942",
+        "D": "1947"
+      },
+      "answer": "C",
+      "explanation": "The All India Congress Committee launched Quit India in August 1942.",
+      "source": "Focus_WBCS_Ch18_WWII_QuitIndia_INA-1.pdf",
+      "id": "Q059"
+    },
+    {
+      "section": "English",
+      "topic": "synonym",
+      "prompt": "Choose the synonym of 'diligent'.",
+      "options": {
+        "A": "hardworking",
+        "B": "doubtful",
+        "C": "noisy",
+        "D": "fortunate"
+      },
+      "answer": "A",
+      "explanation": "Diligent means careful and hardworking.",
+      "source": "English_Mock_Test_Day01_Aakash_Sarkar-2.pdf",
+      "id": "Q060"
+    },
+    {
+      "section": "Arithmetic",
+      "topic": "profit-loss",
+      "prompt": "An article costing 500 is sold at 12% profit. Its selling price is:",
+      "options": {
+        "A": "540",
+        "B": "550",
+        "C": "560",
+        "D": "575"
+      },
+      "answer": "C",
+      "explanation": "500 x 112/100 = 560.",
+      "source": "FOCUS_WBCS_Advanced_Arithmetic_Mock_Test_Set01.pdf",
+      "id": "Q061"
+    },
+    {
+      "section": "General Studies",
+      "topic": "history",
+      "prompt": "The slogan 'Do or Die' is associated with:",
+      "options": {
+        "A": "Swadeshi Movement",
+        "B": "Quit India Movement",
+        "C": "Non-Cooperation Movement",
+        "D": "Civil Disobedience Movement"
+      },
+      "answer": "B",
+      "explanation": "Gandhi gave the Do or Die call during Quit India in 1942.",
+      "source": "Focus_WBCS_Ch18_WWII_QuitIndia_INA-1.pdf",
+      "id": "Q062"
+    },
+    {
+      "section": "English",
+      "topic": "synonym",
+      "prompt": "Choose the synonym of ' obsolete'.",
+      "options": {
+        "A": "modern",
+        "B": "outdated",
+        "C": "useful",
+        "D": "visible"
+      },
+      "answer": "B",
+      "explanation": "Obsolete means no longer in use or outdated.",
+      "source": "English_Mock_Test_Day01_Aakash_Sarkar-2.pdf",
+      "id": "Q063"
+    },
+    {
+      "section": "Arithmetic",
+      "topic": "profit-loss",
+      "prompt": "An article sold for 720 at a 10% loss had cost price:",
+      "options": {
+        "A": "780",
+        "B": "800",
+        "C": "820",
+        "D": "840"
+      },
+      "answer": "B",
+      "explanation": "720 is 90% of cost; cost = 720/0.9 = 800.",
+      "source": "FOCUS_WBCS_Advanced_Arithmetic_Mock_Test_Set01.pdf",
+      "id": "Q064"
+    },
+    {
+      "section": "General Studies",
+      "topic": "history",
+      "prompt": "The Revolt of 1857 began at:",
+      "options": {
+        "A": "Delhi",
+        "B": "Meerut",
+        "C": "Kanpur",
+        "D": "Lucknow"
+      },
+      "answer": "B",
+      "explanation": "The uprising began at Meerut on 10 May 1857.",
+      "source": "Chapter6_Revolt_1857_250MCQ.pdf",
+      "id": "Q065"
+    },
+    {
+      "section": "English",
+      "topic": "synonym",
+      "prompt": "Choose the synonym of 'precise'.",
+      "options": {
+        "A": "exact",
+        "B": "distant",
+        "C": "rough",
+        "D": "silent"
+      },
+      "answer": "A",
+      "explanation": "Precise means exact or accurate.",
+      "source": "English_Mock_Test_Day01_Aakash_Sarkar-2.pdf",
+      "id": "Q066"
+    },
+    {
+      "section": "Arithmetic",
+      "topic": "ratio",
+      "prompt": "The ratio 3:5 is equivalent to:",
+      "options": {
+        "A": "6:8",
+        "B": "9:15",
+        "C": "12:25",
+        "D": "15:18"
+      },
+      "answer": "B",
+      "explanation": "Multiplying both terms of 3:5 by 3 gives 9:15.",
+      "source": "Focus_WBCS_Arithmetic_Ch06_Ratio_Proportion_Bilingual (2).pdf",
+      "id": "Q067"
+    },
+    {
+      "section": "General Studies",
+      "topic": "history",
+      "prompt": "The Permanent Settlement was introduced by:",
+      "options": {
+        "A": "Lord Wellesley",
+        "B": "Lord Cornwallis",
+        "C": "Lord Dalhousie",
+        "D": "Lord Curzon"
+      },
+      "answer": "B",
+      "explanation": "Lord Cornwallis introduced the Permanent Settlement in Bengal in 1793.",
+      "source": "Focus_WBCS_Ch20_Constitutional_Development_Acts-1.pdf",
+      "id": "Q068"
+    },
+    {
+      "section": "English",
+      "topic": "synonym",
+      "prompt": "Choose the synonym of 'resilient'.",
+      "options": {
+        "A": "easily broken",
+        "B": "able to recover",
+        "C": "unwilling",
+        "D": "expensive"
+      },
+      "answer": "B",
+      "explanation": "Resilient describes something able to recover quickly from difficulty.",
+      "source": "English_Mock_Test_Day01_Aakash_Sarkar-2.pdf",
+      "id": "Q069"
+    },
+    {
+      "section": "Arithmetic",
+      "topic": "ratio",
+      "prompt": "If A:B = 4:7 and B:C = 14:15, then A:C is:",
+      "options": {
+        "A": "4:15",
+        "B": "8:15",
+        "C": "8:21",
+        "D": "14:15"
+      },
+      "answer": "B",
+      "explanation": "Make B common: 4:7 = 8:14, so A:C = 8:15.",
+      "source": "Focus_WBCS_Arithmetic_Ch06_Ratio_Proportion_Bilingual (2).pdf",
+      "id": "Q070"
+    },
+    {
+      "section": "General Studies",
+      "topic": "history",
+      "prompt": "The Indian National Congress was founded in:",
+      "options": {
+        "A": "1885",
+        "B": "1905",
+        "C": "1919",
+        "D": "1920"
+      },
+      "answer": "A",
+      "explanation": "The INC was founded in 1885 at Bombay.",
+      "source": "Focus_WBCS_Chapter10_INC_Moderate_Phase_250MCQ.pdf",
+      "id": "Q071"
+    },
+    {
+      "section": "English",
+      "topic": "synonym",
+      "prompt": "Choose the synonym of 'transparent'.",
+      "options": {
+        "A": "opaque",
+        "B": "clear",
+        "C": "heavy",
+        "D": "complex"
+      },
+      "answer": "B",
+      "explanation": "Transparent means clear or easy to see through; figuratively, open.",
+      "source": "English_Mock_Test_Day01_Aakash_Sarkar-2.pdf",
+      "id": "Q072"
+    },
+    {
+      "section": "Arithmetic",
+      "topic": "ratio",
+      "prompt": "Divide 360 in the ratio 2:3:4. The largest part is:",
+      "options": {
+        "A": "80",
+        "B": "120",
+        "C": "140",
+        "D": "160"
+      },
+      "answer": "D",
+      "explanation": "Total parts 9; largest = 360 x 4/9 = 160.",
+      "source": "Focus_WBCS_Arithmetic_Ch06_Ratio_Proportion_Bilingual (2).pdf",
+      "id": "Q073"
+    },
+    {
+      "section": "General Studies",
+      "topic": "history",
+      "prompt": "Who founded the Brahmo Samaj?",
+      "options": {
+        "A": "Swami Dayanand Saraswati",
+        "B": "Raja Ram Mohan Roy",
+        "C": "Vivekananda",
+        "D": "Ishwar Chandra Vidyasagar"
+      },
+      "answer": "B",
+      "explanation": "Raja Ram Mohan Roy founded the Brahmo Samaj in 1828.",
+      "source": "Copy_of_সামাজিক_ও_ধর্মীয়_সংস্কার_আন্দোলন_৩০০_MCQ.pdf",
+      "id": "Q074"
+    },
+    {
+      "section": "English",
+      "topic": "synonym",
+      "prompt": "Choose the synonym of 'vital'.",
+      "options": {
+        "A": "optional",
+        "B": "essential",
+        "C": "temporary",
+        "D": "harmful"
+      },
+      "answer": "B",
+      "explanation": "Vital means essential or necessary.",
+      "source": "English_Mock_Test_Day01_Aakash_Sarkar-2.pdf",
+      "id": "Q075"
+    },
+    {
+      "section": "Arithmetic",
+      "topic": "average",
+      "prompt": "The average of 12, 18 and 24 is:",
+      "options": {
+        "A": "16",
+        "B": "18",
+        "C": "20",
+        "D": "22"
+      },
+      "answer": "B",
+      "explanation": "The sum is 54; 54/3 = 18.",
+      "source": "Focus_WBCS_Arithmetic_Ch07_Average_Bilingual (1).pdf",
+      "id": "Q076"
+    },
+    {
+      "section": "General Studies",
+      "topic": "history",
+      "prompt": "The First Battle of Panipat was fought in:",
+      "options": {
+        "A": "1526",
+        "B": "1556",
+        "C": "1761",
+        "D": "1857"
+      },
+      "answer": "A",
+      "explanation": "Babur defeated Ibrahim Lodi at Panipat in 1526.",
+      "source": "Ancient_Medieval_Indian_History_1500_OneLiners_Part1_FocusWBCS.pdf",
+      "id": "Q077"
+    },
+    {
+      "section": "English",
+      "topic": "synonym",
+      "prompt": "Choose the synonym of 'hostile'.",
+      "options": {
+        "A": "friendly",
+        "B": "unfriendly",
+        "C": "helpful",
+        "D": "patient"
+      },
+      "answer": "B",
+      "explanation": "Hostile means unfriendly or antagonistic.",
+      "source": "English_Mock_Test_Day01_Aakash_Sarkar-2.pdf",
+      "id": "Q078"
+    },
+    {
+      "section": "Arithmetic",
+      "topic": "average",
+      "prompt": "The average of five numbers is 28. Their sum is:",
+      "options": {
+        "A": "120",
+        "B": "130",
+        "C": "140",
+        "D": "150"
+      },
+      "answer": "C",
+      "explanation": "Sum = average x count = 28 x 5 = 140.",
+      "source": "Focus_WBCS_Arithmetic_Ch07_Average_Bilingual (1).pdf",
+      "id": "Q079"
+    },
+    {
+      "section": "General Studies",
+      "topic": "history",
+      "prompt": "The Sanchi Stupa is chiefly associated with:",
+      "options": {
+        "A": "Ashoka",
+        "B": "Akbar",
+        "C": "Harsha",
+        "D": "Kanishka"
+      },
+      "answer": "A",
+      "explanation": "Ashoka commissioned the original stupa at Sanchi.",
+      "source": "Ancient_Medieval_Indian_History_1500_OneLiners_Part1_FocusWBCS.pdf",
+      "id": "Q080"
+    },
+    {
+      "section": "English",
+      "topic": "antonym",
+      "prompt": "Choose the antonym of 'ancient'.",
+      "options": {
+        "A": "old",
+        "B": "modern",
+        "C": "historic",
+        "D": "former"
+      },
+      "answer": "B",
+      "explanation": "Modern is the opposite of ancient.",
+      "source": "English_Mock_Test_Day01_Aakash_Sarkar-2.pdf",
+      "id": "Q081"
+    },
+    {
+      "section": "Arithmetic",
+      "topic": "average",
+      "prompt": "A batsman scores 40, 60, 50 and 70. What must he score next to average 60?",
+      "options": {
+        "A": "70",
+        "B": "75",
+        "C": "80",
+        "D": "90"
+      },
+      "answer": "C",
+      "explanation": "Required total 300; existing total 220; next score = 80.",
+      "source": "Focus_WBCS_Arithmetic_Ch07_Average_Bilingual (1).pdf",
+      "id": "Q082"
+    },
+    {
+      "section": "General Studies",
+      "topic": "polity",
+      "prompt": "The Constitution of India was adopted on:",
+      "options": {
+        "A": "15 August 1947",
+        "B": "26 November 1949",
+        "C": "26 January 1950",
+        "D": "2 October 1950"
+      },
+      "answer": "B",
+      "explanation": "The Constituent Assembly adopted it on 26 November 1949.",
+      "source": "Amendment of the Constitution-3.pdf",
+      "id": "Q083"
+    },
+    {
+      "section": "English",
+      "topic": "antonym",
+      "prompt": "Choose the antonym of 'expand'.",
+      "options": {
+        "A": "increase",
+        "B": "contract",
+        "C": "extend",
+        "D": "enlarge"
+      },
+      "answer": "B",
+      "explanation": "Contract means become smaller; it is the opposite of expand.",
+      "source": "English_Mock_Test_Day01_Aakash_Sarkar-2.pdf",
+      "id": "Q084"
+    },
+    {
+      "section": "Arithmetic",
+      "topic": "simple-interest",
+      "prompt": "Simple interest on 2,000 at 5% per annum for 3 years is:",
+      "options": {
+        "A": "200",
+        "B": "250",
+        "C": "300",
+        "D": "350"
+      },
+      "answer": "C",
+      "explanation": "SI = PRT/100 = 2000 x 5 x 3/100 = 300.",
+      "source": "FOCUS_WBCS_Advanced_Arithmetic_Mock_Test_Set01.pdf",
+      "id": "Q085"
+    },
+    {
+      "section": "General Studies",
+      "topic": "polity",
+      "prompt": "The Constitution came into force on:",
+      "options": {
+        "A": "26 November 1949",
+        "B": "15 August 1947",
+        "C": "26 January 1950",
+        "D": "2 January 1950"
+      },
+      "answer": "C",
+      "explanation": "It came into force on 26 January 1950.",
+      "source": "Amendment of the Constitution-3.pdf",
+      "id": "Q086"
+    },
+    {
+      "section": "English",
+      "topic": "antonym",
+      "prompt": "Choose the antonym of 'generous'.",
+      "options": {
+        "A": "liberal",
+        "B": "kind",
+        "C": "stingy",
+        "D": "helpful"
+      },
+      "answer": "C",
+      "explanation": "Stingy means unwilling to give or spend freely.",
+      "source": "English_Mock_Test_Day01_Aakash_Sarkar-2.pdf",
+      "id": "Q087"
+    },
+    {
+      "section": "Arithmetic",
+      "topic": "simple-interest",
+      "prompt": "At 8% simple interest, a principal earns 480 in 2 years. The principal is:",
+      "options": {
+        "A": "2,400",
+        "B": "3,000",
+        "C": "3,600",
+        "D": "4,000"
+      },
+      "answer": "B",
+      "explanation": "P = 480 x 100/(8 x 2) = 3,000.",
+      "source": "FOCUS_WBCS_Advanced_Arithmetic_Mock_Test_Set01.pdf",
+      "id": "Q088"
+    },
+    {
+      "section": "General Studies",
+      "topic": "polity",
+      "prompt": "Fundamental Rights are contained in which Part?",
+      "options": {
+        "A": "Part II",
+        "B": "Part III",
+        "C": "Part IV",
+        "D": "Part V"
+      },
+      "answer": "B",
+      "explanation": "Part III contains Fundamental Rights.",
+      "source": "Amendment of the Constitution-3.pdf",
+      "id": "Q089"
+    },
+    {
+      "section": "English",
+      "topic": "antonym",
+      "prompt": "Choose the antonym of 'liberty'.",
+      "options": {
+        "A": "freedom",
+        "B": "choice",
+        "C": "captivity",
+        "D": "justice"
+      },
+      "answer": "C",
+      "explanation": "Captivity is the state of being confined, opposite to liberty.",
+      "source": "English_Mock_Test_Day01_Aakash_Sarkar-2.pdf",
+      "id": "Q090"
+    },
+    {
+      "section": "Arithmetic",
+      "topic": "compound-interest",
+      "prompt": "The compound interest on 1,000 at 10% per annum for two years is:",
+      "options": {
+        "A": "200",
+        "B": "210",
+        "C": "220",
+        "D": "240"
+      },
+      "answer": "B",
+      "explanation": "Amount = 1000 x 1.1^2 = 1210; CI = 210.",
+      "source": "FOCUS_WBCS_Advanced_Arithmetic_Mock_Test_Set01.pdf",
+      "id": "Q091"
+    },
+    {
+      "section": "General Studies",
+      "topic": "polity",
+      "prompt": "Directive Principles of State Policy are in:",
+      "options": {
+        "A": "Part III",
+        "B": "Part IV",
+        "C": "Part IVA",
+        "D": "Part VI"
+      },
+      "answer": "B",
+      "explanation": "Directive Principles are in Part IV.",
+      "source": "Amendment of the Constitution-3.pdf",
+      "id": "Q092"
+    },
+    {
+      "section": "English",
+      "topic": "antonym",
+      "prompt": "Choose the antonym of 'permanent'.",
+      "options": {
+        "A": "lasting",
+        "B": "fixed",
+        "C": "temporary",
+        "D": "stable"
+      },
+      "answer": "C",
+      "explanation": "Temporary means lasting for a limited time.",
+      "source": "English_Mock_Test_Day01_Aakash_Sarkar-2.pdf",
+      "id": "Q093"
+    },
+    {
+      "section": "Arithmetic",
+      "topic": "time-work",
+      "prompt": "A can finish a job in 10 days and B in 15 days. Together they finish it in:",
+      "options": {
+        "A": "5 days",
+        "B": "6 days",
+        "C": "8 days",
+        "D": "12 days"
+      },
+      "answer": "B",
+      "explanation": "Combined rate = 1/10 + 1/15 = 1/6, so six days.",
+      "source": "FOCUS_WBCS_Advanced_Arithmetic_Mock_Test_Set01.pdf",
+      "id": "Q094"
+    },
+    {
+      "section": "General Studies",
+      "topic": "polity",
+      "prompt": "The constitutional head of the Union executive is:",
+      "options": {
+        "A": "Prime Minister",
+        "B": "President",
+        "C": "Chief Justice",
+        "D": "Speaker"
+      },
+      "answer": "B",
+      "explanation": "The President is the constitutional head of the Union executive.",
+      "source": "Amendment of the Constitution-3.pdf",
+      "id": "Q095"
+    },
+    {
+      "section": "English",
+      "topic": "antonym",
+      "prompt": "Choose the antonym of 'rigid'.",
+      "options": {
+        "A": "strict",
+        "B": "stiff",
+        "C": "flexible",
+        "D": "firm"
+      },
+      "answer": "C",
+      "explanation": "Flexible means capable of bending or changing, opposite to rigid.",
+      "source": "English_Mock_Test_Day01_Aakash_Sarkar-2.pdf",
+      "id": "Q096"
+    },
+    {
+      "section": "Arithmetic",
+      "topic": "time-work",
+      "prompt": "If 8 workers complete a job in 15 days, 12 workers need (same rate):",
+      "options": {
+        "A": "8 days",
+        "B": "10 days",
+        "C": "12 days",
+        "D": "18 days"
+      },
+      "answer": "B",
+      "explanation": "Workers and days are inverse: 8 x 15/12 = 10 days.",
+      "source": "FOCUS_WBCS_Advanced_Arithmetic_Mock_Test_Set01.pdf",
+      "id": "Q097"
+    },
+    {
+      "section": "General Studies",
+      "topic": "polity",
+      "prompt": "The Rajya Sabha is also called:",
+      "options": {
+        "A": "House of the People",
+        "B": "Council of States",
+        "C": "Federal Assembly",
+        "D": "National Council"
+      },
+      "answer": "B",
+      "explanation": "Rajya Sabha means Council of States.",
+      "source": "Amendment of the Constitution-3.pdf",
+      "id": "Q098"
+    },
+    {
+      "section": "English",
+      "topic": "antonym",
+      "prompt": "Choose the antonym of 'victory'.",
+      "options": {
+        "A": "success",
+        "B": "defeat",
+        "C": "triumph",
+        "D": "achievement"
+      },
+      "answer": "B",
+      "explanation": "Defeat is the opposite of victory.",
+      "source": "English_Mock_Test_Day01_Aakash_Sarkar-2.pdf",
+      "id": "Q099"
+    },
+    {
+      "section": "Arithmetic",
+      "topic": "speed",
+      "prompt": "A train travels 180 km in 3 hours. Its speed is:",
+      "options": {
+        "A": "50 km/h",
+        "B": "60 km/h",
+        "C": "70 km/h",
+        "D": "90 km/h"
+      },
+      "answer": "B",
+      "explanation": "Speed = distance/time = 180/3 = 60 km/h.",
+      "source": "FOCUS_WBCS_Advanced_Arithmetic_Mock_Test_Set01.pdf",
+      "id": "Q100"
+    },
+    {
+      "section": "General Studies",
+      "topic": "polity",
+      "prompt": "The minimum age for membership of the Lok Sabha is:",
+      "options": {
+        "A": "18",
+        "B": "21",
+        "C": "25",
+        "D": "30"
+      },
+      "answer": "C",
+      "explanation": "A Lok Sabha candidate must be at least 25 years old.",
+      "source": "Amendment of the Constitution-3.pdf",
+      "id": "Q101"
+    },
+    {
+      "section": "English",
+      "topic": "antonym",
+      "prompt": "Choose the antonym of 'visible'.",
+      "options": {
+        "A": "clear",
+        "B": "bright",
+        "C": "hidden",
+        "D": "open"
+      },
+      "answer": "C",
+      "explanation": "Hidden means not visible or not readily seen.",
+      "source": "English_Mock_Test_Day01_Aakash_Sarkar-2.pdf",
+      "id": "Q102"
+    },
+    {
+      "section": "Arithmetic",
+      "topic": "speed",
+      "prompt": "A car at 72 km/h covers in 25 seconds:",
+      "options": {
+        "A": "400 m",
+        "B": "450 m",
+        "C": "500 m",
+        "D": "550 m"
+      },
+      "answer": "C",
+      "explanation": "72 km/h = 20 m/s; distance = 20 x 25 = 500 m.",
+      "source": "FOCUS_WBCS_Advanced_Arithmetic_Mock_Test_Set01.pdf",
+      "id": "Q103"
+    },
+    {
+      "section": "General Studies",
+      "topic": "polity",
+      "prompt": "The Finance Commission is constituted under Article:",
+      "options": {
+        "A": "280",
+        "B": "324",
+        "C": "356",
+        "D": "368"
+      },
+      "answer": "A",
+      "explanation": "Article 280 provides for the Finance Commission.",
+      "source": "Amendment of the Constitution-3.pdf",
+      "id": "Q104"
+    },
+    {
+      "section": "English",
+      "topic": "antonym",
+      "prompt": "Choose the antonym of 'optimistic'.",
+      "options": {
+        "A": "hopeful",
+        "B": "cheerful",
+        "C": "pessimistic",
+        "D": "confident"
+      },
+      "answer": "C",
+      "explanation": "Pessimistic means expecting an unfavorable outcome.",
+      "source": "English_Mock_Test_Day01_Aakash_Sarkar-2.pdf",
+      "id": "Q105"
+    },
+    {
+      "section": "Arithmetic",
+      "topic": "number-system",
+      "prompt": "The HCF of 36 and 48 is:",
+      "options": {
+        "A": "6",
+        "B": "8",
+        "C": "12",
+        "D": "16"
+      },
+      "answer": "C",
+      "explanation": "The greatest common divisor of 36 and 48 is 12.",
+      "source": "FOCUS_WBCS_Advanced_Arithmetic_Mock_Test_Set01.pdf",
+      "id": "Q106"
+    },
+    {
+      "section": "General Studies",
+      "topic": "polity",
+      "prompt": "The power to amend the Constitution is mainly described in Article:",
+      "options": {
+        "A": "32",
+        "B": "110",
+        "C": "280",
+        "D": "368"
+      },
+      "answer": "D",
+      "explanation": "Article 368 deals with constitutional amendment procedure.",
+      "source": "Amendment of the Constitution-3.pdf",
+      "id": "Q107"
+    },
+    {
+      "section": "English",
+      "topic": "antonym",
+      "prompt": "Choose the antonym of 'include'.",
+      "options": {
+        "A": "contain",
+        "B": "exclude",
+        "C": "involve",
+        "D": "admit"
+      },
+      "answer": "B",
+      "explanation": "Exclude means leave out, opposite to include.",
+      "source": "English_Mock_Test_Day01_Aakash_Sarkar-2.pdf",
+      "id": "Q108"
+    },
+    {
+      "section": "Arithmetic",
+      "topic": "number-system",
+      "prompt": "The LCM of 12 and 18 is:",
+      "options": {
+        "A": "24",
+        "B": "30",
+        "C": "36",
+        "D": "48"
+      },
+      "answer": "C",
+      "explanation": "Prime factors give LCM 2^2 x 3^2 = 36.",
+      "source": "FOCUS_WBCS_Advanced_Arithmetic_Mock_Test_Set01.pdf",
+      "id": "Q109"
+    },
+    {
+      "section": "General Studies",
+      "topic": "polity",
+      "prompt": "The Election Commission of India is provided under Article:",
+      "options": {
+        "A": "280",
+        "B": "324",
+        "C": "343",
+        "D": "370"
+      },
+      "answer": "B",
+      "explanation": "Article 324 vests election supervision in the Election Commission.",
+      "source": "Amendment of the Constitution-3.pdf",
+      "id": "Q110"
+    },
+    {
+      "section": "English",
+      "topic": "grammar",
+      "prompt": "Neither the clerk nor the assistants ____ present.",
+      "options": {
+        "A": "was",
+        "B": "were",
+        "C": "is",
+        "D": "has"
+      },
+      "answer": "B",
+      "explanation": "With neither...nor, the verb agrees with the nearer subject, assistants.",
+      "source": "English_Mock_Test_Day01_Aakash_Sarkar-2.pdf",
+      "id": "Q111"
+    },
+    {
+      "section": "Arithmetic",
+      "topic": "number-system",
+      "prompt": "The remainder when 2,345 is divided by 9 is:",
+      "options": {
+        "A": "4",
+        "B": "5",
+        "C": "6",
+        "D": "7"
+      },
+      "answer": "B",
+      "explanation": "Digit sum is 14; 14 leaves remainder 5.",
+      "source": "FOCUS_WBCS_Advanced_Arithmetic_Mock_Test_Set01.pdf",
+      "id": "Q112"
+    },
+    {
+      "section": "General Studies",
+      "topic": "geography",
+      "prompt": "The Tropic of Cancer passes through which Indian state?",
+      "options": {
+        "A": "Kerala",
+        "B": "West Bengal",
+        "C": "Tamil Nadu",
+        "D": "Odisha"
+      },
+      "answer": "B",
+      "explanation": "The Tropic of Cancer crosses West Bengal among these options.",
+      "source": "1000_OneLiners_Part1_Q1-500_FocusWBCS.pdf",
+      "id": "Q113"
+    },
+    {
+      "section": "English",
+      "topic": "grammar",
+      "prompt": "He is junior ____ me.",
+      "options": {
+        "A": "than",
+        "B": "to",
+        "C": "from",
+        "D": "with"
+      },
+      "answer": "B",
+      "explanation": "The standard construction is junior to.",
+      "source": "English_Mock_Test_Day01_Aakash_Sarkar-2.pdf",
+      "id": "Q114"
+    },
+    {
+      "section": "Arithmetic",
+      "topic": "number-system",
+      "prompt": "The smallest prime number is:",
+      "options": {
+        "A": "0",
+        "B": "1",
+        "C": "2",
+        "D": "3"
+      },
+      "answer": "C",
+      "explanation": "Two is the smallest prime and the only even prime.",
+      "source": "FOCUS_WBCS_Advanced_Arithmetic_Mock_Test_Set01.pdf",
+      "id": "Q115"
+    },
+    {
+      "section": "General Studies",
+      "topic": "geography",
+      "prompt": "The longest river in India is generally considered:",
+      "options": {
+        "A": "Godavari",
+        "B": "Ganga",
+        "C": "Narmada",
+        "D": "Krishna"
+      },
+      "answer": "B",
+      "explanation": "The Ganga is the longest river system in India.",
+      "source": "1000_OneLiners_Part1_Q1-500_FocusWBCS.pdf",
+      "id": "Q116"
+    },
+    {
+      "section": "English",
+      "topic": "grammar",
+      "prompt": "She has lived here ____ 2019.",
+      "options": {
+        "A": "for",
+        "B": "since",
+        "C": "from",
+        "D": "by"
+      },
+      "answer": "B",
+      "explanation": "Since is used with a point in time.",
+      "source": "English_Mock_Test_Day01_Aakash_Sarkar-2.pdf",
+      "id": "Q117"
+    },
+    {
+      "section": "Arithmetic",
+      "topic": "algebra",
+      "prompt": "If 3x + 5 = 20, x equals:",
+      "options": {
+        "A": "3",
+        "B": "5",
+        "C": "7",
+        "D": "9"
+      },
+      "answer": "B",
+      "explanation": "3x = 15, hence x = 5.",
+      "source": "FOCUS_WBCS_Advanced_Arithmetic_Mock_Test_Set01.pdf",
+      "id": "Q118"
+    },
+    {
+      "section": "General Studies",
+      "topic": "geography",
+      "prompt": "The river known as the 'Sorrow of Bihar' is:",
+      "options": {
+        "A": "Kosi",
+        "B": "Son",
+        "C": "Yamuna",
+        "D": "Tapi"
+      },
+      "answer": "A",
+      "explanation": "The Kosi is called the Sorrow of Bihar because of severe flooding.",
+      "source": "1000_OneLiners_Part1_Q1-500_FocusWBCS.pdf",
+      "id": "Q119"
+    },
+    {
+      "section": "English",
+      "topic": "grammar",
+      "prompt": "By next June, they ____ the course.",
+      "options": {
+        "A": "complete",
+        "B": "completed",
+        "C": "will have completed",
+        "D": "are completing"
+      },
+      "answer": "C",
+      "explanation": "The future perfect expresses completion before a future time.",
+      "source": "English_Mock_Test_Day01_Aakash_Sarkar-2.pdf",
+      "id": "Q120"
+    },
+    {
+      "section": "Arithmetic",
+      "topic": "algebra",
+      "prompt": "If x/4 = 7, x is:",
+      "options": {
+        "A": "11",
+        "B": "21",
+        "C": "28",
+        "D": "32"
+      },
+      "answer": "C",
+      "explanation": "Multiplying by 4 gives x = 28.",
+      "source": "FOCUS_WBCS_Advanced_Arithmetic_Mock_Test_Set01.pdf",
+      "id": "Q121"
+    },
+    {
+      "section": "General Studies",
+      "topic": "geography",
+      "prompt": "The Sundarbans delta is formed mainly by the Ganga and:",
+      "options": {
+        "A": "Yamuna",
+        "B": "Brahmaputra",
+        "C": "Godavari",
+        "D": "Mahanadi"
+      },
+      "answer": "B",
+      "explanation": "The Ganga-Brahmaputra-Meghna system forms the Sundarbans delta.",
+      "source": "1000_OneLiners_Part1_Q1-500_FocusWBCS.pdf",
+      "id": "Q122"
+    },
+    {
+      "section": "English",
+      "topic": "grammar",
+      "prompt": "The news ____ encouraging.",
+      "options": {
+        "A": "are",
+        "B": "were",
+        "C": "is",
+        "D": "have"
+      },
+      "answer": "C",
+      "explanation": "News is treated as a singular uncountable noun.",
+      "source": "English_Mock_Test_Day01_Aakash_Sarkar-2.pdf",
+      "id": "Q123"
+    },
+    {
+      "section": "Arithmetic",
+      "topic": "mensuration",
+      "prompt": "The area of a rectangle 12 cm long and 5 cm wide is:",
+      "options": {
+        "A": "17 cm²",
+        "B": "34 cm²",
+        "C": "60 cm²",
+        "D": "120 cm²"
+      },
+      "answer": "C",
+      "explanation": "Area = length x breadth = 12 x 5 = 60 cm².",
+      "source": "FOCUS_WBCS_Advanced_Arithmetic_Mock_Test_Set01.pdf",
+      "id": "Q124"
+    },
+    {
+      "section": "General Studies",
+      "topic": "geography",
+      "prompt": "The largest Indian state by area is:",
+      "options": {
+        "A": "Madhya Pradesh",
+        "B": "Rajasthan",
+        "C": "Maharashtra",
+        "D": "Uttar Pradesh"
+      },
+      "answer": "B",
+      "explanation": "Rajasthan is the largest state by area.",
+      "source": "1000_OneLiners_Part1_Q1-500_FocusWBCS.pdf",
+      "id": "Q125"
+    },
+    {
+      "section": "English",
+      "topic": "grammar",
+      "prompt": "Choose the correctly spelled word.",
+      "options": {
+        "A": "accomodation",
+        "B": "accommodation",
+        "C": "acommodation",
+        "D": "accommadation"
+      },
+      "answer": "B",
+      "explanation": "The correct spelling is accommodation.",
+      "source": "English_Mock_Test_Day01_Aakash_Sarkar-2.pdf",
+      "id": "Q126"
+    },
+    {
+      "section": "Arithmetic",
+      "topic": "mensuration",
+      "prompt": "The perimeter of a square of side 9 cm is:",
+      "options": {
+        "A": "18 cm",
+        "B": "27 cm",
+        "C": "36 cm",
+        "D": "81 cm"
+      },
+      "answer": "C",
+      "explanation": "Perimeter = 4 x side = 36 cm.",
+      "source": "FOCUS_WBCS_Advanced_Arithmetic_Mock_Test_Set01.pdf",
+      "id": "Q127"
+    },
+    {
+      "section": "General Studies",
+      "topic": "geography",
+      "prompt": "The largest freshwater lake in India is:",
+      "options": {
+        "A": "Chilika",
+        "B": "Wular",
+        "C": "Sambhar",
+        "D": "Pulicat"
+      },
+      "answer": "B",
+      "explanation": "Wular Lake in Jammu and Kashmir is India's largest freshwater lake.",
+      "source": "1000_OneLiners_Part1_Q1-500_FocusWBCS.pdf",
+      "id": "Q128"
+    },
+    {
+      "section": "English",
+      "topic": "grammar",
+      "prompt": "He said, 'I am busy now.' Reported speech is:",
+      "options": {
+        "A": "He said that he was busy then.",
+        "B": "He said that I am busy now.",
+        "C": "He told he was busy now.",
+        "D": "He says he was busy then."
+      },
+      "answer": "A",
+      "explanation": "Backshift changes am to was and now to then in this past reporting context.",
+      "source": "English_Mock_Test_Day01_Aakash_Sarkar-2.pdf",
+      "id": "Q129"
+    },
+    {
+      "section": "Arithmetic",
+      "topic": "mixture",
+      "prompt": "Two litres of water mixed with three litres of milk gives water:milk ratio:",
+      "options": {
+        "A": "2:3",
+        "B": "3:2",
+        "C": "1:3",
+        "D": "2:5"
+      },
+      "answer": "A",
+      "explanation": "The volumes are directly in the ratio 2:3.",
+      "source": "Focus_WBCS_Arithmetic_Ch10_Mixture_Alligation_Bilingual (2).pdf",
+      "id": "Q130"
+    },
+    {
+      "section": "General Studies",
+      "topic": "geography",
+      "prompt": "The Bhakra Nangal project is on the river:",
+      "options": {
+        "A": "Sutlej",
+        "B": "Ganga",
+        "C": "Narmada",
+        "D": "Mahanadi"
+      },
+      "answer": "A",
+      "explanation": "Bhakra Dam is built on the Sutlej.",
+      "source": "1000_OneLiners_Part1_Q1-500_FocusWBCS.pdf",
+      "id": "Q131"
+    },
+    {
+      "section": "English",
+      "topic": "grammar",
+      "prompt": "Choose the passive form: 'The officer signed the file.'",
+      "options": {
+        "A": "The file signed the officer.",
+        "B": "The file was signed by the officer.",
+        "C": "The file is signing the officer.",
+        "D": "The officer was signed by the file."
+      },
+      "answer": "B",
+      "explanation": "The object becomes subject and simple past changes to was signed.",
+      "source": "English_Mock_Test_Day01_Aakash_Sarkar-2.pdf",
+      "id": "Q132"
+    },
+    {
+      "section": "Arithmetic",
+      "topic": "partnership",
+      "prompt": "A and B invest equal amounts for equal time. Their profit ratio is:",
+      "options": {
+        "A": "1:2",
+        "B": "1:1",
+        "C": "2:1",
+        "D": "3:1"
+      },
+      "answer": "B",
+      "explanation": "Profit is proportional to capital x time, so the ratio is 1:1.",
+      "source": "Focus_WBCS_Arithmetic_Ch08_Partnership_Bilingual.pdf",
+      "id": "Q133"
+    },
+    {
+      "section": "General Studies",
+      "topic": "geography",
+      "prompt": "The Western Ghats are also called:",
+      "options": {
+        "A": "Aravallis",
+        "B": "Sahyadris",
+        "C": "Nilgiris",
+        "D": "Shivaliks"
+      },
+      "answer": "B",
+      "explanation": "The Western Ghats are popularly known as the Sahyadris.",
+      "source": "1000_OneLiners_Part1_Q1-500_FocusWBCS.pdf",
+      "id": "Q134"
+    },
+    {
+      "section": "English",
+      "topic": "grammar",
+      "prompt": "If I ____ you, I would accept the offer.",
+      "options": {
+        "A": "am",
+        "B": "was",
+        "C": "were",
+        "D": "be"
+      },
+      "answer": "C",
+      "explanation": "Were is used in the formal subjunctive condition If I were you.",
+      "source": "English_Mock_Test_Day01_Aakash_Sarkar-2.pdf",
+      "id": "Q135"
+    },
+    {
+      "section": "Arithmetic",
+      "topic": "ages",
+      "prompt": "A father is 30 years older than his son. If the son is 12, the father is:",
+      "options": {
+        "A": "36",
+        "B": "40",
+        "C": "42",
+        "D": "44"
+      },
+      "answer": "C",
+      "explanation": "Father's age = 12 + 30 = 42.",
+      "source": "Focus_WBCS_Arithmetic_Ch09_Problems_on_Ages_Bilingual.pdf",
+      "id": "Q136"
+    },
+    {
+      "section": "General Studies",
+      "topic": "geography",
+      "prompt": "The highest peak in India is:",
+      "options": {
+        "A": "Nanda Devi",
+        "B": "Kanchenjunga",
+        "C": "Anamudi",
+        "D": "Kamet"
+      },
+      "answer": "B",
+      "explanation": "Kanchenjunga is India's highest peak.",
+      "source": "1000_OneLiners_Part1_Q1-500_FocusWBCS.pdf",
+      "id": "Q137"
+    },
+    {
+      "section": "English",
+      "topic": "grammar",
+      "prompt": "The committee ____ divided in its opinion.",
+      "options": {
+        "A": "is",
+        "B": "are",
+        "C": "has",
+        "D": "were"
+      },
+      "answer": "B",
+      "explanation": "When referring to members acting individually, committee may take a plural verb.",
+      "source": "English_Mock_Test_Day01_Aakash_Sarkar-2.pdf",
+      "id": "Q138"
+    },
+    {
+      "section": "Arithmetic",
+      "topic": "ages",
+      "prompt": "The present ages of two people are in ratio 3:5 and total 40. The younger is:",
+      "options": {
+        "A": "12",
+        "B": "15",
+        "C": "18",
+        "D": "20"
+      },
+      "answer": "B",
+      "explanation": "Eight parts total 40, so one part is 5; younger = 15.",
+      "source": "Focus_WBCS_Arithmetic_Ch09_Problems_on_Ages_Bilingual.pdf",
+      "id": "Q139"
+    },
+    {
+      "section": "General Studies",
+      "topic": "geography",
+      "prompt": "The largest tea-producing state in India is traditionally:",
+      "options": {
+        "A": "West Bengal",
+        "B": "Assam",
+        "C": "Kerala",
+        "D": "Punjab"
+      },
+      "answer": "B",
+      "explanation": "Assam is a leading tea-producing state and is especially known for Assam tea.",
+      "source": "1000_OneLiners_Part1_Q1-500_FocusWBCS.pdf",
+      "id": "Q140"
+    },
+    {
+      "section": "English",
+      "topic": "grammar",
+      "prompt": "Choose the correct article: He is ____ honest officer.",
+      "options": {
+        "A": "a",
+        "B": "an",
+        "C": "the",
+        "D": "no article"
+      },
+      "answer": "B",
+      "explanation": "Honest begins with a vowel sound, so an is used.",
+      "source": "English_Mock_Test_Day01_Aakash_Sarkar-2.pdf",
+      "id": "Q141"
+    },
+    {
+      "section": "Arithmetic",
+      "topic": "fraction",
+      "prompt": "3/4 of 64 equals:",
+      "options": {
+        "A": "36",
+        "B": "48",
+        "C": "52",
+        "D": "56"
+      },
+      "answer": "B",
+      "explanation": "64 x 3/4 = 48.",
+      "source": "FOCUS_WBCS_Advanced_Arithmetic_Mock_Test_Set01.pdf",
+      "id": "Q142"
+    },
+    {
+      "section": "General Studies",
+      "topic": "science",
+      "prompt": "The basic unit of life is:",
+      "options": {
+        "A": "tissue",
+        "B": "cell",
+        "C": "organ",
+        "D": "nucleus"
+      },
+      "answer": "B",
+      "explanation": "The cell is the structural and functional unit of life.",
+      "source": "Cell_The_Unit_of_Life_Detailed.pdf",
+      "id": "Q143"
+    },
+    {
+      "section": "English",
+      "topic": "grammar",
+      "prompt": "The word 'quickly' is a:",
+      "options": {
+        "A": "noun",
+        "B": "adjective",
+        "C": "adverb",
+        "D": "preposition"
+      },
+      "answer": "C",
+      "explanation": "Quickly modifies a verb and is therefore an adverb.",
+      "source": "English_Mock_Test_Day01_Aakash_Sarkar-2.pdf",
+      "id": "Q144"
+    },
+    {
+      "section": "Arithmetic",
+      "topic": "fraction",
+      "prompt": "The decimal form of 3/8 is:",
+      "options": {
+        "A": "0.275",
+        "B": "0.375",
+        "C": "0.425",
+        "D": "0.625"
+      },
+      "answer": "B",
+      "explanation": "3 divided by 8 equals 0.375.",
+      "source": "FOCUS_WBCS_Advanced_Arithmetic_Mock_Test_Set01.pdf",
+      "id": "Q145"
+    },
+    {
+      "section": "General Studies",
+      "topic": "science",
+      "prompt": "Photosynthesis releases:",
+      "options": {
+        "A": "nitrogen",
+        "B": "oxygen",
+        "C": "hydrogen",
+        "D": "carbon monoxide"
+      },
+      "answer": "B",
+      "explanation": "Oxygen is released as a by-product of photosynthesis.",
+      "source": "FOCUS_WBCS_Biology_200_OneLiner_Part1_English-1.pdf",
+      "id": "Q146"
+    },
+    {
+      "section": "English",
+      "topic": "grammar",
+      "prompt": "Choose the correct sentence.",
+      "options": {
+        "A": "Each boys have a book.",
+        "B": "Each boy has a book.",
+        "C": "Each boy have a book.",
+        "D": "Each boys has a book."
+      },
+      "answer": "B",
+      "explanation": "Each takes a singular noun and singular verb.",
+      "source": "English_Mock_Test_Day01_Aakash_Sarkar-2.pdf",
+      "id": "Q147"
+    },
+    {
+      "section": "Arithmetic",
+      "topic": "percentage",
+      "prompt": "A salary rises from 20,000 to 22,000. The percentage increase is:",
+      "options": {
+        "A": "5%",
+        "B": "8%",
+        "C": "10%",
+        "D": "12%"
+      },
+      "answer": "C",
+      "explanation": "Increase 2,000/20,000 x 100 = 10%.",
+      "source": "FOCUS_WBCS_Advanced_Arithmetic_Mock_Test_Set01.pdf",
+      "id": "Q148"
+    },
+    {
+      "section": "General Studies",
+      "topic": "science",
+      "prompt": "The powerhouse of the cell is the:",
+      "options": {
+        "A": "ribosome",
+        "B": "mitochondrion",
+        "C": "lysosome",
+        "D": "vacuole"
+      },
+      "answer": "B",
+      "explanation": "Mitochondria generate much of the cell's usable energy.",
+      "source": "Cell_The_Unit_of_Life_Detailed.pdf",
+      "id": "Q149"
+    },
+    {
+      "section": "English",
+      "topic": "grammar",
+      "prompt": "She is good ____ mathematics.",
+      "options": {
+        "A": "in",
+        "B": "at",
+        "C": "on",
+        "D": "with"
+      },
+      "answer": "B",
+      "explanation": "The usual collocation is good at a subject or activity.",
+      "source": "English_Mock_Test_Day01_Aakash_Sarkar-2.pdf",
+      "id": "Q150"
+    },
+    {
+      "section": "Arithmetic",
+      "topic": "profit-loss",
+      "prompt": "If CP is 400 and SP is 460, the profit percentage is:",
+      "options": {
+        "A": "10%",
+        "B": "12%",
+        "C": "15%",
+        "D": "20%"
+      },
+      "answer": "C",
+      "explanation": "Profit 60/400 x 100 = 15%.",
+      "source": "FOCUS_WBCS_Advanced_Arithmetic_Mock_Test_Set01.pdf",
+      "id": "Q151"
+    },
+    {
+      "section": "General Studies",
+      "topic": "science",
+      "prompt": "Vitamin C deficiency causes:",
+      "options": {
+        "A": "rickets",
+        "B": "scurvy",
+        "C": "beriberi",
+        "D": "night blindness"
+      },
+      "answer": "B",
+      "explanation": "Scurvy results from vitamin C deficiency.",
+      "source": "Ch33_Vitamins_Minerals_Deficiency_Bengali_FocusWBCS.pdf",
+      "id": "Q152"
+    },
+    {
+      "section": "English",
+      "topic": "grammar",
+      "prompt": "The plural of 'criterion' is:",
+      "options": {
+        "A": "criterions",
+        "B": "criteria",
+        "C": "criteriones",
+        "D": "criterias"
+      },
+      "answer": "B",
+      "explanation": "Criteria is the traditional plural of criterion.",
+      "source": "English_Mock_Test_Day01_Aakash_Sarkar-2.pdf",
+      "id": "Q153"
+    },
+    {
+      "section": "Arithmetic",
+      "topic": "ratio",
+      "prompt": "If 5 pens cost 60, the cost of 8 pens is:",
+      "options": {
+        "A": "84",
+        "B": "90",
+        "C": "96",
+        "D": "108"
+      },
+      "answer": "C",
+      "explanation": "One pen costs 12; eight cost 96.",
+      "source": "Focus_WBCS_Arithmetic_Ch06_Ratio_Proportion_Bilingual (2).pdf",
+      "id": "Q154"
+    },
+    {
+      "section": "General Studies",
+      "topic": "science",
+      "prompt": "The pH of a neutral solution at room temperature is approximately:",
+      "options": {
+        "A": "0",
+        "B": "5",
+        "C": "7",
+        "D": "14"
+      },
+      "answer": "C",
+      "explanation": "A neutral aqueous solution has pH 7 at about room temperature.",
+      "source": "Acids_Bases_Salts_215_OneLiners_FocusWBCS-1.pdf",
+      "id": "Q155"
+    },
+    {
+      "section": "English",
+      "topic": "grammar",
+      "prompt": "Choose the correct question tag: You have finished, ____?",
+      "options": {
+        "A": "haven't you",
+        "B": "didn't you",
+        "C": "don't you",
+        "D": "aren't you"
+      },
+      "answer": "A",
+      "explanation": "The auxiliary have is repeated in the negative tag.",
+      "source": "English_Mock_Test_Day01_Aakash_Sarkar-2.pdf",
+      "id": "Q156"
+    },
+    {
+      "section": "Arithmetic",
+      "topic": "average",
+      "prompt": "The mean of the first five natural numbers is:",
+      "options": {
+        "A": "2",
+        "B": "3",
+        "C": "4",
+        "D": "5"
+      },
+      "answer": "B",
+      "explanation": "(1+2+3+4+5)/5 = 3.",
+      "source": "Focus_WBCS_Arithmetic_Ch07_Average_Bilingual (1).pdf",
+      "id": "Q157"
+    },
+    {
+      "section": "General Studies",
+      "topic": "science",
+      "prompt": "Baking soda is chemically:",
+      "options": {
+        "A": "sodium carbonate",
+        "B": "sodium bicarbonate",
+        "C": "calcium carbonate",
+        "D": "calcium hydroxide"
+      },
+      "answer": "B",
+      "explanation": "Baking soda is sodium bicarbonate, NaHCO3.",
+      "source": "Acids_Bases_Salts_215_OneLiners_FocusWBCS-1.pdf",
+      "id": "Q158"
+    },
+    {
+      "section": "English",
+      "topic": "grammar",
+      "prompt": "I prefer tea ____ coffee.",
+      "options": {
+        "A": "than",
+        "B": "over",
+        "C": "to",
+        "D": "from"
+      },
+      "answer": "C",
+      "explanation": "The standard construction is prefer X to Y.",
+      "source": "English_Mock_Test_Day01_Aakash_Sarkar-2.pdf",
+      "id": "Q159"
+    },
+    {
+      "section": "Arithmetic",
+      "topic": "simple-interest",
+      "prompt": "The amount on 1,500 at 4% simple interest for 2 years is:",
+      "options": {
+        "A": "1,560",
+        "B": "1,600",
+        "C": "1,620",
+        "D": "1,650"
+      },
+      "answer": "C",
+      "explanation": "Interest is 120; amount = 1,620.",
+      "source": "FOCUS_WBCS_Advanced_Arithmetic_Mock_Test_Set01.pdf",
+      "id": "Q160"
+    },
+    {
+      "section": "General Studies",
+      "topic": "science",
+      "prompt": "The SI unit of force is:",
+      "options": {
+        "A": "joule",
+        "B": "pascal",
+        "C": "newton",
+        "D": "watt"
+      },
+      "answer": "C",
+      "explanation": "Force is measured in newtons.",
+      "source": "Ch32_Units_and_Instruments_Bengali_FocusWBCS.pdf",
+      "id": "Q161"
+    },
+    {
+      "section": "English",
+      "topic": "grammar",
+      "prompt": "The book, along with its notes, ____ on the table.",
+      "options": {
+        "A": "are",
+        "B": "were",
+        "C": "is",
+        "D": "have"
+      },
+      "answer": "C",
+      "explanation": "The main subject book is singular; along with does not change agreement.",
+      "source": "English_Mock_Test_Day01_Aakash_Sarkar-2.pdf",
+      "id": "Q162"
+    },
+    {
+      "section": "Arithmetic",
+      "topic": "time-work",
+      "prompt": "A tap fills a tank in 4 hours. Its rate per hour is:",
+      "options": {
+        "A": "1/2",
+        "B": "1/3",
+        "C": "1/4",
+        "D": "4"
+      },
+      "answer": "C",
+      "explanation": "One hour fills one-fourth of the tank.",
+      "source": "FOCUS_WBCS_Advanced_Arithmetic_Mock_Test_Set01.pdf",
+      "id": "Q163"
+    },
+    {
+      "section": "General Studies",
+      "topic": "science",
+      "prompt": "The instrument used to measure atmospheric pressure is:",
+      "options": {
+        "A": "barometer",
+        "B": "hydrometer",
+        "C": "ammeter",
+        "D": "seismograph"
+      },
+      "answer": "A",
+      "explanation": "A barometer measures atmospheric pressure.",
+      "source": "Ch32_Units_and_Instruments_Bengali_FocusWBCS.pdf",
+      "id": "Q164"
+    },
+    {
+      "section": "English",
+      "topic": "grammar",
+      "prompt": "Choose the correct form: He ____ to office every day.",
+      "options": {
+        "A": "go",
+        "B": "goes",
+        "C": "going",
+        "D": "gone"
+      },
+      "answer": "B",
+      "explanation": "A singular third-person subject takes goes in the simple present.",
+      "source": "English_Mock_Test_Day01_Aakash_Sarkar-2.pdf",
+      "id": "Q165"
+    },
+    {
+      "section": "Arithmetic",
+      "topic": "speed",
+      "prompt": "A 150 m train passes a pole in 10 seconds. Speed is:",
+      "options": {
+        "A": "10 m/s",
+        "B": "15 m/s",
+        "C": "20 m/s",
+        "D": "25 m/s"
+      },
+      "answer": "B",
+      "explanation": "Speed = 150/10 = 15 m/s.",
+      "source": "FOCUS_WBCS_Advanced_Arithmetic_Mock_Test_Set01.pdf",
+      "id": "Q166"
+    },
+    {
+      "section": "General Studies",
+      "topic": "science",
+      "prompt": "The chemical symbol for potassium is:",
+      "options": {
+        "A": "P",
+        "B": "Pt",
+        "C": "K",
+        "D": "Po"
+      },
+      "answer": "C",
+      "explanation": "Potassium has the symbol K, from its Latin name kalium.",
+      "source": "1000_OneLiners_Part1_Q1-500_FocusWBCS.pdf",
+      "id": "Q167"
+    },
+    {
+      "section": "English",
+      "topic": "grammar",
+      "prompt": "No sooner did he arrive ____ it began to rain.",
+      "options": {
+        "A": "when",
+        "B": "than",
+        "C": "then",
+        "D": "that"
+      },
+      "answer": "B",
+      "explanation": "The paired construction is no sooner...than.",
+      "source": "English_Mock_Test_Day01_Aakash_Sarkar-2.pdf",
+      "id": "Q168"
+    },
+    {
+      "section": "Arithmetic",
+      "topic": "number-system",
+      "prompt": "Which number is divisible by 11?",
+      "options": {
+        "A": "121",
+        "B": "123",
+        "C": "125",
+        "D": "127"
+      },
+      "answer": "A",
+      "explanation": "121 = 11 x 11.",
+      "source": "FOCUS_WBCS_Advanced_Arithmetic_Mock_Test_Set01.pdf",
+      "id": "Q169"
+    },
+    {
+      "section": "General Studies",
+      "topic": "science",
+      "prompt": "Sound cannot travel through:",
+      "options": {
+        "A": "air",
+        "B": "water",
+        "C": "steel",
+        "D": "vacuum"
+      },
+      "answer": "D",
+      "explanation": "Sound requires a material medium and cannot travel through vacuum.",
+      "source": "1000_OneLiners_Part1_Q1-500_FocusWBCS.pdf",
+      "id": "Q170"
+    },
+    {
+      "section": "English",
+      "topic": "idiom",
+      "prompt": "'To bell the cat' means:",
+      "options": {
+        "A": "to undertake a risky task",
+        "B": "to make a noise",
+        "C": "to catch a cat",
+        "D": "to waste time"
+      },
+      "answer": "A",
+      "explanation": "The idiom refers to taking the difficult risk of confronting a danger.",
+      "source": "English_Mock_Test_Day01_Aakash_Sarkar-2.pdf",
+      "id": "Q171"
+    },
+    {
+      "section": "Arithmetic",
+      "topic": "algebra",
+      "prompt": "If a+b=10 and a-b=2, a is:",
+      "options": {
+        "A": "4",
+        "B": "5",
+        "C": "6",
+        "D": "8"
+      },
+      "answer": "C",
+      "explanation": "Adding equations gives 2a=12, so a=6.",
+      "source": "FOCUS_WBCS_Advanced_Arithmetic_Mock_Test_Set01.pdf",
+      "id": "Q172"
+    },
+    {
+      "section": "General Studies",
+      "topic": "economy",
+      "prompt": "The Reserve Bank of India is India's:",
+      "options": {
+        "A": "central bank",
+        "B": "commercial bank",
+        "C": "agricultural bank",
+        "D": "cooperative bank"
+      },
+      "answer": "A",
+      "explanation": "The RBI is the central monetary authority and central bank.",
+      "source": "Economy_Current_Affairs_MCQ_UPSC_WBCS.pdf",
+      "id": "Q173"
+    },
+    {
+      "section": "English",
+      "topic": "idiom",
+      "prompt": "'A blessing in disguise' means:",
+      "options": {
+        "A": "a hidden benefit",
+        "B": "a public insult",
+        "C": "a religious ceremony",
+        "D": "a certain loss"
+      },
+      "answer": "A",
+      "explanation": "It is something that appears bad but produces a beneficial result.",
+      "source": "English_Mock_Test_Day01_Aakash_Sarkar-2.pdf",
+      "id": "Q174"
+    },
+    {
+      "section": "Arithmetic",
+      "topic": "mensuration",
+      "prompt": "The circumference of a circle of radius 7 cm, using 22/7, is:",
+      "options": {
+        "A": "22 cm",
+        "B": "44 cm",
+        "C": "88 cm",
+        "D": "154 cm"
+      },
+      "answer": "B",
+      "explanation": "Circumference = 2 x 22/7 x 7 = 44 cm.",
+      "source": "FOCUS_WBCS_Advanced_Arithmetic_Mock_Test_Set01.pdf",
+      "id": "Q175"
+    },
+    {
+      "section": "General Studies",
+      "topic": "economy",
+      "prompt": "GDP measures the value of final goods and services produced within:",
+      "options": {
+        "A": "a household",
+        "B": "a country",
+        "C": "a bank",
+        "D": "a village only"
+      },
+      "answer": "B",
+      "explanation": "GDP measures domestic production within a country's borders.",
+      "source": "Economy_Current_Affairs_MCQ_UPSC_WBCS.pdf",
+      "id": "Q176"
+    },
+    {
+      "section": "English",
+      "topic": "idiom",
+      "prompt": "'Break the ice' means:",
+      "options": {
+        "A": "start a friendly interaction",
+        "B": "destroy evidence",
+        "C": "feel cold",
+        "D": "end a meeting"
+      },
+      "answer": "A",
+      "explanation": "It means initiate conversation or reduce social awkwardness.",
+      "source": "English_Mock_Test_Day01_Aakash_Sarkar-2.pdf",
+      "id": "Q177"
+    },
+    {
+      "section": "Arithmetic",
+      "topic": "mixture",
+      "prompt": "A 20% salt solution contains salt and water in ratio:",
+      "options": {
+        "A": "1:4",
+        "B": "1:5",
+        "C": "4:1",
+        "D": "5:1"
+      },
+      "answer": "A",
+      "explanation": "20% salt and 80% water gives 20:80 = 1:4.",
+      "source": "Focus_WBCS_Arithmetic_Ch10_Mixture_Alligation_Bilingual (2).pdf",
+      "id": "Q178"
+    },
+    {
+      "section": "General Studies",
+      "topic": "economy",
+      "prompt": "Inflation refers to a sustained rise in the general:",
+      "options": {
+        "A": "employment rate",
+        "B": "price level",
+        "C": "rainfall",
+        "D": "literacy rate"
+      },
+      "answer": "B",
+      "explanation": "Inflation is a sustained increase in the general price level.",
+      "source": "Economy_Current_Affairs_MCQ_UPSC_WBCS.pdf",
+      "id": "Q179"
+    },
+    {
+      "section": "English",
+      "topic": "idiom",
+      "prompt": "'Once in a blue moon' means:",
+      "options": {
+        "A": "very rarely",
+        "B": "every month",
+        "C": "at night",
+        "D": "without warning"
+      },
+      "answer": "A",
+      "explanation": "The expression means on very rare occasions.",
+      "source": "English_Mock_Test_Day01_Aakash_Sarkar-2.pdf",
+      "id": "Q180"
+    },
+    {
+      "section": "Arithmetic",
+      "topic": "partnership",
+      "prompt": "A invests 6,000 for 4 months and B 4,000 for 6 months. Profit ratio is:",
+      "options": {
+        "A": "1:1",
+        "B": "2:3",
+        "C": "3:2",
+        "D": "4:3"
+      },
+      "answer": "A",
+      "explanation": "Capital-time products are 24,000 each, so ratio 1:1.",
+      "source": "Focus_WBCS_Arithmetic_Ch08_Partnership_Bilingual.pdf",
+      "id": "Q181"
+    },
+    {
+      "section": "General Studies",
+      "topic": "economy",
+      "prompt": "A tax imposed directly on an individual's income is a:",
+      "options": {
+        "A": "direct tax",
+        "B": "customs duty",
+        "C": "sales tax",
+        "D": "excise only"
+      },
+      "answer": "A",
+      "explanation": "Income tax is a direct tax because liability is imposed on the taxpayer directly.",
+      "source": "Economy_Current_Affairs_MCQ_UPSC_WBCS.pdf",
+      "id": "Q182"
+    },
+    {
+      "section": "English",
+      "topic": "idiom",
+      "prompt": "'Spill the beans' means:",
+      "options": {
+        "A": "cook a meal",
+        "B": "reveal a secret",
+        "C": "make a mistake",
+        "D": "waste food"
+      },
+      "answer": "B",
+      "explanation": "To spill the beans is to disclose secret information.",
+      "source": "English_Mock_Test_Day01_Aakash_Sarkar-2.pdf",
+      "id": "Q183"
+    },
+    {
+      "section": "Arithmetic",
+      "topic": "ages",
+      "prompt": "A mother is twice her daughter's age. Their total age is sixty-six. Daughter's age is:",
+      "options": {
+        "A": "22",
+        "B": "33",
+        "C": "44",
+        "D": "11"
+      },
+      "answer": "A",
+      "explanation": "Three equal parts total 66; daughter's one part is 22.",
+      "source": "Focus_WBCS_Arithmetic_Ch09_Problems_on_Ages_Bilingual.pdf",
+      "id": "Q184"
+    },
+    {
+      "section": "General Studies",
+      "topic": "economy",
+      "prompt": "The Union Budget is presented in Parliament by the:",
+      "options": {
+        "A": "Home Minister",
+        "B": "Finance Minister",
+        "C": "RBI Governor",
+        "D": "Speaker"
+      },
+      "answer": "B",
+      "explanation": "The Finance Minister presents the Union Budget.",
+      "source": "Economy_Current_Affairs_MCQ_UPSC_WBCS.pdf",
+      "id": "Q185"
+    },
+    {
+      "section": "English",
+      "topic": "idiom",
+      "prompt": "'A man of letters' means:",
+      "options": {
+        "A": "a postman",
+        "B": "a learned person",
+        "C": "a clerk",
+        "D": "a writer of letters only"
+      },
+      "answer": "B",
+      "explanation": "The idiom describes a scholarly or literary person.",
+      "source": "English_Mock_Test_Day01_Aakash_Sarkar-2.pdf",
+      "id": "Q186"
+    },
+    {
+      "section": "English",
+      "topic": "idiom",
+      "prompt": "'Hit the nail on the head' means:",
+      "options": {
+        "A": "miss the point",
+        "B": "say exactly the right thing",
+        "C": "repair furniture",
+        "D": "work slowly"
+      },
+      "answer": "B",
+      "explanation": "It means identify or state something exactly.",
+      "source": "English_Mock_Test_Day01_Aakash_Sarkar-2.pdf",
+      "id": "Q187"
+    },
+    {
+      "section": "English",
+      "topic": "idiom",
+      "prompt": "'At sixes and sevens' means:",
+      "options": {
+        "A": "in confusion",
+        "B": "in agreement",
+        "C": "at six o'clock",
+        "D": "very wealthy"
+      },
+      "answer": "A",
+      "explanation": "The idiom means in a state of disorder or confusion.",
+      "source": "English_Mock_Test_Day01_Aakash_Sarkar-2.pdf",
+      "id": "Q188"
+    },
+    {
+      "section": "English",
+      "topic": "idiom",
+      "prompt": "'Burn the midnight oil' means:",
+      "options": {
+        "A": "waste fuel",
+        "B": "work late at night",
+        "C": "start a fire",
+        "D": "sleep early"
+      },
+      "answer": "B",
+      "explanation": "It means work or study late into the night.",
+      "source": "English_Mock_Test_Day01_Aakash_Sarkar-2.pdf",
+      "id": "Q189"
+    },
+    {
+      "section": "English",
+      "topic": "idiom",
+      "prompt": "'The lion's share' means:",
+      "options": {
+        "A": "the smallest part",
+        "B": "the largest part",
+        "C": "a fair division",
+        "D": "a dangerous share"
+      },
+      "answer": "B",
+      "explanation": "It means the greatest or largest portion.",
+      "source": "English_Mock_Test_Day01_Aakash_Sarkar-2.pdf",
+      "id": "Q190"
+    },
+    {
+      "section": "General Studies",
+      "topic": "computer",
+      "prompt": "CPU stands for:",
+      "options": {
+        "A": "Central Processing Unit",
+        "B": "Computer Primary Utility",
+        "C": "Central Program User",
+        "D": "Control Processing User"
+      },
+      "answer": "A",
+      "explanation": "CPU means Central Processing Unit.",
+      "source": "Elementary_Computer_Knowledge_Part2_WBPSC_IDO_Focus_WBCS.pdf",
+      "id": "Q191"
+    },
+    {
+      "section": "General Studies",
+      "topic": "computer",
+      "prompt": "Which memory is volatile?",
+      "options": {
+        "A": "ROM",
+        "B": "RAM",
+        "C": "DVD",
+        "D": "hard disk"
+      },
+      "answer": "B",
+      "explanation": "RAM normally loses its contents when power is removed.",
+      "source": "Elementary_Computer_Knowledge_Part2_WBPSC_IDO_Focus_WBCS.pdf",
+      "id": "Q192"
+    },
+    {
+      "section": "General Studies",
+      "topic": "computer",
+      "prompt": "The shortcut Ctrl+C generally means:",
+      "options": {
+        "A": "cut",
+        "B": "copy",
+        "C": "close",
+        "D": "compile"
+      },
+      "answer": "B",
+      "explanation": "Ctrl+C is the standard copy shortcut in many desktop applications.",
+      "source": "Elementary_Computer_Knowledge_Part2_WBPSC_IDO_Focus_WBCS.pdf",
+      "id": "Q193"
+    },
+    {
+      "section": "General Studies",
+      "topic": "computer",
+      "prompt": "A web address is commonly called a:",
+      "options": {
+        "A": "URL",
+        "B": "CPU",
+        "C": "GUI",
+        "D": "USB"
+      },
+      "answer": "A",
+      "explanation": "URL means Uniform Resource Locator.",
+      "source": "Elementary_Computer_Knowledge_Part2_WBPSC_IDO_Focus_WBCS.pdf",
+      "id": "Q194"
+    },
+    {
+      "section": "General Studies",
+      "topic": "culture",
+      "prompt": "Bharatanatyam is a classical dance associated mainly with:",
+      "options": {
+        "A": "Tamil Nadu",
+        "B": "Punjab",
+        "C": "Assam",
+        "D": "Gujarat"
+      },
+      "answer": "A",
+      "explanation": "Bharatanatyam developed in Tamil Nadu.",
+      "source": "Chapter8_Classical_Folk_Dances_Bengali_FOCUS_WBCS.pdf",
+      "id": "Q195"
+    },
+    {
+      "section": "General Studies",
+      "topic": "culture",
+      "prompt": "Kathakali is traditionally associated with:",
+      "options": {
+        "A": "Kerala",
+        "B": "Odisha",
+        "C": "Manipur",
+        "D": "Rajasthan"
+      },
+      "answer": "A",
+      "explanation": "Kathakali is a classical dance-drama of Kerala.",
+      "source": "Chapter8_Classical_Folk_Dances_Bengali_FOCUS_WBCS.pdf",
+      "id": "Q196"
+    },
+    {
+      "section": "General Studies",
+      "topic": "culture",
+      "prompt": "The Sattriya dance tradition originated in:",
+      "options": {
+        "A": "Assam",
+        "B": "Bihar",
+        "C": "Goa",
+        "D": "Haryana"
+      },
+      "answer": "A",
+      "explanation": "Sattriya developed in Assam's Vaishnavite monasteries.",
+      "source": "Chapter8_Classical_Folk_Dances_Bengali_FOCUS_WBCS.pdf",
+      "id": "Q197"
+    },
+    {
+      "section": "General Studies",
+      "topic": "culture",
+      "prompt": "The tabla is a:",
+      "options": {
+        "A": "wind instrument",
+        "B": "percussion instrument",
+        "C": "string instrument",
+        "D": "brass instrument"
+      },
+      "answer": "B",
+      "explanation": "Tabla is a pair of tuned percussion drums.",
+      "source": "Ch9_Musical_Instruments_Exponents_FocusWBCS-1.pdf",
+      "id": "Q198"
+    },
+    {
+      "section": "General Studies",
+      "topic": "culture",
+      "prompt": "Durga Puja is especially associated with:",
+      "options": {
+        "A": "West Bengal",
+        "B": "Goa",
+        "C": "Punjab",
+        "D": "Nagaland"
+      },
+      "answer": "A",
+      "explanation": "Durga Puja is a major festival of West Bengal.",
+      "source": "Ch10_Festivals_Fairs_of_India_FocusWBCS.pdf",
+      "id": "Q199"
+    },
+    {
+      "section": "General Studies",
+      "topic": "culture",
+      "prompt": "The Konark Sun Temple is in:",
+      "options": {
+        "A": "Odisha",
+        "B": "Bihar",
+        "C": "Madhya Pradesh",
+        "D": "Karnataka"
+      },
+      "answer": "A",
+      "explanation": "The Konark Sun Temple is located in Odisha.",
+      "source": "Ch12_Temples_and_Monuments_FocusWBCS.pdf",
+      "id": "Q200"
+    },
+    {
+      "section": "General Studies",
+      "topic": "environment",
+      "prompt": "The ozone layer is mainly found in the:",
+      "options": {
+        "A": "troposphere",
+        "B": "stratosphere",
+        "C": "mesosphere",
+        "D": "exosphere"
+      },
+      "answer": "B",
+      "explanation": "Most atmospheric ozone is concentrated in the stratosphere.",
+      "source": "Environmental_Science_600_OneLiners_Part1_FocusWBCS-1.pdf",
+      "id": "Q201"
+    },
+    {
+      "section": "General Studies",
+      "topic": "environment",
+      "prompt": "A major greenhouse gas is:",
+      "options": {
+        "A": "oxygen",
+        "B": "nitrogen",
+        "C": "carbon dioxide",
+        "D": "argon"
+      },
+      "answer": "C",
+      "explanation": "Carbon dioxide is a major anthropogenic greenhouse gas.",
+      "source": "Environmental_Science_600_OneLiners_Part1_FocusWBCS-1.pdf",
+      "id": "Q202"
+    },
+    {
+      "section": "General Studies",
+      "topic": "environment",
+      "prompt": "Project Tiger was launched in India in:",
+      "options": {
+        "A": "1965",
+        "B": "1973",
+        "C": "1984",
+        "D": "1991"
+      },
+      "answer": "B",
+      "explanation": "Project Tiger began in 1973 to conserve tiger populations.",
+      "source": "Ch14_National_Parks_Sanctuaries_Tiger_Reserves_FocusWBCS.pdf",
+      "id": "Q203"
+    },
+    {
+      "section": "General Studies",
+      "topic": "environment",
+      "prompt": "The Sundarbans is famous for its:",
+      "options": {
+        "A": "mangrove forests",
+        "B": "desert dunes",
+        "C": "conifer forests",
+        "D": "alpine meadows"
+      },
+      "answer": "A",
+      "explanation": "The Sundarbans contains extensive tidal mangrove forests.",
+      "source": "Ch14_National_Parks_Sanctuaries_Tiger_Reserves_FocusWBCS.pdf",
+      "id": "Q204"
+    },
+    {
+      "section": "General Studies",
+      "topic": "West Bengal",
+      "prompt": "The capital of West Bengal is:",
+      "options": {
+        "A": "Siliguri",
+        "B": "Kolkata",
+        "C": "Durgapur",
+        "D": "Howrah"
+      },
+      "answer": "B",
+      "explanation": "Kolkata is the capital of West Bengal.",
+      "source": "1000_OneLiners_Part1_Q1-500_FocusWBCS.pdf",
+      "id": "Q205"
+    },
+    {
+      "section": "General Studies",
+      "topic": "West Bengal",
+      "prompt": "The Hooghly is a distributary of the:",
+      "options": {
+        "A": "Ganga",
+        "B": "Yamuna",
+        "C": "Narmada",
+        "D": "Mahanadi"
+      },
+      "answer": "A",
+      "explanation": "The Hooghly is the western distributary of the Ganga delta.",
+      "source": "1000_OneLiners_Part1_Q1-500_FocusWBCS.pdf",
+      "id": "Q206"
+    },
+    {
+      "section": "General Studies",
+      "topic": "West Bengal",
+      "prompt": "Victoria Memorial is located in:",
+      "options": {
+        "A": "Kolkata",
+        "B": "Murshidabad",
+        "C": "Malda",
+        "D": "Darjeeling"
+      },
+      "answer": "A",
+      "explanation": "Victoria Memorial is a landmark in Kolkata.",
+      "source": "Ch12_Temples_and_Monuments_FocusWBCS.pdf",
+      "id": "Q207"
+    },
+    {
+      "section": "General Studies",
+      "topic": "West Bengal",
+      "prompt": "Darjeeling is widely known for:",
+      "options": {
+        "A": "tea",
+        "B": "cotton",
+        "C": "salt",
+        "D": "petroleum"
+      },
+      "answer": "A",
+      "explanation": "Darjeeling is internationally known for its tea.",
+      "source": "1000_OneLiners_Part1_Q1-500_FocusWBCS.pdf",
+      "id": "Q208"
+    },
+    {
+      "section": "General Studies",
+      "topic": "international",
+      "prompt": "The headquarters of the United Nations is in:",
+      "options": {
+        "A": "Geneva",
+        "B": "New York",
+        "C": "Paris",
+        "D": "Vienna"
+      },
+      "answer": "B",
+      "explanation": "The UN headquarters is in New York City.",
+      "source": "Ch36_United_Nations_Bengali_FocusWBCS.pdf",
+      "id": "Q209"
+    },
+    {
+      "section": "General Studies",
+      "topic": "international",
+      "prompt": "The currency of Japan is:",
+      "options": {
+        "A": "won",
+        "B": "yen",
+        "C": "yuan",
+        "D": "ringgit"
+      },
+      "answer": "B",
+      "explanation": "Japan uses the yen.",
+      "source": "Country_Currency_200_MCQ.pdf",
+      "id": "Q210"
+    },
+    {
+      "section": "General Studies",
+      "topic": "international",
+      "prompt": "The headquarters of the WHO is in:",
+      "options": {
+        "A": "Geneva",
+        "B": "Rome",
+        "C": "New Delhi",
+        "D": "London"
+      },
+      "answer": "A",
+      "explanation": "The World Health Organization is headquartered in Geneva.",
+      "source": "Ch35_International_Organizations_Bengali_FocusWBCS.pdf",
+      "id": "Q211"
+    },
+    {
+      "section": "General Studies",
+      "topic": "international",
+      "prompt": "The International Court of Justice is located at:",
+      "options": {
+        "A": "The Hague",
+        "B": "New York",
+        "C": "Paris",
+        "D": "Brussels"
+      },
+      "answer": "A",
+      "explanation": "The ICJ sits at The Hague in the Netherlands.",
+      "source": "Ch35_International_Organizations_Bengali_FocusWBCS.pdf",
+      "id": "Q212"
+    },
+    {
+      "section": "General Studies",
+      "topic": "sports",
+      "prompt": "The term 'love' is used in:",
+      "options": {
+        "A": "cricket",
+        "B": "tennis",
+        "C": "hockey",
+        "D": "boxing"
+      },
+      "answer": "B",
+      "explanation": "Love denotes zero in tennis scoring.",
+      "source": "Ch25_Sports_Terminologies_Bengali_FocusWBCS.pdf",
+      "id": "Q213"
+    },
+    {
+      "section": "General Studies",
+      "topic": "sports",
+      "prompt": "A cricket team has how many players on the fielding side?",
+      "options": {
+        "A": "9",
+        "B": "10",
+        "C": "11",
+        "D": "12"
+      },
+      "answer": "C",
+      "explanation": "Eleven players form a cricket side on the field.",
+      "source": "Ch27_Games_Number_of_Players_Bengali_FocusWBCS.pdf",
+      "id": "Q214"
+    },
+    {
+      "section": "General Studies",
+      "topic": "sports",
+      "prompt": "The term 'checkmate' belongs to:",
+      "options": {
+        "A": "chess",
+        "B": "golf",
+        "C": "polo",
+        "D": "kabaddi"
+      },
+      "answer": "A",
+      "explanation": "Checkmate ends a game of chess when the king cannot escape capture.",
+      "source": "Ch25_Sports_Terminologies_Bengali_FocusWBCS.pdf",
+      "id": "Q215"
+    },
+    {
+      "section": "General Studies",
+      "topic": "awards",
+      "prompt": "The highest civilian award of India is:",
+      "options": {
+        "A": "Padma Shri",
+        "B": "Padma Bhushan",
+        "C": "Bharat Ratna",
+        "D": "Padma Vibhushan"
+      },
+      "answer": "C",
+      "explanation": "Bharat Ratna is India's highest civilian award.",
+      "source": "Ch21_Nobel_BharatRatna_Padma_Bengali_FocusWBCS-1.pdf",
+      "id": "Q216"
+    },
+    {
+      "section": "General Studies",
+      "topic": "awards",
+      "prompt": "The Nobel Prize is not awarded in:",
+      "options": {
+        "A": "Physics",
+        "B": "Chemistry",
+        "C": "Mathematics",
+        "D": "Medicine"
+      },
+      "answer": "C",
+      "explanation": "There is no original Nobel Prize category for mathematics.",
+      "source": "Ch21_Nobel_BharatRatna_Padma_Bengali_FocusWBCS-1.pdf",
+      "id": "Q217"
+    },
+    {
+      "section": "General Studies",
+      "topic": "books",
+      "prompt": "Who wrote 'Discovery of India'?",
+      "options": {
+        "A": "Jawaharlal Nehru",
+        "B": "M K Gandhi",
+        "C": "B R Ambedkar",
+        "D": "Rabindranath Tagore"
+      },
+      "answer": "A",
+      "explanation": "Jawaharlal Nehru wrote The Discovery of India.",
+      "source": "Focus_WBCS_Ch22_Historical_Books_and_Authors.pdf",
+      "id": "Q218"
+    },
+    {
+      "section": "General Studies",
+      "topic": "books",
+      "prompt": "'Gitanjali' was written by:",
+      "options": {
+        "A": "Bankim Chandra Chattopadhyay",
+        "B": "Rabindranath Tagore",
+        "C": "Sarat Chandra",
+        "D": "Kazi Nazrul Islam"
+      },
+      "answer": "B",
+      "explanation": "Rabindranath Tagore wrote Gitanjali.",
+      "source": "Focus_WBCS_Books_and_Authors_481_StaticGK.pdf",
+      "id": "Q219"
+    },
+    {
+      "section": "General Studies",
+      "topic": "biology",
+      "prompt": "Red blood cells primarily transport:",
+      "options": {
+        "A": "oxygen",
+        "B": "hormones only",
+        "C": "bile",
+        "D": "urine"
+      },
+      "answer": "A",
+      "explanation": "Haemoglobin in red blood cells carries oxygen.",
+      "source": "FOCUS_WBCS_Biology_200_OneLiner_Part1_English-1.pdf",
+      "id": "Q220"
+    },
+    {
+      "section": "General Studies",
+      "topic": "biology",
+      "prompt": "The human heart normally has:",
+      "options": {
+        "A": "two chambers",
+        "B": "three chambers",
+        "C": "four chambers",
+        "D": "five chambers"
+      },
+      "answer": "C",
+      "explanation": "The human heart has two atria and two ventricles.",
+      "source": "FOCUS_WBCS_Biology_200_OneLiner_Part1_English-1.pdf",
+      "id": "Q221"
+    },
+    {
+      "section": "General Studies",
+      "topic": "biology",
+      "prompt": "Insulin is secreted by the:",
+      "options": {
+        "A": "liver",
+        "B": "pancreas",
+        "C": "kidney",
+        "D": "thyroid"
+      },
+      "answer": "B",
+      "explanation": "Beta cells of the pancreas secrete insulin.",
+      "source": "Cell_The_Unit_of_Life_Detailed.pdf",
+      "id": "Q222"
+    },
+    {
+      "section": "General Studies",
+      "topic": "chemistry",
+      "prompt": "Common salt is:",
+      "options": {
+        "A": "NaCl",
+        "B": "KCl",
+        "C": "NaOH",
+        "D": "HCl"
+      },
+      "answer": "A",
+      "explanation": "Common salt is sodium chloride, NaCl.",
+      "source": "Acids_Bases_Salts_215_OneLiners_FocusWBCS-1.pdf",
+      "id": "Q223"
+    },
+    {
+      "section": "General Studies",
+      "topic": "chemistry",
+      "prompt": "Rusting of iron requires oxygen and:",
+      "options": {
+        "A": "nitrogen",
+        "B": "moisture",
+        "C": "helium",
+        "D": "sunlight only"
+      },
+      "answer": "B",
+      "explanation": "Iron rusts in the presence of oxygen and moisture.",
+      "source": "Chemistry_in_Everyday_Life_200_MCQ_FocusWBCS.pdf",
+      "id": "Q224"
+    },
+    {
+      "section": "General Studies",
+      "topic": "physics",
+      "prompt": "The SI unit of power is:",
+      "options": {
+        "A": "watt",
+        "B": "joule",
+        "C": "newton",
+        "D": "volt"
+      },
+      "answer": "A",
+      "explanation": "Power is measured in watts.",
+      "source": "Ch32_Units_and_Instruments_Bengali_FocusWBCS.pdf",
+      "id": "Q225"
+    },
+    {
+      "section": "General Studies",
+      "topic": "physics",
+      "prompt": "The speed of light is greatest in:",
+      "options": {
+        "A": "water",
+        "B": "glass",
+        "C": "vacuum",
+        "D": "diamond"
+      },
+      "answer": "C",
+      "explanation": "Light travels fastest in vacuum.",
+      "source": "1000_OneLiners_Part1_Q1-500_FocusWBCS.pdf",
+      "id": "Q226"
+    },
+    {
+      "section": "General Studies",
+      "topic": "physics",
+      "prompt": "A convex lens is generally used as a:",
+      "options": {
+        "A": "magnifier",
+        "B": "barometer",
+        "C": "thermometer",
+        "D": "galvanometer"
+      },
+      "answer": "A",
+      "explanation": "A convex lens can magnify an object when used within its focal length.",
+      "source": "1000_OneLiners_Part1_Q1-500_FocusWBCS.pdf",
+      "id": "Q227"
+    },
+    {
+      "section": "General Studies",
+      "topic": "computer",
+      "prompt": "Binary numbers use the digits:",
+      "options": {
+        "A": "0 and 1",
+        "B": "1 and 2",
+        "C": "0 and 2",
+        "D": "2 and 3"
+      },
+      "answer": "A",
+      "explanation": "Binary notation has base two and uses 0 and 1.",
+      "source": "Elementary_Computer_Knowledge_Part2_WBPSC_IDO_Focus_WBCS.pdf",
+      "id": "Q228"
+    },
+    {
+      "section": "General Studies",
+      "topic": "computer",
+      "prompt": "The full form of HTTP is:",
+      "options": {
+        "A": "HyperText Transfer Protocol",
+        "B": "HighText Transmission Program",
+        "C": "Hyperlink Text Transfer Path",
+        "D": "Host Transfer Text Process"
+      },
+      "answer": "A",
+      "explanation": "HTTP means HyperText Transfer Protocol.",
+      "source": "Elementary_Computer_Knowledge_Part2_WBPSC_IDO_Focus_WBCS.pdf",
+      "id": "Q229"
+    },
+    {
+      "section": "General Studies",
+      "topic": "environment",
+      "prompt": "A species found only in a particular region is called:",
+      "options": {
+        "A": "cosmopolitan",
+        "B": "endemic",
+        "C": "migratory",
+        "D": "invasive"
+      },
+      "answer": "B",
+      "explanation": "An endemic species is native and restricted to a particular area.",
+      "source": "Environmental_Science_600_OneLiners_Part1_FocusWBCS-1.pdf",
+      "id": "Q230"
+    },
+    {
+      "section": "General Studies",
+      "topic": "environment",
+      "prompt": "The Chipko Movement is associated with protection of:",
+      "options": {
+        "A": "forests",
+        "B": "rivers only",
+        "C": "deserts",
+        "D": "historic buildings"
+      },
+      "answer": "A",
+      "explanation": "Chipko was a forest-conservation movement based on tree protection.",
+      "source": "Environmental_Science_600_OneLiners_Part1_FocusWBCS-1.pdf",
+      "id": "Q231"
+    },
+    {
+      "section": "General Studies",
+      "topic": "polity",
+      "prompt": "The 73rd Constitutional Amendment relates to:",
+      "options": {
+        "A": "municipalities",
+        "B": "Panchayati Raj",
+        "C": "fundamental duties",
+        "D": "GST"
+      },
+      "answer": "B",
+      "explanation": "The 73rd Amendment constitutionalised rural Panchayati Raj institutions.",
+      "source": "Amendment of the Constitution-3.pdf",
+      "id": "Q232"
+    },
+    {
+      "section": "General Studies",
+      "topic": "polity",
+      "prompt": "The 74th Constitutional Amendment relates to:",
+      "options": {
+        "A": "urban local bodies",
+        "B": "Emergency",
+        "C": "citizenship",
+        "D": "the Supreme Court"
+      },
+      "answer": "A",
+      "explanation": "The 74th Amendment deals with municipalities and urban local bodies.",
+      "source": "Amendment of the Constitution-3.pdf",
+      "id": "Q233"
+    },
+    {
+      "section": "General Studies",
+      "topic": "history",
+      "prompt": "The Dandi March was associated with the:",
+      "options": {
+        "A": "Salt Satyagraha",
+        "B": "Swadeshi Movement",
+        "C": "Home Rule Movement",
+        "D": "Khilafat Movement"
+      },
+      "answer": "A",
+      "explanation": "Gandhi's 1930 march launched the Salt Satyagraha.",
+      "source": "Focus_WBCS_Ch16_Simon_Commission_Civil_Disobedience.pdf",
+      "id": "Q234"
+    },
+    {
+      "section": "General Studies",
+      "topic": "history",
+      "prompt": "The Simon Commission arrived in India in:",
+      "options": {
+        "A": "1919",
+        "B": "1922",
+        "C": "1928",
+        "D": "1935"
+      },
+      "answer": "C",
+      "explanation": "The Simon Commission came to India in 1928.",
+      "source": "Focus_WBCS_Ch16_Simon_Commission_Civil_Disobedience.pdf",
+      "id": "Q235"
+    },
+    {
+      "section": "General Studies",
+      "topic": "geography",
+      "prompt": "Black soil is particularly suitable for:",
+      "options": {
+        "A": "tea",
+        "B": "cotton",
+        "C": "jute",
+        "D": "rice only"
+      },
+      "answer": "B",
+      "explanation": "Black cotton soil retains moisture and suits cotton cultivation.",
+      "source": "Copy of Indian_Geography_200_MCQs PART 1.pdf",
+      "id": "Q236"
+    },
+    {
+      "section": "General Studies",
+      "topic": "geography",
+      "prompt": "The Coromandel Coast lies along the:",
+      "options": {
+        "A": "Arabian Sea",
+        "B": "Bay of Bengal",
+        "C": "Red Sea",
+        "D": "Indian Ocean west coast"
+      },
+      "answer": "B",
+      "explanation": "The Coromandel Coast is on India's southeastern Bay of Bengal coast.",
+      "source": "Copy of Indian_Geography_200_MCQs PART 1.pdf",
+      "id": "Q237"
+    },
+    {
+      "section": "General Studies",
+      "topic": "geography",
+      "prompt": "The Narmada drains into the:",
+      "options": {
+        "A": "Bay of Bengal",
+        "B": "Arabian Sea",
+        "C": "Chilika Lake",
+        "D": "Sambhar Lake"
+      },
+      "answer": "B",
+      "explanation": "The west-flowing Narmada enters the Arabian Sea.",
+      "source": "Copy of Indian_Geography_200_MCQs PART 1.pdf",
+      "id": "Q238"
+    },
+    {
+      "section": "General Studies",
+      "topic": "culture",
+      "prompt": "Madhubani painting is associated with:",
+      "options": {
+        "A": "Bihar",
+        "B": "Kerala",
+        "C": "Maharashtra",
+        "D": "Sikkim"
+      },
+      "answer": "A",
+      "explanation": "Madhubani or Mithila painting is associated with Bihar.",
+      "source": "Ch13_Paintings_and_Martial_Arts_FocusWBCS-1.pdf",
+      "id": "Q239"
+    },
+    {
+      "section": "General Studies",
+      "topic": "culture",
+      "prompt": "Pattachitra is especially associated with:",
+      "options": {
+        "A": "Odisha",
+        "B": "Punjab",
+        "C": "Himachal Pradesh",
+        "D": "Telangana"
+      },
+      "answer": "A",
+      "explanation": "Pattachitra is a traditional painting style of Odisha.",
+      "source": "Ch13_Paintings_and_Martial_Arts_FocusWBCS-1.pdf",
+      "id": "Q240"
+    },
+    {
+      "section": "General Studies",
+      "topic": "science",
+      "prompt": "The largest gland in the human body is the:",
+      "options": {
+        "A": "pancreas",
+        "B": "liver",
+        "C": "thyroid",
+        "D": "pituitary"
+      },
+      "answer": "B",
+      "explanation": "The liver is the body's largest gland.",
+      "source": "FOCUS_WBCS_Biology_200_OneLiner_Part1_English-1.pdf",
+      "id": "Q241"
+    },
+    {
+      "section": "General Studies",
+      "topic": "science",
+      "prompt": "The SI unit of electric current is:",
+      "options": {
+        "A": "volt",
+        "B": "ampere",
+        "C": "ohm",
+        "D": "coulomb"
+      },
+      "answer": "B",
+      "explanation": "Electric current is measured in amperes.",
+      "source": "Ch32_Units_and_Instruments_Bengali_FocusWBCS.pdf",
+      "id": "Q242"
+    },
+    {
+      "section": "General Studies",
+      "topic": "science",
+      "prompt": "The gas most abundant in Earth's atmosphere is:",
+      "options": {
+        "A": "oxygen",
+        "B": "nitrogen",
+        "C": "carbon dioxide",
+        "D": "hydrogen"
+      },
+      "answer": "B",
+      "explanation": "Nitrogen makes up roughly 78 percent of the atmosphere.",
+      "source": "Environmental_Science_600_OneLiners_Part1_FocusWBCS-1.pdf",
+      "id": "Q243"
+    },
+    {
+      "section": "General Studies",
+      "topic": "economy",
+      "prompt": "The term repo rate refers to the rate at which:",
+      "options": {
+        "A": "banks lend to customers",
+        "B": "RBI lends short-term funds to banks",
+        "C": "government taxes imports",
+        "D": "companies issue shares"
+      },
+      "answer": "B",
+      "explanation": "Repo is the rate for RBI lending to banks against eligible securities.",
+      "source": "Economy_Current_Affairs_MCQ_UPSC_WBCS.pdf",
+      "id": "Q244"
+    },
+    {
+      "section": "General Studies",
+      "topic": "economy",
+      "prompt": "A budget deficit occurs when expenditure is:",
+      "options": {
+        "A": "less than revenue",
+        "B": "equal to revenue",
+        "C": "greater than revenue",
+        "D": "zero"
+      },
+      "answer": "C",
+      "explanation": "A deficit means expenditure exceeds the relevant receipts or revenue.",
+      "source": "Economy_Current_Affairs_MCQ_UPSC_WBCS.pdf",
+      "id": "Q245"
+    },
+    {
+      "section": "General Studies",
+      "topic": "international",
+      "prompt": "The currency of Bangladesh is:",
+      "options": {
+        "A": "taka",
+        "B": "rupee",
+        "C": "kyat",
+        "D": "baht"
+      },
+      "answer": "A",
+      "explanation": "Bangladesh uses the taka.",
+      "source": "Country_Currency_200_MCQ.pdf",
+      "id": "Q246"
+    },
+    {
+      "section": "General Studies",
+      "topic": "international",
+      "prompt": "The headquarters of UNESCO is in:",
+      "options": {
+        "A": "Paris",
+        "B": "Geneva",
+        "C": "Rome",
+        "D": "Nairobi"
+      },
+      "answer": "A",
+      "explanation": "UNESCO is headquartered in Paris.",
+      "source": "Ch35_International_Organizations_Bengali_FocusWBCS.pdf",
+      "id": "Q247"
+    },
+    {
+      "section": "General Studies",
+      "topic": "sports",
+      "prompt": "The Durand Cup is associated with:",
+      "options": {
+        "A": "football",
+        "B": "cricket",
+        "C": "hockey",
+        "D": "tennis"
+      },
+      "answer": "A",
+      "explanation": "The Durand Cup is a football tournament.",
+      "source": "Ch26_Trophies_and_Cups_Bengali_FocusWBCS.pdf",
+      "id": "Q248"
+    },
+    {
+      "section": "General Studies",
+      "topic": "sports",
+      "prompt": "The Olympic symbol has how many rings?",
+      "options": {
+        "A": "four",
+        "B": "five",
+        "C": "six",
+        "D": "seven"
+      },
+      "answer": "B",
+      "explanation": "The Olympic symbol has five interlocking rings.",
+      "source": "Ch29_Olympics_Asian_Commonwealth_Games_Bengali_FocusWBCS.pdf",
+      "id": "Q249"
+    },
+    {
+      "section": "General Studies",
+      "topic": "awards",
+      "prompt": "The Padma awards are announced on the eve of:",
+      "options": {
+        "A": "Independence Day",
+        "B": "Republic Day",
+        "C": "Gandhi Jayanti",
+        "D": "Constitution Day"
+      },
+      "answer": "B",
+      "explanation": "Padma awards are traditionally announced on the eve of Republic Day.",
+      "source": "Ch21_Nobel_BharatRatna_Padma_Bengali_FocusWBCS-1.pdf",
+      "id": "Q250"
+    }
+  ]
+}

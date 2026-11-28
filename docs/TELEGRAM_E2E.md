@@ -17,6 +17,8 @@ QUESTION_PACK_DIR=data/question_packs
 POLL_SECONDS=5
 QUIZ_LENGTH=5
 LOG_LEVEL=INFO
+CONSOLE_LOG_LEVEL=WARNING
+LOG_FILE=logs/staging-clerkship_bot.log
 ```
 
 The `.env.*` ignore rule keeps this file out of Git. Do not paste its values into an issue, test report, or chat.
@@ -49,13 +51,15 @@ Do not run this checklist in the production bot chat unless the owner explicitly
 
 ## Reading the timing evidence
 
-The console emits safe records such as:
+The diagnostic log emits safe records such as:
 
 ```text
 telegram_api method=answerCallbackQuery outcome=ok duration_ms=...
 telegram_api method=editMessageReplyMarkup outcome=ok duration_ms=...
 telegram_update update_id=... outcome=processed duration_ms=...
 ```
+
+The terminal shows warnings and errors only. Set `LOG_LEVEL=DEBUG` in the staging env file when measuring detailed callback timing; never paste the log or staging env file into an issue.
 
 Interpretation:
 

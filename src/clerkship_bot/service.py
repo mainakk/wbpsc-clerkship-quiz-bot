@@ -330,9 +330,9 @@ class QuizBot:
             source_line = f"Source: {question.get('source', 'Source not recorded')}\n"
         batch_label = f"Batch {session['batch_no']}" if session["batch_no"] else "Previous set"
         text = (
-            f"{batch_label} | "
+            f"{source_line}{batch_label} | "
             f"{position + 1}/{session['total']} | "
-            f"{question['section']} - {question['topic']}\n{source_line}\n{question['prompt']}"
+            f"{question['section']} - {question['topic']}\n\n{question['prompt']}"
         )
         draft = rows[position]["draft"]
         keyboard = self._answer_keyboard(question, session_id, position, draft)

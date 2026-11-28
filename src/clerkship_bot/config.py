@@ -31,6 +31,8 @@ class Settings:
     quiz_length: int = 5
     low_bank_threshold: int = 16
     log_level: str = "INFO"
+    console_log_level: str = "WARNING"
+    log_file: Path = PROJECT_ROOT / "logs" / "clerkship_bot.log"
 
     @classmethod
     def from_environment(cls, root: Path = PROJECT_ROOT) -> "Settings":
@@ -46,4 +48,6 @@ class Settings:
             quiz_length=int(os.getenv("QUIZ_LENGTH", "5")),
             low_bank_threshold=int(os.getenv("LOW_BANK_THRESHOLD", "16")),
             log_level=os.getenv("LOG_LEVEL", "INFO").upper(),
+            console_log_level=os.getenv("CONSOLE_LOG_LEVEL", "WARNING").upper(),
+            log_file=Path(os.getenv("LOG_FILE", str(root / "logs" / "clerkship_bot.log"))),
         )

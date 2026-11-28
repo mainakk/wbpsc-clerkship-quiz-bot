@@ -18,7 +18,7 @@ This guide is for the bot owner. Learner access, attempts, quiz sessions, and pr
 - Keep `.env` private and set `TELEGRAM_BOT_TOKEN` plus the owner's numeric `ADMIN_TELEGRAM_ID`.
 - Install the package in the repository's virtual environment with `python -m pip install -e .`.
 - Start the bot with `python -m clerkship_bot` from the repository root. Keep the laptop awake, online, and the process running while learners practice.
-- The owner is responsible for approving only known learner Telegram IDs, checking the local console when an error reference is reported, and keeping question sources and answer keys private.
+- The owner is responsible for approving only known learner Telegram IDs, checking the diagnostic log when an error reference is reported, and keeping question sources and answer keys private.
 
 ## Owner commands for an approved learner
 
@@ -49,7 +49,7 @@ The practice-batch size and preload count are controlled by `QUIZ_LENGTH` in `.e
 
 ## Errors
 
-Unexpected errors are logged with a traceback in the VS Code terminal. The affected learner receives a reference number and a prompt to contact you; you receive a Telegram notice with the reference and error type. Find the matching update ID in the console output. If Telegram or the internet is unavailable, the bot cannot send a Telegram alert; the console records the polling error and the bot retries.
+Unexpected errors are logged with a traceback in `logs/clerkship_bot.log`, with rotated backups when the file reaches its size limit. The VS Code terminal shows warnings and errors only. The affected learner receives a reference number and a prompt to contact you; you receive a Telegram notice with the reference and error type. Find the matching update ID in the diagnostic log. Set `LOG_LEVEL=DEBUG` in the private `.env` for deeper timing investigation; do not paste the log or `.env` into an issue because logs may contain Telegram IDs and operational details. If Telegram or the internet is unavailable, the bot cannot send a Telegram alert; the diagnostic log records the polling error and the bot retries.
 
 Never share the bot token or commit `.env`, source PDFs, or the learner database. Keep the GitHub repository private because it contains answer keys.
 
@@ -57,5 +57,5 @@ Never share the bot token or commit `.env`, source PDFs, or the learner database
 
 - If a learner cannot practice, confirm their numeric ID was approved and that the bot process and laptop have internet access.
 - If `/next` reports no complete batch, inspect the loaded bank and pack files; trailing questions remain pending until enough new questions form a full set of `QUIZ_LENGTH`.
-- If a learner reports an error reference, find the matching traceback in the local VS Code terminal and do not send the exception text to Telegram.
-- If Telegram stops responding, check the console for polling/network errors, restore connectivity, and leave the process running so polling can retry.
+- If a learner reports an error reference, find the matching traceback in `logs/clerkship_bot.log` and do not send the exception text to Telegram.
+- If Telegram stops responding, check the terminal for warnings/errors and the diagnostic log for polling/network details, restore connectivity, and leave the process running so polling can retry.

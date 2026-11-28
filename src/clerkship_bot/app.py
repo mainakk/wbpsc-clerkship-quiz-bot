@@ -8,6 +8,7 @@ import time
 
 from .config import Settings
 from .question_bank import load_question_bank
+from .logging_setup import configure_logging
 from .process_lock import SingleInstanceLock
 from .service import QuizBot
 from .storage import Database
@@ -18,10 +19,7 @@ log = logging.getLogger(__name__)
 
 def main() -> None:
     settings = Settings.from_environment()
-    logging.basicConfig(
-        level=getattr(logging, settings.log_level, logging.INFO),
-        format="%(asctime)s %(levelname)s %(name)s %(message)s",
-    )
+    configure_logging(settings)
     if not settings.token:
         raise SystemExit("Set TELEGRAM_BOT_TOKEN in the local .env file first.")
     if not settings.bank_path.exists():

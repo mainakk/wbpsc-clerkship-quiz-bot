@@ -10,7 +10,7 @@ A local Telegram bot for WBPSC Clerkship Part-I practice. It delivers configurab
 - Answers, score, and explanations appear after the batch.
 - New question packs are loaded live when Telegram updates arrive.
 - Learners require owner approval; their histories are separate.
-- Processing errors are logged with a traceback to the running console. Learners get a safe reference number; the owner receives a Telegram alert telling them where to find the log.
+- Processing errors are logged with a traceback to the rotating local diagnostic log. The console is limited to warnings and errors; learners get a safe reference number and the owner receives a Telegram alert telling them where to find the log.
 - A lock beside the SQLite database prevents two bot processes from polling Telegram at the same time.
 - Active quiz sessions are stored in SQLite. After a restart, the bot resends each interrupted batch and the learner continues from the next unanswered question; the database is not replaced or reset.
 
@@ -40,7 +40,7 @@ The bot uses Telegram long polling; no public port or webhook is needed. It is u
 
 ## Errors while practicing
 
-If the bot hits an error while handling a learner action, the traceback appears in the VS Code terminal running the bot. The learner receives a message asking them to contact the owner and share a reference number; the owner gets that reference and the error type in Telegram. Use the reference to locate the matching `Could not process update ...` traceback in the console. If the laptop loses internet or Telegram itself is unreachable, the bot cannot send a Telegram notice; it logs the polling failure in the console and retries.
+If the bot hits an error while handling a learner action, the traceback is written to `logs/clerkship_bot.log` (with a few rotated backups). The terminal shows warnings and errors only. The learner receives a message asking them to contact the owner and share a reference number; the owner gets that reference and the error type in Telegram. Use the reference and update ID to locate the matching `Could not process update ...` traceback in the diagnostic log. Set `LOG_LEVEL=DEBUG` in the private `.env` when a detailed timing investigation is needed; keep `CONSOLE_LOG_LEVEL=WARNING` to avoid flooding the terminal. If the laptop loses internet or Telegram itself is unreachable, the bot cannot send a Telegram notice; it logs the polling failure and retries.
 
 ## Telegram commands
 

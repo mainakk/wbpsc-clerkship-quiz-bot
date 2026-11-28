@@ -101,8 +101,7 @@ class QuizServiceTests(unittest.TestCase):
                 ).fetchall()
             self.assertEqual([row["question_id"] for row in rows], [f"Q{n:03}" for n in range(9, 17)])
             prompt = next(message[1] for message in telegram.messages if "Question 9?" in message[1])
-            self.assertTrue(prompt.startswith("Batch 2 | 1/8"))
-            self.assertIn("Source: sample.pdf", prompt)
+            self.assertTrue(prompt.startswith("Source: sample.pdf\nBatch 2 | 1/8"))
 
     def test_start_preloads_every_question_in_the_batch(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
