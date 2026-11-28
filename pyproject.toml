@@ -1,6 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "wbpsc-clerkship-quiz-bot"
-version = "0.1.0"
-description = "Local Telegram quiz bot for WBPSC Clerkship practice"
+version = "0.2.0"
+description = "Telegram practice bot for WBPSC Clerkship question packs"
 requires-python = ">=3.11"
 dependencies = []
+
+[project.optional-dependencies]
+dev = ["PyYAML>=6,<7"]
+
+[project.scripts]
+wbpsc-clerkship-bot = "clerkship_bot.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

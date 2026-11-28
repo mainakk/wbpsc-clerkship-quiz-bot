@@ -1,37 +1,31 @@
-# Generate the next question batch
+# Generate the next question pack
 
-Use the `wbpsc-question-batches` Codex skill when the current bank is running low or you want to add more practice questions.
+Use the `wbpsc-question-batches` Codex skill when more exam questions are needed or the bot reports that the bank is running low. It creates question packs; the bot creates the learner-facing eight-question batches.
 
 ## Run the skill
 
-1. Open the bot project in Codex Desktop. The skill is included at `.agents/skills/wbpsc-question-batches/SKILL.md` and is also installed in the owner's local Codex skills folder.
-2. Start a Codex chat with access to the local Telegram materials folder and this repository.
-3. Ask Codex to run the skill, for example:
+1. Open the bot repository in Codex Desktop or the Codex VS Code extension, with access to the Telegram materials folder at `G:\My Drive\Telegram`.
+2. Invoke the skill and request a pack size. For example:
 
-   > `$wbpsc-question-batches Generate the next batch of 50 questions.`
+   > `$wbpsc-question-batches Generate a new question pack of 50 questions.`
 
-   You can request a smaller batch or specify topics instead.
+   Ask for a different size (roughly 50–500) or topic mix when useful.
 
-4. Codex reviews the available exam materials, checks that IDs do not collide with existing questions, and saves a new JSON batch under `data/batches/` (for example, `batch_002.json`). Each question includes its source PDF filename.
-5. Review the saved batch and have Codex commit/push it if you want the repository to carry it to another computer.
+3. Codex reviews recent WBPSC Clerkship papers, mocks, and keys first, then uses older common-syllabus material for variety. It assigns globally unique question IDs and writes a new JSON corpus file such as `data/question_packs/pack_002.json`.
+4. Review the resulting pack and its source filenames. If you want GitHub to carry the file to another laptop, have Codex commit and push it.
 
-The starter bank is Batch 1. Each later file's number becomes its batch number. In Telegram, use `/batches` to see the list, `/batch 2` to start an 8-question set from Batch 2, `/next` for a mixed set across the bank, or `/previous` to repeat your last completed set.
+## How the bot uses a pack
 
-## Have the bot load it
+The starter `data/question_bank.json` and added `pack_NNN.json` files form one ordered corpus. Pack numbers identify JSON files only. The bot turns the combined questions into numbered **practice batches** of eight, starting at Batch 1. Practice-batch numbers are a separate sequence from pack numbers.
 
-The bot scans `data/batches/*.json` when it handles Telegram updates. If Codex saved the file in the same local project folder from which the bot is running, the bot will load it on the next incoming Telegram message without restarting. If the batch was only pushed to GitHub or saved elsewhere, sync/copy it into this laptop's `data/batches/` folder first.
+For example, 50 questions make six complete practice batches plus two pending questions. The bot reports `/batches` as `[1, 6]` and says that two more questions are needed for Batch 7. The next pack appends questions; its first six questions combine with those two pending questions to form Batch 7. Existing batches remain stable as long as earlier packs and their question order are not changed.
 
-## On another Codex account or computer
+The running bot reloads packs on the next Telegram update. If Codex wrote the pack in the same local repository folder the bot is using, no restart is needed. If the pack is only on GitHub or another computer, sync it into `data/question_packs/` on the bot laptop first.
 
-The repository contains the skill instructions, but Codex skills are installed per user. Copy `.agents/skills/wbpsc-question-batches/` into that user's `.agents/skills/wbpsc-question-batches/` directory, then restart Codex or open a new chat if the skill is not available. That user also needs access to the source PDFs and repository.
+## Codex skill on another account
+
+The repository contains the skill definition at `.agents/skills/wbpsc-question-batches/SKILL.md`. Codex skills are installed per user; copy that skill folder into the other user's `.agents/skills/wbpsc-question-batches/` directory and open a new agent session. That user also needs access to the repository and source PDFs.
 
 ## Optional skill format validation
 
-The `requirements-dev.txt` file contains PyYAML for the Codex skill format validator. From the project folder, create and prepare the local virtual environment with:
-
-```powershell
-py -m venv .venv
-.\.venv\Scripts\python -m pip install -r requirements-dev.txt
-```
-
-Then run the `quick_validate.py` script from the installed Codex `skill-creator` tools, passing the local `wbpsc-question-batches` skill folder. Its exact location may vary by Codex installation. Validation checks the skill file format; it does not review generated question accuracy.
+Install the development tools in the project's virtual environment, then run the installed Codex `skill-creator` tool `quick_validate.py` against the skill folder. Its path varies by Codex installation. The validator checks skill-file structure, not answer accuracy; run the bot's unit suite with `python -m unittest discover -s tests -v` to check pack loading, batch formation, service commands, and database migration.

@@ -1,46 +1,36 @@
----
-name: wbpsc-question-batches
-description: Prepare the next validated WBPSC Clerkship Telegram quiz batch from the user's local exam materials when asked to generate or refresh the question bank.
-metadata:
-  short-description: Build a Clerkship quiz batch
----
+# WBPSC Clerkship question packs
 
-# WBPSC Clerkship question batches
-
-Use this skill when the user asks for another batch for the WBPSC Clerkship quiz bot.
+Use this skill when the user asks to generate or refresh a question pack for the WBPSC Clerkship Telegram quiz bot.
 
 ## Project locations
 
 - Bot repository: `C:\Users\maina\source\wbpsc-clerkship-quiz-bot`
 - Source materials: `G:\My Drive\Telegram`
-- Existing starter bank: `data/question_bank.json` in the repository
-- New batches: `data/batches/batch_NNN.json` in the repository
+- Starter question corpus: `data/question_bank.json`
+- Additional question packs: `data/question_packs/pack_NNN.json`
 
-## Workflow
+## Terms and workflow
 
-1. Inspect the current bank and every existing batch. Read the project README and instructions before editing. Preserve the existing schema and assign question IDs that do not collide with any existing IDs, continuing the `Q001` sequence.
-2. Review the available exam PDFs in the Telegram materials folder. Prefer recent WBPSC Clerkship papers, mocks, and answer keys. Use older materials for overlapping syllabus topics where they add useful variety. Avoid copying question wording verbatim; create clear exam-style MCQs grounded in the materials.
-3. Prepare 50 questions by default, with varied coverage across English, Arithmetic, and General Studies. If the user requests a different size or topic mix, follow that request. Include four plausible options, one defensible correct answer, a concise explanation, and the source PDF filename for every item.
-4. Check answer keys against the provided answer keys or reliable references. Browse when a factual explanation is uncertain, time-sensitive, or unsupported by the local materials. Record the source filename in `source`; add a `verification_source` URL when online verification materially supports the answer.
-5. Save a new batch file only. Use the next available sequential filename, such as `batch_002.json`, and the bot schema:
+1. Read the repository `AGENTS.md`, README, and current question bank. Inspect every existing pack. A **question pack** is a JSON corpus file; a **practice batch** is the learner-facing group of eight questions. These have separate numbering.
+2. Prefer recent WBPSC Clerkship papers, mocks, and answer keys. Use older materials for shared syllabus topics and variety. Avoid copying source wording verbatim.
+3. Prepare 50 questions by default, unless the user requests another count (roughly 50–500 is expected) or topic mix. Vary English, Arithmetic, and General Studies. Order questions so each consecutive group of eight is mixed across sections/topics instead of placing a whole section together. Each question needs four plausible options, one defensible answer, an explanation, and the source PDF filename in `source`.
+4. Check answers against provided keys or reliable references. Browse when explanations are uncertain, time-sensitive, or unsupported locally. Add `verification_source` when an online source materially supports an answer.
+5. Continue globally unique IDs (`Q001`, `Q002`, ...). Choose the next pack filename, such as `pack_002.json`; pack numbers must not be confused with practice-batch numbers. The JSON shape is:
 
    ```json
    {
-     "title": "WBPSC Clerkship Practice Batch 2",
+     "title": "WBPSC Clerkship Question Pack 2",
      "version": 2,
      "prepared_on": "YYYY-MM-DD",
      "question_count": 50,
-     "notes": "New paraphrased MCQs with checked answers and explanations.",
+     "notes": "Paraphrased MCQs with checked answers and explanations.",
      "questions": []
    }
    ```
 
-   Each question must include `id`, `section`, `topic`, `prompt`, `options`, `answer`, `explanation`, and `source`. Use the existing bank's section names and option format. Do not edit old batches or the starter bank to insert a new batch.
-6. Validate the resulting JSON, required fields, unique IDs within the complete bank, answer membership in the options, and the declared question count. Re-read the saved file and report the batch filename, number of questions, topic coverage, and any notable source or answer limitations.
-7. The running bot checks for new batch JSON as Telegram updates arrive. Save directly into this local repository folder when available; otherwise commit or sync the batch to the bot laptop first. The existing bot log reports loaded question totals. Do not add source PDFs, answer-key dumps, Telegram credentials, or the SQLite learner database to Git.
+   Every question must include `id`, `section`, `topic`, `prompt`, `options`, `answer`, `explanation`, and `source`. Use the current bank's option format and section names.
+6. Save a new file under `data/question_packs/`; do not edit old packs or the starter file. Validate JSON syntax, fields, answer membership, declared count, and IDs against the entire combined corpus. Re-read the saved output.
+7. The bot appends packs in numeric filename order and groups the combined ordered questions into sets of eight. Remainders stay pending for the next pack, so no questions are lost. Existing pack content/order must remain append-only after learners start, to preserve batch numbers. Report the current practice-batch range (`[1, max]`) and pending count.
+8. If the bot reads this same local repository, it loads the saved pack on the next Telegram update. Otherwise sync the pack to the bot laptop. Never commit source PDFs, key dumps, `.env`, or the SQLite learner database.
 
-## Boundaries
-
-- Do not claim the bot has loaded a batch unless the file is present in its configured local batch folder and a subsequent Telegram update causes it to reload.
-- Do not expose answers in learner-facing question prompts; the bot reveals them after the learner completes the set.
-- Keep source attribution attached to every question so the bot can display the PDF filename.
+Keep answers hidden in learner prompts; the bot shows them after each eight-question batch. Retain `source` so PDFs can be shown during practice.

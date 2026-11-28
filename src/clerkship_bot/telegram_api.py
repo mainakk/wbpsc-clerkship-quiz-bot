@@ -1,0 +1,47 @@
+"""Small Telegram Bot API client implemented with the Python standard library."""
+
+from __future__ import annotations
+
+import json
+import urllib.error
+import urllib.request
+from typing import Any
+
+
+class TelegramClient:
+    def __init__(self, token: str, timeout: int = 40):
+        self.api_root = f"https://api.telegram.org/bot{token}"
+        self.timeout = timeout
+
+    def call(self, method: str, payload: dict[str, Any]) -> Any:
+        body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+        request = urllib.request.Request(
+            f"{self.api_root}/{method}", data=body,
+            headers={"Content-Type": "application/json"}, method="POST",
+        )
+        try:
+            with urllib.request.urlopen(request, timeout=self.timeout) as response:
+                result = json.loads(response.read().decode("utf-8"))
+        except urllib.error.URLError as exc:
+            raise RuntimeError(f"Telegram request failed: {exc}") from exc
+        if not result.get("ok"):
+            raise RuntimeError(f"Telegram API error in {method}: {result}")
+        return result.get("result")
+
+    def send_message(self, chat_id: int, text: str, markup: dict[str, Any] | None = None) -> None:
+        payload: dict[str, Any] = {"chat_id": chat_id, "text": text}
+        if markup is not None:
+            payload["reply_markup"] = markup
+        self.call("sendMessage", payload)
+
+    def answer_callback(self, callback_id: str, text: str) -> None:
+        self.call("answerCallbackQuery", {"callback_query_id": callback_id, "text": text})
+
+    def get_updates(self, offset: int | None, timeout: int) -> list[dict[str, Any]]:
+        payload: dict[str, Any] = {
+            "timeout": timeout,
+            "allowed_updates": ["message", "callback_query"],
+        }
+        if offset is not None:
+            payload["offset"] = offset
+        return self.call("getUpdates", payload) or []

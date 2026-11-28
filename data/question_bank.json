@@ -66,6 +66,21 @@
       "source": "Mock_Test_21_WBPSC_Clerkship_Aakash_Sarkar (1).pdf"
     },
     {
+      "id": "Q007",
+      "section": "Arithmetic",
+      "topic": "divisibility",
+      "prompt": "What is the greatest four-digit number exactly divisible by 88?",
+      "options": {
+        "A": "9856",
+        "B": "9900",
+        "C": "9988",
+        "D": "9944"
+      },
+      "answer": "D",
+      "explanation": "88 x 113 = 9944; the next multiple, 10032, has five digits.",
+      "source": "Mock_Test_21_WBPSC_Clerkship_Aakash_Sarkar (1).pdf"
+    },
+    {
       "id": "Q005",
       "section": "General Studies",
       "topic": "history",
@@ -96,21 +111,6 @@
       "source": "Mock_Test_21_WBPSC_Clerkship_Aakash_Sarkar (1).pdf"
     },
     {
-      "id": "Q007",
-      "section": "Arithmetic",
-      "topic": "divisibility",
-      "prompt": "What is the greatest four-digit number exactly divisible by 88?",
-      "options": {
-        "A": "9856",
-        "B": "9900",
-        "C": "9988",
-        "D": "9944"
-      },
-      "answer": "D",
-      "explanation": "88 x 113 = 9944; the next multiple, 10032, has five digits.",
-      "source": "Mock_Test_21_WBPSC_Clerkship_Aakash_Sarkar (1).pdf"
-    },
-    {
       "id": "Q008",
       "section": "General Studies",
       "topic": "geography",
@@ -123,81 +123,6 @@
       },
       "answer": "B",
       "explanation": "Kanha National Park is in Madhya Pradesh.",
-      "source": "Mock_Test_21_WBPSC_Clerkship_Aakash_Sarkar (1).pdf"
-    },
-    {
-      "id": "Q009",
-      "section": "General Studies",
-      "topic": "history",
-      "prompt": "Put these events in chronological order: (1) Writers' Building attack by Benoy, Badal and Dinesh; (2) Bengal Partition under Curzon; (3) Pabna peasant revolt; (4) Indian Association founded by Surendranath Banerjee.",
-      "options": {
-        "A": "3, 2, 4, 1",
-        "B": "3, 4, 1, 2",
-        "C": "4, 3, 2, 1",
-        "D": "3, 4, 2, 1"
-      },
-      "answer": "D",
-      "explanation": "Pabna movement (1873-76) preceded the Indian Association (1876); Bengal was partitioned in 1905; the Writers' Building attack occurred in 1930.",
-      "source": "Mock_Test_21_WBPSC_Clerkship_Aakash_Sarkar (1).pdf"
-    },
-    {
-      "id": "Q010",
-      "section": "General Studies",
-      "topic": "polity",
-      "prompt": "Assertion: Delhi has a Legislative Assembly. Reason: Delhi's Lieutenant Governor is appointed by the President. Choose the best relationship.",
-      "options": {
-        "A": "Both true and the reason explains the assertion",
-        "B": "Both true but the reason does not explain the assertion",
-        "C": "Assertion true, reason false",
-        "D": "Assertion false, reason true"
-      },
-      "answer": "B",
-      "explanation": "Both statements are true, but the President's appointment of the LG does not explain why Delhi has a Legislative Assembly.",
-      "source": "Mock_Test_21_WBPSC_Clerkship_Aakash_Sarkar (1).pdf"
-    },
-    {
-      "id": "Q011",
-      "section": "Arithmetic",
-      "topic": "work_rate",
-      "prompt": "A can finish a job in 6 days and B in 8 days. With C they finish in 3 days and earn Rs 3,200. What is C's share if payment follows work done?",
-      "options": {
-        "A": "Rs 400",
-        "B": "Rs 600",
-        "C": "Rs 800",
-        "D": "Rs 1,200"
-      },
-      "answer": "A",
-      "explanation": "A+B rate is 7/24; the combined rate is 1/3, so C's rate is 1/24. In 3 days C completes 1/8 of the work and earns Rs 400.",
-      "source": "Mock_Test_21_WBPSC_Clerkship_Aakash_Sarkar (1).pdf"
-    },
-    {
-      "id": "Q012",
-      "section": "Arithmetic",
-      "topic": "speed_distance",
-      "prompt": "A boat travels at 15 km/h in still water; the stream runs at 3 km/h. How long for a 36 km downstream trip and the 36 km return upstream?",
-      "options": {
-        "A": "4 hours",
-        "B": "5 hours",
-        "C": "4 hours 48 minutes",
-        "D": "6 hours"
-      },
-      "answer": "B",
-      "explanation": "Downstream speed is 18 km/h and upstream speed is 12 km/h; total time is 36/18+36/12=5 hours.",
-      "source": "Mock_Test_21_WBPSC_Clerkship_Aakash_Sarkar (1).pdf"
-    },
-    {
-      "id": "Q013",
-      "section": "Arithmetic",
-      "topic": "compound_interest",
-      "prompt": "A sum doubles in 5 years at compound interest. At the same rate, how long to become eight times the original?",
-      "options": {
-        "A": "15 years",
-        "B": "20 years",
-        "C": "40 years",
-        "D": "35 years"
-      },
-      "answer": "A",
-      "explanation": "Eight is 2 cubed, so three 5-year doubling periods are needed: 15 years.",
       "source": "Mock_Test_21_WBPSC_Clerkship_Aakash_Sarkar (1).pdf"
     },
     {
@@ -246,6 +171,81 @@
       "source": "Mock_Test_21_WBPSC_Clerkship_Aakash_Sarkar (1).pdf"
     },
     {
+      "id": "Q011",
+      "section": "Arithmetic",
+      "topic": "work_rate",
+      "prompt": "A can finish a job in 6 days and B in 8 days. With C they finish in 3 days and earn Rs 3,200. What is C's share if payment follows work done?",
+      "options": {
+        "A": "Rs 400",
+        "B": "Rs 600",
+        "C": "Rs 800",
+        "D": "Rs 1,200"
+      },
+      "answer": "A",
+      "explanation": "A+B rate is 7/24; the combined rate is 1/3, so C's rate is 1/24. In 3 days C completes 1/8 of the work and earns Rs 400.",
+      "source": "Mock_Test_21_WBPSC_Clerkship_Aakash_Sarkar (1).pdf"
+    },
+    {
+      "id": "Q012",
+      "section": "Arithmetic",
+      "topic": "speed_distance",
+      "prompt": "A boat travels at 15 km/h in still water; the stream runs at 3 km/h. How long for a 36 km downstream trip and the 36 km return upstream?",
+      "options": {
+        "A": "4 hours",
+        "B": "5 hours",
+        "C": "4 hours 48 minutes",
+        "D": "6 hours"
+      },
+      "answer": "B",
+      "explanation": "Downstream speed is 18 km/h and upstream speed is 12 km/h; total time is 36/18+36/12=5 hours.",
+      "source": "Mock_Test_21_WBPSC_Clerkship_Aakash_Sarkar (1).pdf"
+    },
+    {
+      "id": "Q009",
+      "section": "General Studies",
+      "topic": "history",
+      "prompt": "Put these events in chronological order: (1) Writers' Building attack by Benoy, Badal and Dinesh; (2) Bengal Partition under Curzon; (3) Pabna peasant revolt; (4) Indian Association founded by Surendranath Banerjee.",
+      "options": {
+        "A": "3, 2, 4, 1",
+        "B": "3, 4, 1, 2",
+        "C": "4, 3, 2, 1",
+        "D": "3, 4, 2, 1"
+      },
+      "answer": "D",
+      "explanation": "Pabna movement (1873-76) preceded the Indian Association (1876); Bengal was partitioned in 1905; the Writers' Building attack occurred in 1930.",
+      "source": "Mock_Test_21_WBPSC_Clerkship_Aakash_Sarkar (1).pdf"
+    },
+    {
+      "id": "Q010",
+      "section": "General Studies",
+      "topic": "polity",
+      "prompt": "Assertion: Delhi has a Legislative Assembly. Reason: Delhi's Lieutenant Governor is appointed by the President. Choose the best relationship.",
+      "options": {
+        "A": "Both true and the reason explains the assertion",
+        "B": "Both true but the reason does not explain the assertion",
+        "C": "Assertion true, reason false",
+        "D": "Assertion false, reason true"
+      },
+      "answer": "B",
+      "explanation": "Both statements are true, but the President's appointment of the LG does not explain why Delhi has a Legislative Assembly.",
+      "source": "Mock_Test_21_WBPSC_Clerkship_Aakash_Sarkar (1).pdf"
+    },
+    {
+      "id": "Q036",
+      "section": "General Studies",
+      "topic": "history",
+      "prompt": "The Pala ruler Gopala was elected to end the condition of disorder known as:",
+      "options": {
+        "A": "Matsyanyaya",
+        "B": "Digvijaya",
+        "C": "Ashvamedha",
+        "D": "Rajadharma"
+      },
+      "answer": "A",
+      "explanation": "Matsyanyaya ('law of the fishes') describes the strong preying on the weak; Gopala's election is associated with ending this disorder.",
+      "source": "Mock_Test_21_WBPSC_Clerkship_Aakash_Sarkar (1).pdf"
+    },
+    {
       "id": "Q017",
       "section": "English",
       "topic": "tense",
@@ -291,94 +291,19 @@
       "source": "Mock_Test_21_WBPSC_Clerkship_Aakash_Sarkar (1).pdf"
     },
     {
-      "id": "Q020",
-      "section": "English",
-      "topic": "synonym",
-      "prompt": "A synonym of 'plausible' is:",
+      "id": "Q013",
+      "section": "Arithmetic",
+      "topic": "compound_interest",
+      "prompt": "A sum doubles in 5 years at compound interest. At the same rate, how long to become eight times the original?",
       "options": {
-        "A": "absurd",
-        "B": "credible",
-        "C": "pleasant",
-        "D": "praiseworthy"
-      },
-      "answer": "B",
-      "explanation": "Plausible means seeming reasonable or believable; credible is the closest option.",
-      "source": "Mock_Test_21_WBPSC_Clerkship_Aakash_Sarkar (1).pdf"
-    },
-    {
-      "id": "Q021",
-      "section": "English",
-      "topic": "article",
-      "prompt": "Choose the correct phrase.",
-      "options": {
-        "A": "a honest person",
-        "B": "an honest person",
-        "C": "the honest person always",
-        "D": "honest an person"
-      },
-      "answer": "B",
-      "explanation": "The h in 'honest' is silent, so the word begins with a vowel sound and takes 'an'.",
-      "source": "Mock_Test_21_WBPSC_Clerkship_Aakash_Sarkar (1).pdf"
-    },
-    {
-      "id": "Q022",
-      "section": "English",
-      "topic": "question_tag",
-      "prompt": "Complete: 'Hardly anyone came to the meeting, ___?'",
-      "options": {
-        "A": "did they",
-        "B": "didn't they",
-        "C": "did he",
-        "D": "didn't he"
+        "A": "15 years",
+        "B": "20 years",
+        "C": "40 years",
+        "D": "35 years"
       },
       "answer": "A",
-      "explanation": "'Hardly' makes the statement negative in meaning, so it takes a positive tag. 'Anyone' can be referred to by 'they'.",
+      "explanation": "Eight is 2 cubed, so three 5-year doubling periods are needed: 15 years.",
       "source": "Mock_Test_21_WBPSC_Clerkship_Aakash_Sarkar (1).pdf"
-    },
-    {
-      "id": "Q023",
-      "section": "English",
-      "topic": "subject_verb_agreement",
-      "prompt": "Choose the correct sentence.",
-      "options": {
-        "A": "The news are not true.",
-        "B": "The news is not true.",
-        "C": "The news were not true.",
-        "D": "The news have not true."
-      },
-      "answer": "B",
-      "explanation": "'News' is grammatically singular and takes 'is'.",
-      "source": "Mock_Test_21_WBPSC_Clerkship_Aakash_Sarkar (1).pdf"
-    },
-    {
-      "id": "Q024",
-      "section": "English",
-      "topic": "word_choice",
-      "prompt": "A person who leaves their own country to settle elsewhere is an:",
-      "options": {
-        "A": "emissary",
-        "B": "immigrant",
-        "C": "migrant",
-        "D": "emigrant"
-      },
-      "answer": "D",
-      "explanation": "From the country of departure, the person is an emigrant; from the destination's perspective, they are an immigrant.",
-      "source": "Mock_Test_21_WBPSC_Clerkship_Aakash_Sarkar (1).pdf"
-    },
-    {
-      "id": "Q025",
-      "section": "English",
-      "topic": "preposition_gerund",
-      "prompt": "Complete: 'I look forward ___ from you.'",
-      "options": {
-        "A": "to hear",
-        "B": "hearing",
-        "C": "to hearing",
-        "D": "for hearing"
-      },
-      "answer": "C",
-      "explanation": "The expression is 'look forward to'; here 'to' is a preposition and is followed by the gerund 'hearing'.",
-      "source": "WBPSC_Clerkship_English_PYQ_Solved_Focus_WBCS.pdf"
     },
     {
       "id": "Q026",
@@ -393,156 +318,6 @@
       },
       "answer": "C",
       "explanation": "Selling price for 10% profit is Rs 528. Since this is 88% of marked price, the marked price is 528/0.88 = Rs 600.",
-      "source": "Mock_Test_21_WBPSC_Clerkship_Aakash_Sarkar (1).pdf"
-    },
-    {
-      "id": "Q027",
-      "section": "Arithmetic",
-      "topic": "partnership",
-      "prompt": "A invests Rs 20,000 for a full year. B invests Rs 30,000 and their profit ratio is A:B = 2:1. How many months after the year begins did B join?",
-      "options": {
-        "A": "4",
-        "B": "6",
-        "C": "8",
-        "D": "9"
-      },
-      "answer": "C",
-      "explanation": "A's capital-time is 20,000x12=240,000. B's must be half: 120,000, equal to 30,000x4 months. B joined after 8 months.",
-      "source": "Mock_Test_21_WBPSC_Clerkship_Aakash_Sarkar (1).pdf"
-    },
-    {
-      "id": "Q028",
-      "section": "Arithmetic",
-      "topic": "pipes_cisterns",
-      "prompt": "Two inlet pipes fill a tank in 20 and 30 minutes; an outlet empties it in 15 minutes. With all three open, the empty tank fills in:",
-      "options": {
-        "A": "12 min",
-        "B": "30 min",
-        "C": "45 min",
-        "D": "60 min"
-      },
-      "answer": "D",
-      "explanation": "Net rate = 1/20+1/30-1/15 = 1/60 tank per minute; filling takes 60 minutes.",
-      "source": "Mock_Test_21_WBPSC_Clerkship_Aakash_Sarkar (1).pdf"
-    },
-    {
-      "id": "Q029",
-      "section": "Arithmetic",
-      "topic": "percentages",
-      "prompt": "A's salary is 25% more than B's. By what percentage is B's salary less than A's?",
-      "options": {
-        "A": "25%",
-        "B": "20%",
-        "C": "16 2/3%",
-        "D": "30%"
-      },
-      "answer": "B",
-      "explanation": "If B=100 then A=125; the difference 25 is 20% of A.",
-      "source": "Mock_Test_21_WBPSC_Clerkship_Aakash_Sarkar (1).pdf"
-    },
-    {
-      "id": "Q030",
-      "section": "Arithmetic",
-      "topic": "factors",
-      "prompt": "How many positive divisors does 360 have?",
-      "options": {
-        "A": "18",
-        "B": "20",
-        "C": "24",
-        "D": "36"
-      },
-      "answer": "C",
-      "explanation": "360=2^3 x 3^2 x 5; number of divisors=(3+1)(2+1)(1+1)=24.",
-      "source": "Mock_Test_21_WBPSC_Clerkship_Aakash_Sarkar (1).pdf"
-    },
-    {
-      "id": "Q031",
-      "section": "Arithmetic",
-      "topic": "average",
-      "prompt": "Thirty students average 14 years of age. With their teacher included, the average of all 31 people is 15. The teacher's age is:",
-      "options": {
-        "A": "45",
-        "B": "46",
-        "C": "15",
-        "D": "44"
-      },
-      "answer": "A",
-      "explanation": "Student ages total 420; all 31 ages total 465. The teacher is 465-420=45 years old.",
-      "source": "Mock_Test_21_WBPSC_Clerkship_Aakash_Sarkar (1).pdf"
-    },
-    {
-      "id": "Q032",
-      "section": "Arithmetic",
-      "topic": "area_percentage",
-      "prompt": "A rectangle's length increases by 20% while its breadth decreases by 20%. Its area:",
-      "options": {
-        "A": "is unchanged",
-        "B": "increases by 4%",
-        "C": "decreases by 4%",
-        "D": "decreases by 2%"
-      },
-      "answer": "C",
-      "explanation": "The new area factor is 1.20x0.80=0.96, so area decreases by 4%.",
-      "source": "Mock_Test_21_WBPSC_Clerkship_Aakash_Sarkar (1).pdf"
-    },
-    {
-      "id": "Q033",
-      "section": "Arithmetic",
-      "topic": "recurring_decimals",
-      "prompt": "What is 0.4444... + 0.373737...?",
-      "options": {
-        "A": "81/100",
-        "B": "41/50",
-        "C": "8/11",
-        "D": "9/11"
-      },
-      "answer": "D",
-      "explanation": "The decimals are 4/9=44/99 and 37/99. Their sum is 81/99=9/11.",
-      "source": "Mock_Test_21_WBPSC_Clerkship_Aakash_Sarkar (1).pdf"
-    },
-    {
-      "id": "Q034",
-      "section": "Arithmetic",
-      "topic": "ratio",
-      "prompt": "Divide Rs 840 in the ratio 3:4. What is the smaller share?",
-      "options": {
-        "A": "Rs 300",
-        "B": "Rs 360",
-        "C": "Rs 480",
-        "D": "Rs 540"
-      },
-      "answer": "B",
-      "explanation": "Seven parts make Rs 840, so each part is Rs 120. The smaller share is 3x120=Rs 360.",
-      "source": "Focus_WBCS_Arithmetic_Ch06_Ratio_Proportion_Bilingual (3).pdf"
-    },
-    {
-      "id": "Q035",
-      "section": "Arithmetic",
-      "topic": "simple_interest",
-      "prompt": "Find the simple interest on Rs 2,000 at 5% per year for 3 years.",
-      "options": {
-        "A": "Rs 250",
-        "B": "Rs 300",
-        "C": "Rs 350",
-        "D": "Rs 400"
-      },
-      "answer": "B",
-      "explanation": "SI=PRT/100=2000x5x3/100=Rs 300.",
-      "source": "Mock_Test_21_WBPSC_Clerkship_Aakash_Sarkar (1).pdf"
-    },
-    {
-      "id": "Q036",
-      "section": "General Studies",
-      "topic": "history",
-      "prompt": "The Pala ruler Gopala was elected to end the condition of disorder known as:",
-      "options": {
-        "A": "Matsyanyaya",
-        "B": "Digvijaya",
-        "C": "Ashvamedha",
-        "D": "Rajadharma"
-      },
-      "answer": "A",
-      "explanation": "Matsyanyaya ('law of the fishes') describes the strong preying on the weak; Gopala's election is associated with ending this disorder.",
       "source": "Mock_Test_21_WBPSC_Clerkship_Aakash_Sarkar (1).pdf"
     },
     {
@@ -591,6 +366,81 @@
       "source": "Mock_Test_21_WBPSC_Clerkship_Aakash_Sarkar (1).pdf"
     },
     {
+      "id": "Q020",
+      "section": "English",
+      "topic": "synonym",
+      "prompt": "A synonym of 'plausible' is:",
+      "options": {
+        "A": "absurd",
+        "B": "credible",
+        "C": "pleasant",
+        "D": "praiseworthy"
+      },
+      "answer": "B",
+      "explanation": "Plausible means seeming reasonable or believable; credible is the closest option.",
+      "source": "Mock_Test_21_WBPSC_Clerkship_Aakash_Sarkar (1).pdf"
+    },
+    {
+      "id": "Q021",
+      "section": "English",
+      "topic": "article",
+      "prompt": "Choose the correct phrase.",
+      "options": {
+        "A": "a honest person",
+        "B": "an honest person",
+        "C": "the honest person always",
+        "D": "honest an person"
+      },
+      "answer": "B",
+      "explanation": "The h in 'honest' is silent, so the word begins with a vowel sound and takes 'an'.",
+      "source": "Mock_Test_21_WBPSC_Clerkship_Aakash_Sarkar (1).pdf"
+    },
+    {
+      "id": "Q027",
+      "section": "Arithmetic",
+      "topic": "partnership",
+      "prompt": "A invests Rs 20,000 for a full year. B invests Rs 30,000 and their profit ratio is A:B = 2:1. How many months after the year begins did B join?",
+      "options": {
+        "A": "4",
+        "B": "6",
+        "C": "8",
+        "D": "9"
+      },
+      "answer": "C",
+      "explanation": "A's capital-time is 20,000x12=240,000. B's must be half: 120,000, equal to 30,000x4 months. B joined after 8 months.",
+      "source": "Mock_Test_21_WBPSC_Clerkship_Aakash_Sarkar (1).pdf"
+    },
+    {
+      "id": "Q028",
+      "section": "Arithmetic",
+      "topic": "pipes_cisterns",
+      "prompt": "Two inlet pipes fill a tank in 20 and 30 minutes; an outlet empties it in 15 minutes. With all three open, the empty tank fills in:",
+      "options": {
+        "A": "12 min",
+        "B": "30 min",
+        "C": "45 min",
+        "D": "60 min"
+      },
+      "answer": "D",
+      "explanation": "Net rate = 1/20+1/30-1/15 = 1/60 tank per minute; filling takes 60 minutes.",
+      "source": "Mock_Test_21_WBPSC_Clerkship_Aakash_Sarkar (1).pdf"
+    },
+    {
+      "id": "Q029",
+      "section": "Arithmetic",
+      "topic": "percentages",
+      "prompt": "A's salary is 25% more than B's. By what percentage is B's salary less than A's?",
+      "options": {
+        "A": "25%",
+        "B": "20%",
+        "C": "16 2/3%",
+        "D": "30%"
+      },
+      "answer": "B",
+      "explanation": "If B=100 then A=125; the difference 25 is 20% of A.",
+      "source": "Mock_Test_21_WBPSC_Clerkship_Aakash_Sarkar (1).pdf"
+    },
+    {
       "id": "Q040",
       "section": "General Studies",
       "topic": "history",
@@ -636,6 +486,81 @@
       "source": "Amendment of the Constitution-3.pdf"
     },
     {
+      "id": "Q022",
+      "section": "English",
+      "topic": "question_tag",
+      "prompt": "Complete: 'Hardly anyone came to the meeting, ___?'",
+      "options": {
+        "A": "did they",
+        "B": "didn't they",
+        "C": "did he",
+        "D": "didn't he"
+      },
+      "answer": "A",
+      "explanation": "'Hardly' makes the statement negative in meaning, so it takes a positive tag. 'Anyone' can be referred to by 'they'.",
+      "source": "Mock_Test_21_WBPSC_Clerkship_Aakash_Sarkar (1).pdf"
+    },
+    {
+      "id": "Q023",
+      "section": "English",
+      "topic": "subject_verb_agreement",
+      "prompt": "Choose the correct sentence.",
+      "options": {
+        "A": "The news are not true.",
+        "B": "The news is not true.",
+        "C": "The news were not true.",
+        "D": "The news have not true."
+      },
+      "answer": "B",
+      "explanation": "'News' is grammatically singular and takes 'is'.",
+      "source": "Mock_Test_21_WBPSC_Clerkship_Aakash_Sarkar (1).pdf"
+    },
+    {
+      "id": "Q030",
+      "section": "Arithmetic",
+      "topic": "factors",
+      "prompt": "How many positive divisors does 360 have?",
+      "options": {
+        "A": "18",
+        "B": "20",
+        "C": "24",
+        "D": "36"
+      },
+      "answer": "C",
+      "explanation": "360=2^3 x 3^2 x 5; number of divisors=(3+1)(2+1)(1+1)=24.",
+      "source": "Mock_Test_21_WBPSC_Clerkship_Aakash_Sarkar (1).pdf"
+    },
+    {
+      "id": "Q031",
+      "section": "Arithmetic",
+      "topic": "average",
+      "prompt": "Thirty students average 14 years of age. With their teacher included, the average of all 31 people is 15. The teacher's age is:",
+      "options": {
+        "A": "45",
+        "B": "46",
+        "C": "15",
+        "D": "44"
+      },
+      "answer": "A",
+      "explanation": "Student ages total 420; all 31 ages total 465. The teacher is 465-420=45 years old.",
+      "source": "Mock_Test_21_WBPSC_Clerkship_Aakash_Sarkar (1).pdf"
+    },
+    {
+      "id": "Q032",
+      "section": "Arithmetic",
+      "topic": "area_percentage",
+      "prompt": "A rectangle's length increases by 20% while its breadth decreases by 20%. Its area:",
+      "options": {
+        "A": "is unchanged",
+        "B": "increases by 4%",
+        "C": "decreases by 4%",
+        "D": "decreases by 2%"
+      },
+      "answer": "C",
+      "explanation": "The new area factor is 1.20x0.80=0.96, so area decreases by 4%.",
+      "source": "Mock_Test_21_WBPSC_Clerkship_Aakash_Sarkar (1).pdf"
+    },
+    {
       "id": "Q043",
       "section": "General Studies",
       "topic": "polity",
@@ -679,6 +604,81 @@
       "answer": "B",
       "explanation": "The Tropic of Cancer crosses West Bengal, one of eight Indian states on its route.",
       "source": "West_Bengal_Geography_4000_One_Liners_Part_1.pdf"
+    },
+    {
+      "id": "Q024",
+      "section": "English",
+      "topic": "word_choice",
+      "prompt": "A person who leaves their own country to settle elsewhere is an:",
+      "options": {
+        "A": "emissary",
+        "B": "immigrant",
+        "C": "migrant",
+        "D": "emigrant"
+      },
+      "answer": "D",
+      "explanation": "From the country of departure, the person is an emigrant; from the destination's perspective, they are an immigrant.",
+      "source": "Mock_Test_21_WBPSC_Clerkship_Aakash_Sarkar (1).pdf"
+    },
+    {
+      "id": "Q025",
+      "section": "English",
+      "topic": "preposition_gerund",
+      "prompt": "Complete: 'I look forward ___ from you.'",
+      "options": {
+        "A": "to hear",
+        "B": "hearing",
+        "C": "to hearing",
+        "D": "for hearing"
+      },
+      "answer": "C",
+      "explanation": "The expression is 'look forward to'; here 'to' is a preposition and is followed by the gerund 'hearing'.",
+      "source": "WBPSC_Clerkship_English_PYQ_Solved_Focus_WBCS.pdf"
+    },
+    {
+      "id": "Q033",
+      "section": "Arithmetic",
+      "topic": "recurring_decimals",
+      "prompt": "What is 0.4444... + 0.373737...?",
+      "options": {
+        "A": "81/100",
+        "B": "41/50",
+        "C": "8/11",
+        "D": "9/11"
+      },
+      "answer": "D",
+      "explanation": "The decimals are 4/9=44/99 and 37/99. Their sum is 81/99=9/11.",
+      "source": "Mock_Test_21_WBPSC_Clerkship_Aakash_Sarkar (1).pdf"
+    },
+    {
+      "id": "Q034",
+      "section": "Arithmetic",
+      "topic": "ratio",
+      "prompt": "Divide Rs 840 in the ratio 3:4. What is the smaller share?",
+      "options": {
+        "A": "Rs 300",
+        "B": "Rs 360",
+        "C": "Rs 480",
+        "D": "Rs 540"
+      },
+      "answer": "B",
+      "explanation": "Seven parts make Rs 840, so each part is Rs 120. The smaller share is 3x120=Rs 360.",
+      "source": "Focus_WBCS_Arithmetic_Ch06_Ratio_Proportion_Bilingual (3).pdf"
+    },
+    {
+      "id": "Q035",
+      "section": "Arithmetic",
+      "topic": "simple_interest",
+      "prompt": "Find the simple interest on Rs 2,000 at 5% per year for 3 years.",
+      "options": {
+        "A": "Rs 250",
+        "B": "Rs 300",
+        "C": "Rs 350",
+        "D": "Rs 400"
+      },
+      "answer": "B",
+      "explanation": "SI=PRT/100=2000x5x3/100=Rs 300.",
+      "source": "Mock_Test_21_WBPSC_Clerkship_Aakash_Sarkar (1).pdf"
     },
     {
       "id": "Q046",

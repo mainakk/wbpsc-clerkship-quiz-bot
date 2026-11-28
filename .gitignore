@@ -4,6 +4,10 @@
 __pycache__/
 *.py[cod]
 .venv/
+*.egg-info/
+.pytest_cache/
+build/
+dist/
 data/bot_state.sqlite3
 data/bot_state.sqlite3-*
 logs/
