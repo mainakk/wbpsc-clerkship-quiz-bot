@@ -11,7 +11,7 @@ This guide is for the bot owner. Learner access, attempts, quiz sessions, and pr
 - `/next` advances a learner by one batch. It is the only command that unlocks a new future batch.
 - `/previous` moves back one step in the learner's unlocked history.
 - `/goto N` jumps to a batch only if that learner has already unlocked it. Use `/goto N` to revisit a set; it starts a new quiz session for that fixed question group.
-- Each option tap creates a draft marked with `✅`; learners can change drafts until they press **Submit batch**. The correct answer is still withheld until the batch is complete.
+- Each option tap creates a draft marked with `✅`; learners can change drafts until they press **Submit batch**. The correct answer is still withheld until the batch is complete. After the explanations, learners can choose **Yes** to start the next batch or **No** to stop; `/next` remains available.
 
 ## Owner setup and responsibilities
 

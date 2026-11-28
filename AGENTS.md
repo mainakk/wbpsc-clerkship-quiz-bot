@@ -21,6 +21,8 @@ Questions are read in this order: starter bank, then question-pack files in nume
 
 `/next` is the only command that unlocks a future practice batch, one step at a time. Each learner has a current checkpoint and a highest-unlocked batch. `/previous` moves the checkpoint back one step; `/goto N` can jump only within that learner's unlocked history. `/history` reports the generated range like `[1, 6]`, that learner's unlocked range, and any pending question count.
 
+After a learner submits a batch, the result message offers **Yes** or **No** buttons. **Yes** performs the same one-batch advance as `/next`; **No** leaves the learner at the current checkpoint. The choice is persisted per completed session so duplicate callback delivery cannot advance more than once. `/next` remains the fallback when the prompt is dismissed or unavailable.
+
 ## Question quality and source material
 
 - Use recent WBPSC Clerkship papers, mocks, and answer keys first; older materials are useful for common syllabus topics.

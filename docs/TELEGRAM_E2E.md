@@ -44,9 +44,10 @@ Run this with Telegram Desktop signed into the separate test account and open to
 4. Click one answer and record the time from click until the selection mark or Telegram callback toast appears.
 5. Click a different answer for the same question; verify that the selection moves and that no new question is sent.
 6. Choose answers for the remaining questions and press **Submit batch**.
-7. Verify that the result message contains the score and explanations only after submission.
-8. Repeat `/history`, `/previous`, and `/goto N` for an unlocked batch; verify that a future locked batch cannot be opened directly.
-9. Stop and restart the staging process while a batch is active; verify the batch is resent and the drafts remain available.
+7. Verify that the result message contains the score and explanations only after submission, followed by **Yes** and **No** buttons.
+8. Choose **No** and verify no new batch starts; submit another batch and choose **Yes**, then verify exactly one next batch starts. Repeating the same callback must not advance twice.
+9. Repeat `/history`, `/previous`, and `/goto N` for an unlocked batch; verify that a future locked batch cannot be opened directly.
+10. Stop and restart the staging process while a batch is active; verify the batch is resent and the drafts remain available.
 
 ### Recorded staging run
 

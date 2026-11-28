@@ -5,7 +5,7 @@ A local Telegram bot for WBPSC Clerkship Part-I practice. It delivers configurab
 ## Features
 
 - `QUIZ_LENGTH` questions per numbered practice batch, defaulting to five. All questions and answer buttons are preloaded when the batch starts; selections are drafts until **Submit batch**, so learners can change them and correctness is not revealed early.
-- `/next` moves forward one practice batch and is the only command that unlocks a new one; `/previous` steps back; `/goto N` revisits unlocked history; `/history` shows generated and unlocked ranges.
+- `/next` moves forward one practice batch and is the only command that unlocks a new one; after submission, the result offers Yes/No buttons to start the next batch without typing `/next`; `/previous` steps back; `/goto N` revisits unlocked history; `/history` shows generated and unlocked ranges.
 - Each prompt identifies its practice-batch number and source PDF. A shared PDF is shown once per set; mixed sources are labeled per question.
 - Answers, score, and explanations appear after the batch.
 - New question packs are loaded live when Telegram updates arrive.

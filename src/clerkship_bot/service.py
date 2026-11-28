@@ -115,6 +115,7 @@ class QuizBot:
         current, highest = self._progress(user_id)
         next_batch = next_practice_batch_number(current if current < highest else highest, self.catalog.batches)
         if next_batch is None:
+            self.telegram.send_message(chat_id, "There is no later complete batch available yet. Use /history to check the range.")
             return None
         self._save_progress(user_id, next_batch, max(highest, next_batch))
         return next_batch if self.start_batch(chat_id, user_id, next_batch) else None
@@ -438,6 +439,12 @@ class QuizBot:
             if prefix == "s" and len(parts) == 2:
                 self.submit_batch(int(chat["id"]), user_id, callback_id, int(parts[1]))
                 return
+            if prefix == "n" and len(parts) == 3 and parts[2] in {"yes", "no"}:
+                self.handle_next_prompt(
+                    int(chat["id"]), user_id, callback_id, message.get("message_id"),
+                    int(parts[1]), parts[2],
+                )
+                return
             if prefix not in {"a", "d"} or len(parts) != 4:
                 raise ValueError
             session_id, position = int(parts[1]), int(parts[2])
@@ -515,10 +522,10 @@ class QuizBot:
     def finish_set(self, chat_id: int, session_id: int, score: int, total: int) -> None:
         with self.database.connect() as conn:
             conn.execute(
-                "UPDATE sessions SET status='complete', finished_at=? WHERE id=?",
+                "UPDATE sessions SET status='complete', finished_at=?, next_prompt='pending' WHERE id=?",
                 (utc_now(), session_id),
             )
-            session = conn.execute("SELECT batch_no FROM sessions WHERE id=?", (session_id,)).fetchone()
+            session = conn.execute("SELECT user_id, batch_no FROM sessions WHERE id=?", (session_id,)).fetchone()
             rows = conn.execute(
                 "SELECT position, question_id, selected, is_correct FROM session_questions "
                 "WHERE session_id=? ORDER BY position", (session_id,),
@@ -540,7 +547,44 @@ class QuizBot:
                 chunk = ""
             chunk += ("\n\n" if chunk else "") + line
         if chunk:
-            self.telegram.send_message(chat_id, chunk)
+            self.telegram.send_message(
+                chat_id,
+                chunk + "\n\nShall we go to the next batch?",
+                {"inline_keyboard": [[
+                    {"text": "Yes", "callback_data": f"n:{session_id}:yes"},
+                    {"text": "No", "callback_data": f"n:{session_id}:no"},
+                ]]},
+            )
+
+    def handle_next_prompt(
+        self, chat_id: int, user_id: int, callback_id: str, message_id: int | None,
+        session_id: int, choice: str,
+    ) -> None:
+        with self.database.connect() as conn:
+            session = conn.execute(
+                "SELECT user_id, status, next_prompt FROM sessions WHERE id=?", (session_id,)
+            ).fetchone()
+            if (
+                not session or int(session["user_id"]) != user_id
+                or session["status"] != "complete" or session["next_prompt"] != "pending"
+            ):
+                self._answer_callback(callback_id, "This prompt is no longer active.")
+                return
+            conn.execute(
+                "UPDATE sessions SET next_prompt=? WHERE id=? AND next_prompt='pending'",
+                (choice, session_id),
+            )
+
+        self._answer_callback(callback_id, "Opening the next batch..." if choice == "yes" else "Okay.")
+        if message_id is not None:
+            try:
+                self.telegram.edit_message_reply_markup(chat_id, message_id, {"inline_keyboard": []})
+            except Exception:
+                log.exception("Could not close next-batch prompt for session %s", session_id)
+        if choice == "yes":
+            self.start_next(chat_id, user_id)
+        else:
+            self.telegram.send_message(chat_id, "Okay. Use /next whenever you are ready.")
 
     def cancel_set(self, chat_id: int, user_id: int) -> None:
         with self.database.connect() as conn:

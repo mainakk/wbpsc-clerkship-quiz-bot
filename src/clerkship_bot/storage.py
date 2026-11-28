@@ -45,7 +45,8 @@ class Database:
                     id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL,
                     status TEXT NOT NULL, created_at TEXT NOT NULL, finished_at TEXT,
                     score INTEGER NOT NULL DEFAULT 0, total INTEGER NOT NULL,
-                    batch_no INTEGER NOT NULL DEFAULT 0
+                    batch_no INTEGER NOT NULL DEFAULT 0,
+                    next_prompt TEXT NOT NULL DEFAULT 'none'
                 );
                 CREATE TABLE IF NOT EXISTS session_questions(
                     session_id INTEGER NOT NULL, position INTEGER NOT NULL, question_id TEXT NOT NULL,
@@ -69,6 +70,8 @@ class Database:
             columns = {row["name"] for row in conn.execute("PRAGMA table_info(sessions)")}
             if "batch_no" not in columns:
                 conn.execute("ALTER TABLE sessions ADD COLUMN batch_no INTEGER NOT NULL DEFAULT 0")
+            if "next_prompt" not in columns:
+                conn.execute("ALTER TABLE sessions ADD COLUMN next_prompt TEXT NOT NULL DEFAULT 'none'")
             question_columns = {row["name"] for row in conn.execute("PRAGMA table_info(session_questions)")}
             if "draft" not in question_columns:
                 conn.execute("ALTER TABLE session_questions ADD COLUMN draft TEXT")

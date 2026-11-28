@@ -26,12 +26,14 @@ class FakeTelegram:
         self.messages: list[tuple[int, str, dict | None]] = []
         self.edits: list[tuple[int, int, dict]] = []
         self.events: list[str] = []
+        self.callback_messages: list[tuple[str, str]] = []
 
     def send_message(self, chat_id: int, text: str, markup: dict | None = None) -> None:
         self.messages.append((chat_id, text, markup))
 
     def answer_callback(self, callback_id: str, text: str) -> None:
         self.events.append("answer_callback")
+        self.callback_messages.append((callback_id, text))
 
     def edit_message_reply_markup(self, chat_id: int, message_id: int, markup: dict) -> None:
         self.events.append("edit_message_reply_markup")
@@ -186,6 +188,90 @@ class QuizServiceTests(unittest.TestCase):
                 ).fetchall()
             self.assertEqual((session["status"], session["score"]), ("complete", 1))
             self.assertEqual([(row["position"], row["selected"]) for row in selected], [(0, "B"), (1, "A")])
+
+    def test_completed_batch_offers_next_and_yes_advances_once(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            bot, database, telegram = self.make_bot(Path(temp), total=4, quiz_length=2)
+            self.handle(bot, "/next")
+            for position in range(2):
+                bot.handle_callback({
+                    "id": f"callback-answer-{position}",
+                    "from": {"id": 100},
+                    "message": {"chat": {"id": 100, "type": "private"}, "message_id": 500 + position},
+                    "data": f"d:1:{position}:A",
+                })
+            bot.handle_callback({
+                "id": "callback-submit",
+                "from": {"id": 100},
+                "message": {"chat": {"id": 100, "type": "private"}, "message_id": 502},
+                "data": "s:1",
+            })
+
+            result = telegram.messages[-1]
+            self.assertIn("Shall we go to the next batch?", result[1])
+            self.assertEqual(
+                result[2]["inline_keyboard"][0][0]["callback_data"], "n:1:yes"
+            )
+            self.assertEqual(
+                result[2]["inline_keyboard"][0][1]["callback_data"], "n:1:no"
+            )
+
+            bot.handle_callback({
+                "id": "callback-next-yes",
+                "from": {"id": 100},
+                "message": {"chat": {"id": 100, "type": "private"}, "message_id": 503},
+                "data": "n:1:yes",
+            })
+            bot.handle_callback({
+                "id": "callback-next-yes-duplicate",
+                "from": {"id": 100},
+                "message": {"chat": {"id": 100, "type": "private"}, "message_id": 503},
+                "data": "n:1:yes",
+            })
+
+            with database.connect() as connection:
+                sessions = connection.execute(
+                    "SELECT id, status, batch_no, next_prompt FROM sessions ORDER BY id"
+                ).fetchall()
+            self.assertEqual(
+                [(row["id"], row["status"], row["batch_no"], row["next_prompt"]) for row in sessions],
+                [(1, "complete", 1, "yes"), (2, "active", 2, "none")],
+            )
+            self.assertEqual(telegram.edits[-1][2], {"inline_keyboard": []})
+            self.assertIn(("callback-next-yes-duplicate", "This prompt is no longer active."), telegram.callback_messages)
+
+    def test_completed_batch_no_keeps_learner_at_checkpoint(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            bot, database, telegram = self.make_bot(Path(temp), total=2, quiz_length=2)
+            self.handle(bot, "/next")
+            for position in range(2):
+                bot.handle_callback({
+                    "id": f"callback-answer-{position}",
+                    "from": {"id": 100},
+                    "message": {"chat": {"id": 100, "type": "private"}, "message_id": 600 + position},
+                    "data": f"d:1:{position}:A",
+                })
+            bot.handle_callback({
+                "id": "callback-submit",
+                "from": {"id": 100},
+                "message": {"chat": {"id": 100, "type": "private"}, "message_id": 602},
+                "data": "s:1",
+            })
+            bot.handle_callback({
+                "id": "callback-next-no",
+                "from": {"id": 100},
+                "message": {"chat": {"id": 100, "type": "private"}, "message_id": 603},
+                "data": "n:1:no",
+            })
+
+            with database.connect() as connection:
+                progress = connection.execute(
+                    "SELECT current_batch, highest_unlocked_batch FROM learner_progress WHERE user_id=100"
+                ).fetchone()
+                session_count = connection.execute("SELECT COUNT(*) FROM sessions").fetchone()[0]
+            self.assertEqual((progress["current_batch"], progress["highest_unlocked_batch"]), (1, 1))
+            self.assertEqual(session_count, 1)
+            self.assertIn("Use /next whenever you are ready.", telegram.messages[-1][1])
 
     def test_restart_resends_active_batch_and_preserves_answered_position(self) -> None:
         with tempfile.TemporaryDirectory() as temp:

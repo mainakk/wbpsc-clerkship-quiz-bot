@@ -34,6 +34,7 @@ class StorageTests(unittest.TestCase):
             finally:
                 connection.close()
             self.assertIn("batch_no", columns)
+            self.assertIn("next_prompt", columns)
             self.assertEqual(session, (42, 0))
             self.assertEqual(admin, (1,))
 
