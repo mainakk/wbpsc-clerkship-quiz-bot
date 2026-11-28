@@ -28,7 +28,14 @@ A local Telegram bot that serves a prebuilt WBPSC Clerkship Part-I bank, grades 
 3. Add the token to TELEGRAM_BOT_TOKEN. Keep .env private; Git ignores it.
 4. Run python bot.py.
 5. Send /myid from your own Telegram account. Add the numeric ID as ADMIN_TELEGRAM_ID in .env, then restart the bot.
-6. Your wife opens the bot and sends /myid. You approve her using /allow followed by her ID.
+6. Your wife opens the bot and sends `/myid`. She shares the number it returns with you. From your own Telegram account, send the bot `/allow <her-ID>` to approve her.
+
+## Admin checklist
+
+- Keep the bot running on your laptop while either of you practices.
+- To approve a learner: have them open the bot, press **Start**, and send `/myid`; then send `/allow <their-ID>` to the bot from your own Telegram account. They can then send `/next` to practice.
+- To add questions: when the bot messages you that a learner's bank is running low, run the `wbpsc-question-batches` skill from Codex. Save the generated batch in `data/batches/`; the running bot loads it on the next Telegram update. See [the batch workflow](docs/GENERATE_QUESTION_BATCH.md).
+- If you restart the bot or change its `.env` settings, start it again with `python bot.py` from the repository folder.
 
 Never paste the bot token into chat or commit it to GitHub. If exposed, revoke it through @BotFather.
 
