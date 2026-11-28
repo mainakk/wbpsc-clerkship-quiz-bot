@@ -39,13 +39,40 @@ $env:BOT_ENV_FILE = (Resolve-Path .env.staging)
 Run this with Telegram Desktop signed into the separate test account and open to the staging bot chat:
 
 1. Send `/start`, then `/myid`; verify the account is approved by the staging owner.
-2. Send `/history`; record the displayed batch range and learner checkpoint.
-3. Send `/next`; verify the configured number of question messages is preloaded.
-4. Click one answer and record the time from click until the selection mark appears.
-5. Change that answer, choose the remaining answers, and press **Submit batch**.
-6. Verify that the result message contains the score and explanations only after submission.
-7. Repeat `/history`, `/previous`, and `/goto N` for an unlocked batch.
-8. Stop and restart the staging process while a batch is active; verify the batch is resent and the drafts remain available.
+2. Send `/history`; record the displayed batch range, unlocked range, and learner checkpoint.
+3. Send `/next`; verify that five question messages are preloaded and that the source label appears before the first question title.
+4. Click one answer and record the time from click until the selection mark or Telegram callback toast appears.
+5. Click a different answer for the same question; verify that the selection moves and that no new question is sent.
+6. Choose answers for the remaining questions and press **Submit batch**.
+7. Verify that the result message contains the score and explanations only after submission.
+8. Repeat `/history`, `/previous`, and `/goto N` for an unlocked batch; verify that a future locked batch cannot be opened directly.
+9. Stop and restart the staging process while a batch is active; verify the batch is resent and the drafts remain available.
+
+### Recorded staging run
+
+The staging smoke test on 2026-11-28 passed the real Telegram Desktop interaction path: `/start`, `/next`, five-question preload, answer selection, and answer switching. The staging log contained no warnings, errors, tracebacks, timeouts, or lock failures.
+
+Observed API timings were:
+
+- Individual `sendMessage` calls: approximately 0.48–0.58 seconds each.
+- `answerCallbackQuery`: approximately 0.54 seconds.
+- `editMessageReplyMarkup`: approximately 0.49–0.52 seconds.
+- One answer update end-to-end: approximately 1.12 seconds.
+- Preloading five questions: approximately 3.75 seconds total because it sends several Telegram messages sequentially.
+
+This indicates that a 0.5–1 second pause after tapping an answer is user-visible and is primarily Telegram/network/API round-trip time, not evidence by itself of slow local question or database processing. The draft-selection design still avoids sending the next question after every answer; only the callback acknowledgement and selected-mark update need to cross Telegram. Treat a long `telegram_update` with short API calls as a local investigation, and a long `answerCallbackQuery` or `editMessageReplyMarkup` as a Telegram/network investigation.
+
+### Evidence collection
+
+Keep the console at warning/error level during normal operation. For a timing investigation, set `LOG_LEVEL=DEBUG` in `.env.staging`, restart only the staging process, and inspect the local log without sharing its contents:
+
+```powershell
+$logPath = 'logs/staging-clerkship_bot.log'
+Select-String -Path $logPath -Pattern 'telegram_api|telegram_update|network_error|traceback' |
+    Select-Object -Last 100
+```
+
+Record the test date, bot environment, client action, perceived delay, and the matching `duration_ms` values. Do not copy `.env.staging`, tokens, learner database contents, or unrestricted logs into an issue or chat. Stop the staging process after the run if it is no longer needed; keep its database when restart recovery is being tested.
 
 Do not run this checklist in the production bot chat unless the owner explicitly accepts that it will create or advance real learner progress.
 
