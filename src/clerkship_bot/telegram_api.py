@@ -27,6 +27,29 @@ class TelegramClient:
         try:
             with urllib.request.urlopen(request, timeout=self.timeout) as response:
                 result = json.loads(response.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            elapsed_ms = (time.perf_counter() - started) * 1000
+            description = ""
+            try:
+                error_body = json.loads(exc.read().decode("utf-8"))
+                description = str(error_body.get("description", "")).lower()
+            except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+                pass
+            if (
+                method == "answerCallbackQuery"
+                and exc.code == 400
+                and ("query is too old" in description or "query id is invalid" in description)
+            ):
+                log.info(
+                    "telegram_api method=%s outcome=stale_callback duration_ms=%.1f",
+                    method, elapsed_ms,
+                )
+                return None
+            log.warning(
+                "telegram_api method=%s outcome=http_error status=%s duration_ms=%.1f",
+                method, exc.code, elapsed_ms,
+            )
+            raise RuntimeError(f"Telegram HTTP error {exc.code} in {method}") from exc
         except urllib.error.URLError as exc:
             elapsed_ms = (time.perf_counter() - started) * 1000
             log.warning("telegram_api method=%s outcome=network_error duration_ms=%.1f", method, elapsed_ms)
@@ -35,7 +58,10 @@ class TelegramClient:
         if not result.get("ok"):
             log.warning("telegram_api method=%s outcome=api_error duration_ms=%.1f", method, elapsed_ms)
             raise RuntimeError(f"Telegram API error in {method}: {result}")
-        log.info("telegram_api method=%s outcome=ok duration_ms=%.1f", method, elapsed_ms)
+        log.log(
+            logging.DEBUG if method == "getUpdates" else logging.INFO,
+            "telegram_api method=%s outcome=ok duration_ms=%.1f", method, elapsed_ms,
+        )
         return result.get("result")
 
     def send_message(self, chat_id: int, text: str, markup: dict[str, Any] | None = None) -> None:

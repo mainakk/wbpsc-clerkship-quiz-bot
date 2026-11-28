@@ -59,10 +59,11 @@ telegram_update update_id=... outcome=processed duration_ms=...
 
 Interpretation:
 
-- A long `getUpdates` duration while no update arrives is normal long polling, not learner-facing lag.
+- A long `getUpdates` duration while no update arrives is normal long polling, not learner-facing lag. Successful idle polls are logged at DEBUG to keep the normal INFO console concise.
 - A long `answerCallbackQuery` duration points to Telegram/network delay before the client stops showing its callback progress state.
 - A long `editMessageReplyMarkup` duration points to Telegram/network delay while the selected mark is updated.
 - A short API duration but long `telegram_update` duration points to local database/service work.
+- A stale or expired callback query is recorded as `outcome=stale_callback` without a traceback; other HTTP failures remain warnings and should be investigated.
 - A `network_error` record should be correlated with the update and retry logs; it does not by itself prove that an update was lost.
 
 ## Local repeatability checks
