@@ -5,6 +5,7 @@ import hashlib
 import logging
 import os
 import random
+import re
 import sqlite3
 import time
 import urllib.error
@@ -74,7 +75,8 @@ def init_db() -> None:
             CREATE TABLE IF NOT EXISTS sessions(
                 id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL,
                 status TEXT NOT NULL, created_at TEXT NOT NULL, finished_at TEXT,
-                score INTEGER NOT NULL DEFAULT 0, total INTEGER NOT NULL
+                score INTEGER NOT NULL DEFAULT 0, total INTEGER NOT NULL,
+                batch_no INTEGER NOT NULL DEFAULT 0
             );
             CREATE TABLE IF NOT EXISTS session_questions(
                 session_id INTEGER NOT NULL, position INTEGER NOT NULL, question_id TEXT NOT NULL,
@@ -86,6 +88,9 @@ def init_db() -> None:
             );
             """
         )
+        session_columns = {row["name"] for row in conn.execute("PRAGMA table_info(sessions)")}
+        if "batch_no" not in session_columns:
+            conn.execute("ALTER TABLE sessions ADD COLUMN batch_no INTEGER NOT NULL DEFAULT 0")
         if ADMIN_ID.isdigit():
             conn.execute(
                 """INSERT INTO users(user_id, allowed, joined_at) VALUES (?, 1, ?)
@@ -94,7 +99,7 @@ def init_db() -> None:
             )
 
 
-def load_bank(path: Path) -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]]]:
+def load_bank(path: Path) -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]], dict[int, dict[str, Any]]]:
     data = json.loads(path.read_text(encoding="utf-8"))
     questions = data.get("questions")
     if not isinstance(questions, list) or not questions:
@@ -118,20 +123,34 @@ def load_bank(path: Path) -> tuple[list[dict[str, Any]], dict[str, dict[str, Any
             checked.append(q)
         return checked
 
-    accepted.extend(validate(questions, path))
+    base_questions = validate(questions, path)
+    accepted.extend(base_questions)
+    batches: dict[int, dict[str, Any]] = {
+        1: {"title": data.get("title", "Starter question bank"), "questions": base_questions}
+    }
     for batch_path in sorted(BATCH_DIR.glob("*.json")):
         try:
+            match = re.fullmatch(r"batch_(\d+)", batch_path.stem, flags=re.IGNORECASE)
+            if not match:
+                raise ValueError("filename must use the format batch_NNN.json")
+            batch_no = int(match.group(1))
+            if batch_no <= 1 or batch_no in batches:
+                raise ValueError(f"batch number {batch_no} is already in use")
             batch_data = json.loads(batch_path.read_text(encoding="utf-8"))
             batch_questions = validate(batch_data.get("questions"), batch_path)
             batch_ids = {str(q["id"]) for q in batch_questions}
-            if batch_ids.intersection(by_id) or batch_ids.intersection(str(q["id"]) for q in accepted):
+            if batch_ids.intersection(str(q["id"]) for q in accepted):
                 raise ValueError("question IDs already exist in the loaded bank")
+            batches[batch_no] = {
+                "title": batch_data.get("title", f"Question batch {batch_no}"),
+                "questions": batch_questions,
+            }
             accepted.extend(batch_questions)
         except (OSError, json.JSONDecodeError, ValueError, AttributeError) as exc:
             log.warning("Ignoring question batch %s: %s", batch_path.name, exc)
     for q in accepted:
         by_id[str(q["id"])] = q
-    return accepted, by_id
+    return accepted, by_id, batches
 
 
 def api(method: str, payload: dict[str, Any]) -> Any:
@@ -210,7 +229,10 @@ def command_parts(text: str) -> tuple[str, list[str]]:
     return (parts[0].split("@", 1)[0].lower(), parts[1:]) if parts else ("", [])
 
 
-def handle_message(message: dict[str, Any], questions: list[dict[str, Any]], by_id: dict[str, dict[str, Any]]) -> None:
+def handle_message(
+    message: dict[str, Any], questions: list[dict[str, Any]],
+    by_id: dict[str, dict[str, Any]], batches: dict[int, dict[str, Any]],
+) -> None:
     chat, user, text = message.get("chat", {}), message.get("from", {}), message.get("text", "")
     if chat.get("type") != "private" or not user or not text:
         return
@@ -236,6 +258,9 @@ def handle_message(message: dict[str, Any], questions: list[dict[str, Any]], by_
             return
         send(chat_id, "WBPSC Clerkship Practice Bot\n\n"
              "/next - start an 8-question mixed set\n"
+             "/batch <number> - start a set from that batch\n"
+             "/batches - list available question batches\n"
+             "/previous - repeat your last completed set\n"
              "/stats - see your practice totals\n"
              "/cancel - cancel an open set\n"
              "/myid - show your Telegram ID\n"
@@ -246,12 +271,30 @@ def handle_message(message: dict[str, Any], questions: list[dict[str, Any]], by_
         send(chat_id, f"Access is not enabled yet. Send your ID ({user_id}) to the bot owner.")
     elif command == "/next":
         start_set(chat_id, user_id, questions, by_id)
+    elif command == "/batch":
+        if len(args) != 1 or not args[0].isdigit():
+            send(chat_id, "Use /batch followed by a number, for example /batch 2. See /batches for the list.")
+        else:
+            batch_no = int(args[0])
+            batch = batches.get(batch_no)
+            if batch is None:
+                send(chat_id, f"Batch {batch_no} is not available. Use /batches to see the current list.")
+            else:
+                start_set(chat_id, user_id, batch["questions"], by_id, batch_no=batch_no)
+    elif command == "/batches":
+        lines = ["Available question batches:"]
+        for batch_no, batch in sorted(batches.items()):
+            lines.append(f"Batch {batch_no}: {batch['title']} ({len(batch['questions'])} questions)")
+        lines.append("\nUse /batch <number> to practice one batch, or /next for a mixed set from all batches.")
+        send(chat_id, "\n".join(lines))
+    elif command == "/previous":
+        repeat_previous_set(chat_id, user_id, by_id)
     elif command == "/cancel":
         cancel_set(chat_id, user_id)
     elif command == "/stats":
         show_stats(chat_id, user_id)
     else:
-        send(chat_id, "Use /next to start a quiz, /stats for results, or /help for commands.")
+        send(chat_id, "Use /next, /batch <number>, /batches, /previous, /stats, or /help.")
 
 
 def active(conn: sqlite3.Connection, user_id: int) -> sqlite3.Row | None:
@@ -298,7 +341,11 @@ def choose_set(conn: sqlite3.Connection, user_id: int, questions: list[dict[str,
     return chosen[:QUIZ_LENGTH]
 
 
-def start_set(chat_id: int, user_id: int, questions: list[dict[str, Any]], by_id: dict[str, dict[str, Any]]) -> None:
+def start_set(
+    chat_id: int, user_id: int, questions: list[dict[str, Any]],
+    by_id: dict[str, dict[str, Any]], batch_no: int = 0,
+    selected_override: list[dict[str, Any]] | None = None,
+) -> None:
     with db() as conn:
         if active(conn, user_id):
             send(chat_id, "You already have a set in progress. Answer the current question or use /cancel.")
@@ -307,19 +354,21 @@ def start_set(chat_id: int, user_id: int, questions: list[dict[str, Any]], by_id
             "SELECT DISTINCT question_id FROM attempts WHERE user_id=?", (user_id,)
         ).fetchall()}
         remaining = sum(1 for q in questions if str(q["id"]) not in attempted)
-        bank_version = hashlib.sha256(
-            "\n".join(sorted(str(q["id"]) for q in questions)).encode("utf-8")
-        ).hexdigest()[:12]
-        notice_key = f"low_bank_notice:{user_id}:{bank_version}"
-        notify_admin = remaining <= LOW_BANK_THRESHOLD and not conn.execute(
-            "SELECT 1 FROM meta WHERE key=?", (notice_key,)
-        ).fetchone()
-        if notify_admin:
-            conn.execute("INSERT INTO meta(key, value) VALUES (?, ?)", (notice_key, utc_now()))
-        selected = choose_set(conn, user_id, questions)
+        notify_admin = False
+        if selected_override is None:
+            bank_version = hashlib.sha256(
+                "\n".join(sorted(str(q["id"]) for q in questions)).encode("utf-8")
+            ).hexdigest()[:12]
+            notice_key = f"low_bank_notice:{user_id}:{bank_version}"
+            notify_admin = remaining <= LOW_BANK_THRESHOLD and not conn.execute(
+                "SELECT 1 FROM meta WHERE key=?", (notice_key,)
+            ).fetchone()
+            if notify_admin:
+                conn.execute("INSERT INTO meta(key, value) VALUES (?, ?)", (notice_key, utc_now()))
+        selected = selected_override if selected_override is not None else choose_set(conn, user_id, questions)
         cur = conn.execute(
-            "INSERT INTO sessions(user_id, status, created_at, total) VALUES (?, 'active', ?, ?)",
-            (user_id, utc_now(), len(selected)),
+            "INSERT INTO sessions(user_id, status, created_at, total, batch_no) VALUES (?, 'active', ?, ?, ?)",
+            (user_id, utc_now(), len(selected), batch_no),
         )
         session_id = int(cur.lastrowid)
         for pos, q in enumerate(selected):
@@ -327,20 +376,46 @@ def start_set(chat_id: int, user_id: int, questions: list[dict[str, Any]], by_id
                 "INSERT INTO session_questions(session_id, position, question_id) VALUES (?, ?, ?)",
                 (session_id, pos, str(q["id"])),
             )
-    send(chat_id, f"Starting a mixed set of {len(selected)} questions. I'll show one at a time.")
-    if remaining <= LOW_BANK_THRESHOLD:
+    batch_label = f"Batch {batch_no}" if batch_no else "Mixed batches"
+    send(chat_id, f"Starting {batch_label}: {len(selected)} questions, one at a time.")
+    if selected_override is None and remaining <= LOW_BANK_THRESHOLD:
         send(chat_id, f"You have {remaining} questions in this bank that you haven't answered yet. The bot may repeat questions soon.")
     if notify_admin and ADMIN_ID.isdigit():
         try:
-            send(int(ADMIN_ID), f"Question bank is running low for learner {user_id}: {remaining} unanswered questions remain. Ask Codex to prepare the next WBPSC Clerkship batch, then update data/question_bank.json and restart the bot.")
+            send(int(ADMIN_ID), f"Question bank is running low for learner {user_id}: {remaining} unanswered questions remain. Ask Codex to prepare the next WBPSC Clerkship batch and save it under data/batches/; the bot will load it automatically.")
         except Exception:
             log.exception("Could not send low-bank notice to admin")
     send_question(chat_id, session_id, 0, by_id)
 
 
+def repeat_previous_set(chat_id: int, user_id: int, by_id: dict[str, dict[str, Any]]) -> None:
+    with db() as conn:
+        previous = conn.execute(
+            "SELECT id, batch_no FROM sessions WHERE user_id=? AND status='complete' ORDER BY id DESC LIMIT 1",
+            (user_id,),
+        ).fetchone()
+        if previous:
+            rows = conn.execute(
+                "SELECT question_id FROM session_questions WHERE session_id=? ORDER BY position",
+                (previous["id"],),
+            ).fetchall()
+        else:
+            rows = []
+    if not previous or not rows:
+        send(chat_id, "You don't have a completed set to repeat yet. Use /next or /batch <number> first.")
+        return
+    question_ids = [row["question_id"] for row in rows]
+    if any(qid not in by_id for qid in question_ids):
+        send(chat_id, "That set's questions are no longer available in the loaded bank.")
+        return
+    selected = [by_id[qid] for qid in question_ids]
+    batch_no = int(previous["batch_no"])
+    start_set(chat_id, user_id, selected, by_id, batch_no=batch_no, selected_override=selected)
+
+
 def send_question(chat_id: int, session_id: int, pos: int, by_id: dict[str, dict[str, Any]]) -> None:
     with db() as conn:
-        session = conn.execute("SELECT total, status FROM sessions WHERE id=?", (session_id,)).fetchone()
+        session = conn.execute("SELECT total, status, batch_no FROM sessions WHERE id=?", (session_id,)).fetchone()
         row = conn.execute(
             "SELECT question_id FROM session_questions WHERE session_id=? AND position=?",
             (session_id, pos),
@@ -352,12 +427,13 @@ def send_question(chat_id: int, session_id: int, pos: int, by_id: dict[str, dict
     if not session or session["status"] != "active" or not row:
         return
     q = by_id[row["question_id"]]
+    batch_label = f"Batch {session['batch_no']}" if session["batch_no"] else "Mixed batches"
     sources = {by_id[item["question_id"]].get("source", "Source not recorded") for item in session_rows}
     if len(sources) == 1:
         source_line = f"Source: {next(iter(sources))}\n" if pos == 0 else ""
     else:
         source_line = f"Source: {q.get('source', 'Source not recorded')}\n"
-    text = (f"{pos + 1}/{session['total']} | {q['section']} - {q['topic']}\n"
+    text = (f"{batch_label} | {pos + 1}/{session['total']} | {q['section']} - {q['topic']}\n"
             f"{source_line}\n{q['prompt']}")
     keyboard = []
     for letter, option in q["options"].items():
@@ -439,7 +515,9 @@ def finish_set(chat_id: int, session_id: int, by_id: dict[str, dict[str, Any]], 
             "WHERE session_id=? ORDER BY position",
             (session_id,),
         ).fetchall()
-    lines = [f"Set complete: {score}/{total} correct."]
+        session = conn.execute("SELECT batch_no FROM sessions WHERE id=?", (session_id,)).fetchone()
+    batch_label = f"Batch {session['batch_no']}" if session and session["batch_no"] else "Mixed batches"
+    lines = [f"{batch_label} · set complete: {score}/{total} correct."]
     for row in rows:
         q = by_id[row["question_id"]]
         letter = q["answer"]
@@ -485,9 +563,12 @@ def show_stats(chat_id: int, user_id: int) -> None:
          f"Correct: {totals['correct']}\nAccuracy: {accuracy:.1f}%")
 
 
-def handle_update(update: dict[str, Any], questions: list[dict[str, Any]], by_id: dict[str, dict[str, Any]]) -> None:
+def handle_update(
+    update: dict[str, Any], questions: list[dict[str, Any]],
+    by_id: dict[str, dict[str, Any]], batches: dict[int, dict[str, Any]],
+) -> None:
     if "message" in update:
-        handle_message(update["message"], questions, by_id)
+        handle_message(update["message"], questions, by_id, batches)
     elif "callback_query" in update:
         handle_callback(update["callback_query"], by_id)
 
@@ -497,9 +578,9 @@ def main() -> None:
         raise SystemExit("Set TELEGRAM_BOT_TOKEN in the local .env file first.")
     if not BANK_PATH.exists():
         raise SystemExit(f"Question bank not found: {BANK_PATH}")
-    questions, by_id = load_bank(BANK_PATH)
+    questions, by_id, batches = load_bank(BANK_PATH)
     init_db()
-    log.info("Loaded %d questions. Starting Telegram long polling.", len(questions))
+    log.info("Loaded %d questions in %d numbered batches. Starting Telegram long polling.", len(questions), len(batches))
     offset = offset_get()
     while True:
         try:
@@ -514,12 +595,12 @@ def main() -> None:
                 try:
                     previous_count = len(questions)
                     try:
-                        questions, by_id = load_bank(BANK_PATH)
+                        questions, by_id, batches = load_bank(BANK_PATH)
                     except Exception:
                         log.exception("Could not reload the question bank; keeping the last valid version.")
                     if len(questions) != previous_count:
                         log.info("Reloaded question bank: %d questions available.", len(questions))
-                    handle_update(update, questions, by_id)
+                    handle_update(update, questions, by_id, batches)
                 except Exception:
                     log.exception("Could not process update %s", update.get("update_id"))
                 offset = int(update["update_id"]) + 1

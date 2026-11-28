@@ -4,7 +4,8 @@ A local Telegram bot that serves a prebuilt WBPSC Clerkship Part-I bank, grades 
 
 ## What it does
 
-- Gives eight mixed questions one at a time.
+- Gives eight questions one at a time, either mixed across batches or from a numbered batch.
+- Supports `/previous` to repeat the last completed set, `/batch N` to practice a numbered batch, and `/batches` to list available batches.
 - Uses Telegram inline buttons for answers.
 - Shows a shared source PDF once per set, or the source PDF with each question when a set uses multiple files.
 - Shows score, correct answers, and explanations after the set.
@@ -29,6 +30,13 @@ A local Telegram bot that serves a prebuilt WBPSC Clerkship Part-I bank, grades 
 4. Run python bot.py.
 5. Send /myid from your own Telegram account. Add the numeric ID as ADMIN_TELEGRAM_ID in .env, then restart the bot.
 6. Your wife opens the bot and sends `/myid`. She shares the number it returns with you. From your own Telegram account, send the bot `/allow <her-ID>` to approve her.
+
+## Quiz commands
+
+- `/next` starts an 8-question mixed set from the entire bank.
+- `/batches` lists the numbered banks and their question counts. Batch 1 is the starter bank; added files such as `data/batches/batch_002.json` become Batch 2.
+- `/batch 2` starts a new 8-question set drawn only from Batch 2.
+- `/previous` repeats the exact questions from your last completed 8-question set. It does not change the meaning of `/next`.
 
 ## Admin checklist
 

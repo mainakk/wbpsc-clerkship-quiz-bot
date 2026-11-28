@@ -15,6 +15,8 @@ Use the `wbpsc-question-batches` Codex skill when the current bank is running lo
 4. Codex reviews the available exam materials, checks that IDs do not collide with existing questions, and saves a new JSON batch under `data/batches/` (for example, `batch_002.json`). Each question includes its source PDF filename.
 5. Review the saved batch and have Codex commit/push it if you want the repository to carry it to another computer.
 
+The starter bank is Batch 1. Each later file's number becomes its batch number. In Telegram, use `/batches` to see the list, `/batch 2` to start an 8-question set from Batch 2, `/next` for a mixed set across the bank, or `/previous` to repeat your last completed set.
+
 ## Have the bot load it
 
 The bot scans `data/batches/*.json` when it handles Telegram updates. If Codex saved the file in the same local project folder from which the bot is running, the bot will load it on the next incoming Telegram message without restarting. If the batch was only pushed to GitHub or saved elsewhere, sync/copy it into this laptop's `data/batches/` folder first.
