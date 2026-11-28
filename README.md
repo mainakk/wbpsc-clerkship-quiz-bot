@@ -42,6 +42,10 @@ From this folder in PowerShell:
 
 Keep the bot process running. It uses Telegram long polling, so it needs no public port or webhook. It is unavailable while the laptop is asleep, offline, or the process is stopped.
 
+## Development tools
+
+The bot itself uses only the Python standard library. Optional skill-validation tools are listed in `requirements-dev.txt`; install them in a virtual environment with `python -m pip install -r requirements-dev.txt`.
+
 ## Local files and privacy
 
 - data/question_bank.json contains questions, answer key, explanations, and source filenames.
