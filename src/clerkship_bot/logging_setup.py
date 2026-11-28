@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import copy
 import sys
 from logging.handlers import RotatingFileHandler
 from typing import TextIO
@@ -12,6 +13,17 @@ from .config import Settings
 _HANDLER_MARKER = "_clerkship_bot_handler"
 _MAX_BYTES = 2_000_000
 _BACKUP_COUNT = 3
+
+
+class _ConsoleFormatter(logging.Formatter):
+    """Keep tracebacks in the file handler, not in the interactive console."""
+
+    def format(self, record: logging.LogRecord) -> str:
+        console_record = copy.copy(record)
+        console_record.exc_info = None
+        console_record.exc_text = None
+        console_record.stack_info = None
+        return super().format(console_record)
 
 
 def _level(name: str, fallback: int) -> int:
@@ -35,7 +47,7 @@ def configure_logging(settings: Settings, console_stream: TextIO | None = None) 
     formatter = logging.Formatter("%(asctime)s %(levelname)s %(name)s %(message)s")
     console = logging.StreamHandler(console_stream or sys.stderr)
     console.setLevel(console_level)
-    console.setFormatter(formatter)
+    console.setFormatter(_ConsoleFormatter("%(asctime)s %(levelname)s %(name)s %(message)s"))
     setattr(console, _HANDLER_MARKER, True)
     root.addHandler(console)
 

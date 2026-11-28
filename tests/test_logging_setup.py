@@ -31,14 +31,23 @@ class LoggingSetupTests(unittest.TestCase):
                 logger = logging.getLogger("logging-test")
                 logger.debug("debug diagnostic")
                 logger.warning("warning diagnostic")
+                try:
+                    raise RuntimeError("private diagnostic detail")
+                except RuntimeError:
+                    logger.exception("exception diagnostic")
                 for handler in root.handlers:
                     handler.flush()
 
                 self.assertNotIn("debug diagnostic", stream.getvalue())
                 self.assertIn("warning diagnostic", stream.getvalue())
+                self.assertIn("exception diagnostic", stream.getvalue())
+                self.assertNotIn("Traceback", stream.getvalue())
+                self.assertNotIn("private diagnostic detail", stream.getvalue())
                 contents = log_path.read_text(encoding="utf-8")
                 self.assertIn("debug diagnostic", contents)
                 self.assertIn("warning diagnostic", contents)
+                self.assertIn("Traceback", contents)
+                self.assertIn("private diagnostic detail", contents)
             finally:
                 for handler in root.handlers[:]:
                     if getattr(handler, "_clerkship_bot_handler", False):
