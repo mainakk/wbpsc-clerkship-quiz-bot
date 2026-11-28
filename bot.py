@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import hashlib
 import logging
 import os
 import random
@@ -35,6 +36,7 @@ DB_PATH = Path(os.getenv("BOT_DB_PATH", str(ROOT / "data" / "bot_state.sqlite3")
 API_ROOT = f"https://api.telegram.org/bot{TOKEN}"
 POLL_SECONDS = 25
 QUIZ_LENGTH = 8
+LOW_BANK_THRESHOLD = 16
 logging.basicConfig(level=os.getenv("LOG_LEVEL", "INFO"), format="%(asctime)s %(levelname)s %(message)s")
 log = logging.getLogger("clerkship_bot")
 
@@ -274,6 +276,19 @@ def start_set(chat_id: int, user_id: int, questions: list[dict[str, Any]], by_id
         if active(conn, user_id):
             send(chat_id, "You already have a set in progress. Answer the current question or use /cancel.")
             return
+        attempted = {row[0] for row in conn.execute(
+            "SELECT DISTINCT question_id FROM attempts WHERE user_id=?", (user_id,)
+        ).fetchall()}
+        remaining = sum(1 for q in questions if str(q["id"]) not in attempted)
+        bank_version = hashlib.sha256(
+            "\n".join(sorted(str(q["id"]) for q in questions)).encode("utf-8")
+        ).hexdigest()[:12]
+        notice_key = f"low_bank_notice:{user_id}:{bank_version}"
+        notify_admin = remaining <= LOW_BANK_THRESHOLD and not conn.execute(
+            "SELECT 1 FROM meta WHERE key=?", (notice_key,)
+        ).fetchone()
+        if notify_admin:
+            conn.execute("INSERT INTO meta(key, value) VALUES (?, ?)", (notice_key, utc_now()))
         selected = choose_set(conn, user_id, questions)
         cur = conn.execute(
             "INSERT INTO sessions(user_id, status, created_at, total) VALUES (?, 'active', ?, ?)",
@@ -286,6 +301,13 @@ def start_set(chat_id: int, user_id: int, questions: list[dict[str, Any]], by_id
                 (session_id, pos, str(q["id"])),
             )
     send(chat_id, f"Starting a mixed set of {len(selected)} questions. I'll show one at a time.")
+    if remaining <= LOW_BANK_THRESHOLD:
+        send(chat_id, f"You have {remaining} questions in this bank that you haven't answered yet. The bot may repeat questions soon.")
+    if notify_admin and ADMIN_ID.isdigit():
+        try:
+            send(int(ADMIN_ID), f"Question bank is running low for learner {user_id}: {remaining} unanswered questions remain. Ask Codex to prepare the next WBPSC Clerkship batch, then update data/question_bank.json and restart the bot.")
+        except Exception:
+            log.exception("Could not send low-bank notice to admin")
     send_question(chat_id, session_id, 0, by_id)
 
 

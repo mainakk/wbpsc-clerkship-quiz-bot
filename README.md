@@ -10,6 +10,7 @@ A local Telegram bot that serves a prebuilt WBPSC Clerkship Part-I bank, grades 
 - Reduces repeats based on the learner's recent attempts.
 - Keeps each Telegram user's history separate.
 - Restricts practice to users approved by the bot owner.
+- Warns the learner and messages the owner once when that learner has 16 or fewer unanswered questions left in the current bank.
 
 ## Requirements
 
@@ -48,7 +49,7 @@ Keep the bot process running. It uses Telegram long polling, so it needs no publ
 
 ## Updating questions
 
-This first version serves the prepared bank. It does not ingest new PDFs yet. A later version can scan a local Google Drive for Desktop folder and prepare new question drafts for review. Automatic AI drafting requires an API key with separate usage billing; ordinary quiz delivery does not.
+This first version serves the prepared bank. It does not ingest new PDFs yet. When a learner has 16 or fewer unanswered questions left, the bot warns them and messages the owner to request a new batch. You can then ask Codex in this chat to prepare the next batch from the Telegram materials, review it, and update `data/question_bank.json`. After the updated bank reaches this laptop (for example, by syncing the repo), restart the bot to load it. Automatic AI drafting inside the bot requires an API key with separate usage billing; ordinary quiz delivery does not.
 
 ## GitHub
 
