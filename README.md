@@ -6,7 +6,7 @@ A local Telegram bot that serves a prebuilt WBPSC Clerkship Part-I bank, grades 
 
 - Gives eight mixed questions one at a time.
 - Uses Telegram inline buttons for answers.
-- Shows the source PDF filename with each question.
+- Shows a shared source PDF once per set, or the source PDF with each question when a set uses multiple files.
 - Shows score, correct answers, and explanations after the set.
 - Reduces repeats based on the learner's recent attempts.
 - Keeps each Telegram user's history separate.

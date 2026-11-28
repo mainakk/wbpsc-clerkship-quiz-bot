@@ -345,12 +345,20 @@ def send_question(chat_id: int, session_id: int, pos: int, by_id: dict[str, dict
             "SELECT question_id FROM session_questions WHERE session_id=? AND position=?",
             (session_id, pos),
         ).fetchone()
+        session_rows = conn.execute(
+            "SELECT question_id FROM session_questions WHERE session_id=? ORDER BY position",
+            (session_id,),
+        ).fetchall()
     if not session or session["status"] != "active" or not row:
         return
     q = by_id[row["question_id"]]
-    source = q.get("source", "Source not recorded")
+    sources = {by_id[item["question_id"]].get("source", "Source not recorded") for item in session_rows}
+    if len(sources) == 1:
+        source_line = f"Source: {next(iter(sources))}\n" if pos == 0 else ""
+    else:
+        source_line = f"Source: {q.get('source', 'Source not recorded')}\n"
     text = (f"{pos + 1}/{session['total']} | {q['section']} - {q['topic']}\n"
-            f"Source: {source}\n\n{q['prompt']}")
+            f"{source_line}\n{q['prompt']}")
     keyboard = []
     for letter, option in q["options"].items():
         label = f"{letter}) {option}"
