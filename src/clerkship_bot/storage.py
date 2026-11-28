@@ -55,11 +55,33 @@ class Database:
                     id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL,
                     question_id TEXT NOT NULL, is_correct INTEGER NOT NULL, attempted_at TEXT NOT NULL
                 );
+                CREATE TABLE IF NOT EXISTS learner_progress(
+                    user_id INTEGER PRIMARY KEY, current_batch INTEGER NOT NULL DEFAULT 0,
+                    highest_unlocked_batch INTEGER NOT NULL DEFAULT 0
+                );
+                CREATE TABLE IF NOT EXISTS admin_actions(
+                    id INTEGER PRIMARY KEY AUTOINCREMENT, actor_user_id INTEGER NOT NULL,
+                    target_user_id INTEGER NOT NULL, command TEXT NOT NULL,
+                    batch_no INTEGER, outcome TEXT NOT NULL, created_at TEXT NOT NULL
+                );
                 """
             )
             columns = {row["name"] for row in conn.execute("PRAGMA table_info(sessions)")}
             if "batch_no" not in columns:
                 conn.execute("ALTER TABLE sessions ADD COLUMN batch_no INTEGER NOT NULL DEFAULT 0")
+            question_columns = {row["name"] for row in conn.execute("PRAGMA table_info(session_questions)")}
+            if "draft" not in question_columns:
+                conn.execute("ALTER TABLE session_questions ADD COLUMN draft TEXT")
+            conn.execute(
+                "UPDATE session_questions SET draft=selected "
+                "WHERE draft IS NULL AND selected IS NOT NULL"
+            )
+            conn.execute(
+                "UPDATE session_questions SET selected=NULL, is_correct=NULL "
+                "WHERE selected IS NOT NULL AND session_id IN "
+                "(SELECT id FROM sessions WHERE status='active')"
+            )
+            conn.execute("UPDATE sessions SET score=0 WHERE status='active'")
             numbering = conn.execute(
                 "SELECT value FROM meta WHERE key='practice_batch_numbering'"
             ).fetchone()
@@ -119,6 +141,14 @@ class Database:
                 (user_id,),
             ).fetchone()
         return row is not None
+
+    def active_sessions(self) -> list[tuple[int, int, int, int]]:
+        with self.connect() as conn:
+            rows = conn.execute(
+                "SELECT id, user_id, batch_no, total FROM sessions "
+                "WHERE status='active' ORDER BY id"
+            ).fetchall()
+        return [(int(row["id"]), int(row["user_id"]), int(row["batch_no"]), int(row["total"])) for row in rows]
 
     def create_session(self, user_id: int, question_ids: list[str], batch_no: int) -> int | None:
         with self.connect() as conn:

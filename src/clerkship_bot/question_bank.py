@@ -39,7 +39,7 @@ def _validate_questions(records: Any, source: Path) -> list[dict[str, Any]]:
     return checked
 
 
-def make_practice_batches(questions: list[dict[str, Any]], quiz_length: int = 8) -> dict[int, list[dict[str, Any]]]:
+def make_practice_batches(questions: list[dict[str, Any]], quiz_length: int = 5) -> dict[int, list[dict[str, Any]]]:
     if quiz_length < 1:
         raise ValueError("quiz_length must be positive")
     batch_count = len(questions) // quiz_length
@@ -59,7 +59,7 @@ def next_practice_batch_number(last_batch: int, batches: dict[int, list[dict[str
 def load_question_bank(
     starter_path: Path,
     pack_dir: Path,
-    quiz_length: int = 8,
+    quiz_length: int = 5,
 ) -> QuestionCatalog:
     starter_data = json.loads(starter_path.read_text(encoding="utf-8"))
     if not isinstance(starter_data, dict):

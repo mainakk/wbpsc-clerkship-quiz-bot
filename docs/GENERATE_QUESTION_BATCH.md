@@ -1,6 +1,6 @@
 # Generate the next question pack
 
-Use the `wbpsc-question-batches` Codex skill when more exam questions are needed or the bot reports that the bank is running low. It creates question packs; the bot creates the learner-facing eight-question batches.
+Use the `wbpsc-question-batches` Codex skill when more exam questions are needed or the bot reports that the bank is running low. It creates question packs; the bot creates learner-facing practice batches using `QUIZ_LENGTH` (five by default).
 
 ## Run the skill
 
@@ -16,9 +16,11 @@ Use the `wbpsc-question-batches` Codex skill when more exam questions are needed
 
 ## How the bot uses a pack
 
-The starter `data/question_bank.json` and added `pack_NNN.json` files form one ordered corpus. Pack numbers identify JSON files only. The bot turns the combined questions into numbered **practice batches** of eight, starting at Batch 1. Practice-batch numbers are a separate sequence from pack numbers.
+The starter `data/question_bank.json` and added `pack_NNN.json` files form one ordered corpus. Pack numbers identify JSON files only. The bot turns the combined questions into numbered **practice batches** of `QUIZ_LENGTH` questions, starting at Batch 1. Practice-batch numbers are a separate sequence from pack numbers.
 
-For example, 50 questions make six complete practice batches plus two pending questions. The bot reports `/batches` as `[1, 6]` and says that two more questions are needed for Batch 7. The next pack appends questions; its first six questions combine with those two pending questions to form Batch 7. Existing batches remain stable as long as earlier packs and their question order are not changed.
+For example, 50 questions make six complete practice batches plus two pending questions. The bot reports the generated range as `[1, 6]` and says that two more questions are needed for Batch 7. The next pack appends questions; its first six questions combine with those two pending questions to form Batch 7. Existing batches remain stable as long as earlier packs and their question order are not changed.
+
+Each learner has an independent checkpoint. `/next` is the only way to unlock the next future batch, one step at a time. `/previous` moves back one step; `/goto N` can jump only to a batch that learner has already unlocked. `/history` displays both the generated range and the learner's unlocked history.
 
 The running bot reloads packs on the next Telegram update. If Codex wrote the pack in the same local repository folder the bot is using, no restart is needed. If the pack is only on GitHub or another computer, sync it into `data/question_packs/` on the bot laptop first.
 

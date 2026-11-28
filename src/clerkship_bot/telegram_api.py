@@ -37,6 +37,12 @@ class TelegramClient:
     def answer_callback(self, callback_id: str, text: str) -> None:
         self.call("answerCallbackQuery", {"callback_query_id": callback_id, "text": text})
 
+    def edit_message_reply_markup(self, chat_id: int, message_id: int, markup: dict[str, Any]) -> None:
+        self.call(
+            "editMessageReplyMarkup",
+            {"chat_id": chat_id, "message_id": message_id, "reply_markup": markup},
+        )
+
     def get_updates(self, offset: int | None, timeout: int) -> list[dict[str, Any]]:
         payload: dict[str, Any] = {
             "timeout": timeout,

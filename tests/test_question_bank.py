@@ -42,11 +42,12 @@ class QuestionBankTests(unittest.TestCase):
         catalog = load_question_bank(
             project_root / "data" / "question_bank.json",
             project_root / "data" / "question_packs",
+            quiz_length=5,
         )
         expected_sections = {"English", "Arithmetic", "General Studies"}
-        self.assertEqual(len(catalog.batches), 6)
-        for batch in catalog.batches.values():
-            self.assertEqual({question["section"] for question in batch}, expected_sections)
+        self.assertEqual(len(catalog.batches), 10)
+        self.assertEqual({question["section"] for question in catalog.questions}, expected_sections)
+        self.assertTrue(all(len(batch) == 5 for batch in catalog.batches.values()))
 
     def test_new_pack_completes_pending_questions_without_renumbering_old_batches(self) -> None:
         with tempfile.TemporaryDirectory() as temp:

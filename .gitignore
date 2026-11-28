@@ -10,4 +10,5 @@ build/
 dist/
 data/bot_state.sqlite3
 data/bot_state.sqlite3-*
+data/*.lock
 logs/

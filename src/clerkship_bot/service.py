@@ -59,87 +59,214 @@ class QuizBot:
             if not self._allowed(user_id):
                 self.telegram.send_message(chat_id, f"Access is not enabled yet. Send your ID ({user_id}) to the bot owner.")
                 return
-            self.telegram.send_message(
-                chat_id,
+            help_text = (
                 "WBPSC Clerkship Practice Bot\n\n"
-                "/next - start your next 8-question batch\n"
-                "/batch <number> - jump to a numbered batch\n"
-                "/batches - show the available batch-number range\n"
-                "/previous - repeat your last completed batch\n"
+                f"/next - start your next {self.settings.quiz_length}-question batch\n"
+                "/goto <number> - revisit an unlocked batch\n"
+                "/history - show the available batch range and your progress\n"
+                "/previous - move back one batch\n"
                 "/stats - see your practice totals\n"
                 "/cancel - cancel an open set\n"
                 "/myid - show your Telegram ID\n"
                 "/help - show this menu\n\n"
-                "Choose an option button for each question. Answers and explanations appear at the end.",
+                "Choose an option for each question, change selections if needed, then press Submit batch. "
+                "Answers and explanations appear after submission."
             )
+            if self._admin(user_id):
+                help_text += ("\n\nAdmin: /admin_history <ID>, /admin_next <ID>, "
+                              "/admin_previous <ID>, /admin_goto <ID> <number>")
+            self.telegram.send_message(chat_id, help_text)
+            return
+        if command.startswith("/admin_"):
+            if not self._admin(user_id):
+                self.telegram.send_message(chat_id, "Admin-only command.")
+                return
+            self.handle_admin_command(chat_id, user_id, command, args)
             return
         if not self._allowed(user_id):
             self.telegram.send_message(chat_id, f"Access is not enabled yet. Send your ID ({user_id}) to the bot owner.")
         elif command == "/next":
             self.start_next(chat_id, user_id)
-        elif command == "/batch":
+        elif command == "/goto":
             self.start_numbered_batch(chat_id, user_id, args)
-        elif command == "/batches":
-            self.list_batches(chat_id)
+        elif command == "/history":
+            self.list_batches(chat_id, user_id)
         elif command == "/previous":
-            self.repeat_previous(chat_id, user_id)
+            self.go_previous(chat_id, user_id)
         elif command == "/cancel":
             self.cancel_set(chat_id, user_id)
         elif command == "/stats":
             self.show_stats(chat_id, user_id)
         else:
-            self.telegram.send_message(chat_id, "Use /next, /batch <number>, /batches, /previous, /stats, or /help.")
+            self.telegram.send_message(chat_id, "Use /next, /goto <number>, /history, /previous, /stats, or /help.")
 
-    def start_next(self, chat_id: int, user_id: int) -> None:
+    def start_next(self, chat_id: int, user_id: int) -> int | None:
+        if self.database.has_active_session(user_id):
+            self.telegram.send_message(chat_id, "You already have a batch in progress. Answer the current question or use /cancel.")
+            return None
         if not self.catalog.batches:
             pending = self.catalog.pending_count
             self.telegram.send_message(
                 chat_id,
-                f"No complete 8-question batch is available yet. {pending} question(s) are waiting for "
+                f"No complete {self.settings.quiz_length}-question batch is available yet. {pending} question(s) are waiting for "
                 f"{self.settings.quiz_length - pending} more.",
             )
-            return
-        next_batch = next_practice_batch_number(self._last_completed_batch(user_id), self.catalog.batches)
+            return None
+        current, highest = self._progress(user_id)
+        next_batch = next_practice_batch_number(current if current < highest else highest, self.catalog.batches)
         if next_batch is None:
-            return
-        self.start_batch(chat_id, user_id, next_batch)
+            return None
+        self._save_progress(user_id, next_batch, max(highest, next_batch))
+        return next_batch if self.start_batch(chat_id, user_id, next_batch) else None
 
-    def _last_completed_batch(self, user_id: int) -> int:
+    def _progress(self, user_id: int) -> tuple[int, int]:
         with self.database.connect() as conn:
-            previous = conn.execute(
-                "SELECT batch_no FROM sessions WHERE user_id=? AND status='complete' AND batch_no>0 "
-                "ORDER BY id DESC LIMIT 1", (user_id,),
+            row = conn.execute(
+                "SELECT current_batch, highest_unlocked_batch FROM learner_progress WHERE user_id=?",
+                (user_id,),
             ).fetchone()
-        return int(previous["batch_no"]) if previous else 0
+        return (int(row["current_batch"]), int(row["highest_unlocked_batch"])) if row else (0, 0)
 
-    def start_numbered_batch(self, chat_id: int, user_id: int, args: list[str]) -> None:
-        if len(args) != 1 or not args[0].isdigit():
-            self.telegram.send_message(chat_id, "Use /batch followed by a number, for example /batch 2. See /batches.")
+    def _save_progress(self, user_id: int, current: int, highest: int) -> None:
+        with self.database.connect() as conn:
+            conn.execute(
+                """INSERT INTO learner_progress(user_id, current_batch, highest_unlocked_batch)
+                   VALUES (?, ?, ?)
+                   ON CONFLICT(user_id) DO UPDATE SET
+                   current_batch=excluded.current_batch,
+                   highest_unlocked_batch=MAX(learner_progress.highest_unlocked_batch, excluded.highest_unlocked_batch)""",
+                (user_id, current, highest),
+            )
+
+    def _approved_target(self, target_id: int) -> bool:
+        with self.database.connect() as conn:
+            row = conn.execute(
+                "SELECT allowed FROM users WHERE user_id=?", (target_id,)
+            ).fetchone()
+        return bool(row and row["allowed"])
+
+    def _log_admin_action(
+        self, actor_id: int, target_id: int, command: str,
+        outcome: str, batch_no: int | None = None,
+    ) -> None:
+        with self.database.connect() as conn:
+            conn.execute(
+                "INSERT INTO admin_actions(actor_user_id, target_user_id, command, batch_no, outcome, created_at) "
+                "VALUES (?, ?, ?, ?, ?, ?)",
+                (actor_id, target_id, command, batch_no, outcome, utc_now()),
+            )
+
+    def handle_admin_command(self, admin_chat_id: int, actor_id: int, command: str, args: list[str]) -> None:
+        expected = 2 if command == "/admin_goto" else 1
+        if len(args) != expected or not args[0].isdigit() or (expected == 2 and not args[1].isdigit()):
+            usage = "/admin_goto <telegram-ID> <batch-number>" if expected == 2 else f"{command} <telegram-ID>"
+            self.telegram.send_message(admin_chat_id, f"Use {usage}.")
             return
+        target_id = int(args[0])
+        requested_batch = int(args[1]) if expected == 2 else None
+        if not self._approved_target(target_id):
+            self._log_admin_action(actor_id, target_id, command, "target_not_approved", requested_batch)
+            self.telegram.send_message(admin_chat_id, f"Telegram user {target_id} is not an approved learner.")
+            return
+
+        if command == "/admin_history":
+            current, highest = self._progress(target_id)
+            with self.database.connect() as conn:
+                completed = conn.execute(
+                    "SELECT COUNT(*) FROM sessions WHERE user_id=? AND status='complete'", (target_id,)
+                ).fetchone()[0]
+            active = self.database.has_active_session(target_id)
+            self._log_admin_action(actor_id, target_id, command, "viewed")
+            current_text = str(current) if current else "not started"
+            history = f"[1, {highest}]" if highest else "none"
+            self.telegram.send_message(
+                admin_chat_id,
+                f"Learner {target_id}: current batch {current_text}; unlocked history {history}; "
+                f"completed sessions {completed}; active batch {'yes' if active else 'no'}.",
+            )
+            return
+
+        if command == "/admin_next":
+            started_batch = self.start_next(target_id, target_id)
+        elif command == "/admin_previous":
+            started_batch = self.go_previous(target_id, target_id)
+        elif command == "/admin_goto":
+            started_batch = self.start_numbered_batch(target_id, target_id, [str(requested_batch)])
+        else:
+            self.telegram.send_message(admin_chat_id, "Unknown admin command. Use /help for the admin command list.")
+            return
+
+        outcome = "started" if started_batch is not None else "not_started"
+        self._log_admin_action(actor_id, target_id, command, outcome, started_batch or requested_batch)
+        if started_batch is not None:
+            self.telegram.send_message(
+                admin_chat_id,
+                f"Started Batch {started_batch} for learner {target_id}; the quiz was sent to their Telegram chat.",
+            )
+        else:
+            self.telegram.send_message(
+                admin_chat_id,
+                f"No batch was started for learner {target_id}. Check their bot chat for the reason.",
+            )
+
+    def start_numbered_batch(self, chat_id: int, user_id: int, args: list[str]) -> int | None:
+        if len(args) != 1 or not args[0].isdigit():
+            self.telegram.send_message(chat_id, "Use /goto followed by a number, for example /goto 2. See /history.")
+            return None
         batch_no = int(args[0])
         if batch_no not in self.catalog.batches:
-            self.telegram.send_message(chat_id, f"Batch {batch_no} is not available. Use /batches to see the current range.")
-            return
-        self.start_batch(chat_id, user_id, batch_no)
+            self.telegram.send_message(chat_id, f"Batch {batch_no} is not available. Use /history to see the current range.")
+            return None
+        if self.database.has_active_session(user_id):
+            self.telegram.send_message(chat_id, "You already have a batch in progress. Answer it or use /cancel first.")
+            return None
+        current, highest = self._progress(user_id)
+        if batch_no > highest:
+            if highest:
+                text = (f"Batch {batch_no} is still ahead. You can jump only within unlocked history [1, {highest}]. "
+                        f"Use /next to open Batch {highest + 1}.")
+            else:
+                text = f"Batch {batch_no} is still ahead. No batches are unlocked yet; use /next to open Batch 1."
+            self.telegram.send_message(chat_id, text)
+            return None
+        self._save_progress(user_id, batch_no, highest)
+        return batch_no if self.start_batch(chat_id, user_id, batch_no) else None
 
-    def list_batches(self, chat_id: int) -> None:
+    def list_batches(self, chat_id: int, user_id: int) -> None:
         maximum = max(self.catalog.batches, default=0)
         if maximum:
             lines = [f"Available batch numbers: [1, {maximum}] ({maximum} batches, {self.settings.quiz_length} questions each)."]
         else:
             lines = ["Available batch numbers: none yet."]
+        current, highest = self._progress(user_id)
+        if highest:
+            lines.append(f"Unlocked history: [1, {highest}]. Current batch: {current}.")
+        else:
+            lines.append("Unlocked history: none yet. Use /next to open Batch 1.")
         pending = self.catalog.pending_count
         if pending:
             lines.append(
                 f"Pending questions: {pending}; {self.settings.quiz_length - pending} more will form the next full batch."
             )
-        lines.append("Use /batch <number> to jump, /next for your next batch, or /previous to retry the last completed batch.")
+        lines.append("Use /goto <number> to revisit unlocked history, /next to advance one batch, or /previous to step back.")
         self.telegram.send_message(chat_id, "\n".join(lines))
 
-    def start_batch(self, chat_id: int, user_id: int, batch_no: int, selected: list[dict[str, Any]] | None = None) -> None:
+    def go_previous(self, chat_id: int, user_id: int) -> int | None:
+        if self.database.has_active_session(user_id):
+            self.telegram.send_message(chat_id, "Finish the current batch or use /cancel before moving back.")
+            return None
+        current, highest = self._progress(user_id)
+        if current <= 1:
+            self.telegram.send_message(chat_id, "You are at the first batch. Use /next to begin or continue.")
+            return None
+        previous = current - 1
+        self._save_progress(user_id, previous, highest)
+        return previous if self.start_batch(chat_id, user_id, previous) else None
+
+    def start_batch(self, chat_id: int, user_id: int, batch_no: int, selected: list[dict[str, Any]] | None = None) -> bool:
         if self.database.has_active_session(user_id):
             self.telegram.send_message(chat_id, "You already have a batch in progress. Answer the current question or use /cancel.")
-            return
+            return False
         selected = selected or self.catalog.batches[batch_no]
         attempted: set[str]
         with self.database.connect() as conn:
@@ -151,9 +278,9 @@ class QuizBot:
         session_id = self.database.create_session(user_id, question_ids, batch_no)
         if session_id is None:
             self.telegram.send_message(chat_id, "You already have a batch in progress. Answer it or use /cancel.")
-            return
+            return False
         label = f"Batch {batch_no}" if batch_no else "Previous set"
-        self.telegram.send_message(chat_id, f"Starting {label}: {len(selected)} questions, one at a time.")
+        self.telegram.send_message(chat_id, f"Starting {label}: {len(selected)} questions. Answer them in order.")
         if remaining <= self.settings.low_bank_threshold:
             self.telegram.send_message(
                 chat_id,
@@ -165,11 +292,12 @@ class QuizBot:
                         int(self.settings.admin_id),
                         f"Question bank is running low for learner {user_id}: {remaining} unanswered questions remain. "
                         "Ask Codex to prepare the next question pack and save it under data/question_packs/; "
-                        "the bot will form new 8-question batches automatically.",
+                        f"the bot will form new {self.settings.quiz_length}-question batches automatically.",
                     )
                 except Exception:
                     log.exception("Could not send low-bank notice to admin")
-        self.send_question(chat_id, session_id, 0)
+        self.send_batch_questions(chat_id, session_id)
+        return True
 
     def _claim_low_bank_notice(self, user_id: int) -> bool:
         digest = hashlib.sha256(
@@ -182,34 +310,13 @@ class QuizBot:
             conn.execute("INSERT INTO meta(key, value) VALUES (?, ?)", (key, utc_now()))
         return self.settings.admin_id.isdigit()
 
-    def repeat_previous(self, chat_id: int, user_id: int) -> None:
-        with self.database.connect() as conn:
-            previous = conn.execute(
-                "SELECT id, batch_no FROM sessions WHERE user_id=? AND status='complete' ORDER BY id DESC LIMIT 1",
-                (user_id,),
-            ).fetchone()
-            rows = conn.execute(
-                "SELECT question_id FROM session_questions WHERE session_id=? ORDER BY position",
-                (previous["id"],),
-            ).fetchall() if previous else []
-        if not previous or not rows:
-            self.telegram.send_message(chat_id, "No completed batch to repeat yet. Use /next or /batch <number> first.")
-            return
-        question_ids = [row["question_id"] for row in rows]
-        if any(question_id not in self.catalog.by_id for question_id in question_ids):
-            self.telegram.send_message(chat_id, "That batch's questions are no longer available in the loaded question packs.")
-            return
-        batch_no = int(previous["batch_no"])
-        selected = [self.catalog.by_id[question_id] for question_id in question_ids]
-        self.start_batch(chat_id, user_id, batch_no, selected)
-
     def send_question(self, chat_id: int, session_id: int, position: int) -> None:
         with self.database.connect() as conn:
             session = conn.execute(
                 "SELECT total, status, batch_no FROM sessions WHERE id=?", (session_id,)
             ).fetchone()
             rows = conn.execute(
-                "SELECT question_id FROM session_questions WHERE session_id=? ORDER BY position",
+                "SELECT question_id, draft FROM session_questions WHERE session_id=? ORDER BY position",
                 (session_id,),
             ).fetchall()
         if not session or session["status"] != "active" or position >= len(rows):
@@ -227,11 +334,90 @@ class QuizBot:
             f"{position + 1}/{session['total']} | "
             f"{question['section']} - {question['topic']}\n{source_line}\n{question['prompt']}"
         )
-        keyboard = [
-            [{"text": f"{letter}) {option}"[:64], "callback_data": f"a:{session_id}:{position}:{letter}"}]
+        draft = rows[position]["draft"]
+        keyboard = self._answer_keyboard(question, session_id, position, draft)
+        self.telegram.send_message(chat_id, text, {"inline_keyboard": keyboard})
+
+    @staticmethod
+    def _answer_keyboard(
+        question: dict[str, Any], session_id: int, position: int, draft: str | None,
+    ) -> list[list[dict[str, str]]]:
+        return [
+            [{
+                "text": ((f"✅ {letter}) " if letter == draft else f"{letter}) ") + option)[:64],
+                "callback_data": f"d:{session_id}:{position}:{letter}",
+            }]
             for letter, option in question["options"].items()
         ]
-        self.telegram.send_message(chat_id, text, {"inline_keyboard": keyboard})
+
+    def _answer_callback(self, callback_id: str, text: str) -> None:
+        try:
+            self.telegram.answer_callback(callback_id, text)
+        except Exception:
+            log.exception("Could not acknowledge Telegram callback %s", callback_id)
+
+    def _mark_draft_answer(
+        self, chat_id: int, message_id: int | None, session_id: int, position: int, selected: str,
+    ) -> None:
+        if message_id is None:
+            return
+        with self.database.connect() as conn:
+            row = conn.execute(
+                "SELECT question_id FROM session_questions WHERE session_id=? AND position=?",
+                (session_id, position),
+            ).fetchone()
+        question = self.catalog.by_id.get(row["question_id"]) if row else None
+        if not question:
+            return
+        keyboard = [
+            [{
+                "text": ((f"✅ {letter}) " if letter == selected else f"{letter}) ") + option)[:64],
+                "callback_data": f"d:{session_id}:{position}:{letter}",
+            }]
+            for letter, option in question["options"].items()
+        ]
+        try:
+            self.telegram.edit_message_reply_markup(chat_id, message_id, {"inline_keyboard": keyboard})
+        except Exception:
+            log.exception(
+                "Could not mark selected answer for session %s position %s", session_id, position,
+            )
+
+    def send_batch_questions(self, chat_id: int, session_id: int) -> None:
+        """Preload every question in the batch so answers need no follow-up send."""
+        with self.database.connect() as conn:
+            row = conn.execute(
+                "SELECT total FROM sessions WHERE id=? AND status='active'", (session_id,)
+            ).fetchone()
+        if not row:
+            return
+        for position in range(int(row["total"])):
+            self.send_question(chat_id, session_id, position)
+        self.telegram.send_message(
+            chat_id,
+            f"When you have selected all {row['total']} answers, press Submit batch. "
+            "You can change selections before submitting.",
+            {"inline_keyboard": [[{"text": "Submit batch", "callback_data": f"s:{session_id}"}]]},
+        )
+
+    def resume_active_sessions(self) -> int:
+        """Re-send active private-chat batches after a process restart."""
+        resumed = 0
+        for session_id, user_id, batch_no, _total in self.database.active_sessions():
+            if not self._allowed(user_id):
+                log.warning("Skipping restart recovery for inactive learner %s, session %s", user_id, session_id)
+                continue
+            try:
+                label = f"Batch {batch_no}" if batch_no else "your previous set"
+                self.telegram.send_message(
+                    user_id,
+                    f"The bot restarted while {label} was in progress. Resending it so you can continue.",
+                )
+                self.send_batch_questions(user_id, session_id)
+                resumed += 1
+            except Exception:
+                log.exception("Could not resume session %s for learner %s after restart", session_id, user_id)
+        return resumed
 
     def handle_callback(self, callback: dict[str, Any]) -> None:
         callback_id = callback["id"]
@@ -240,19 +426,24 @@ class QuizBot:
         chat = message.get("chat", {})
         data = callback.get("data", "")
         if not user or chat.get("type") != "private":
-            self.telegram.answer_callback(callback_id, "Use the bot in a private chat.")
+            self._answer_callback(callback_id, "Use the bot in a private chat.")
             return
         user_id = int(user["id"])
         if not self._allowed(user_id):
-            self.telegram.answer_callback(callback_id, "Access is not enabled.")
+            self._answer_callback(callback_id, "Access is not enabled.")
             return
+        parts = data.split(":")
         try:
-            prefix, session_text, position_text, letter = data.split(":")
-            if prefix != "a":
+            prefix = parts[0]
+            if prefix == "s" and len(parts) == 2:
+                self.submit_batch(int(chat["id"]), user_id, callback_id, int(parts[1]))
+                return
+            if prefix not in {"a", "d"} or len(parts) != 4:
                 raise ValueError
-            session_id, position = int(session_text), int(position_text)
-        except ValueError:
-            self.telegram.answer_callback(callback_id, "This button is no longer valid.")
+            session_id, position = int(parts[1]), int(parts[2])
+            letter = parts[3]
+        except (KeyError, TypeError, ValueError):
+            self._answer_callback(callback_id, "This button is no longer valid.")
             return
 
         with self.database.connect() as conn:
@@ -264,37 +455,62 @@ class QuizBot:
                 (session_id, position),
             ).fetchone()
             if not session or session["status"] != "active" or not item or item["selected"] is not None:
-                self.telegram.answer_callback(callback_id, "Already answered or closed.")
-                return
-            answered = conn.execute(
-                "SELECT COUNT(*) FROM session_questions WHERE session_id=? AND selected IS NOT NULL",
-                (session_id,),
-            ).fetchone()[0]
-            if position != answered:
-                self.telegram.answer_callback(callback_id, "Please answer the current question.")
+                self._answer_callback(callback_id, "Already answered or closed.")
                 return
             question = self.catalog.by_id.get(item["question_id"])
             if not question or letter not in question["options"]:
-                self.telegram.answer_callback(callback_id, "Invalid choice.")
+                self._answer_callback(callback_id, "Invalid choice.")
                 return
-            correct = int(letter == question["answer"])
             conn.execute(
-                "UPDATE session_questions SET selected=?, is_correct=? WHERE session_id=? AND position=?",
-                (letter, correct, session_id, position),
+                "UPDATE session_questions SET draft=? WHERE session_id=? AND position=?",
+                (letter, session_id, position),
             )
-            conn.execute("UPDATE sessions SET score=score+? WHERE id=?", (correct, session_id))
-            conn.execute(
-                "INSERT INTO attempts(user_id, question_id, is_correct, attempted_at) VALUES (?, ?, ?, ?)",
-                (user_id, item["question_id"], correct, utc_now()),
-            )
-            answered += 1
-            total, score = int(session["total"]), int(session["score"]) + correct
-        self.telegram.answer_callback(callback_id, "Answer recorded.")
-        if answered < total:
-            self.telegram.send_message(int(chat["id"]), f"Recorded ({answered}/{total}).")
-            self.send_question(int(chat["id"]), session_id, answered)
-        else:
-            self.finish_set(int(chat["id"]), session_id, score, total)
+        self._mark_draft_answer(int(chat["id"]), message.get("message_id"), session_id, position, letter)
+        self._answer_callback(callback_id, f"Draft selected: {letter}")
+
+    def submit_batch(self, chat_id: int, user_id: int, callback_id: str, session_id: int) -> None:
+        with self.database.connect() as conn:
+            session = conn.execute(
+                "SELECT * FROM sessions WHERE id=? AND user_id=?", (session_id, user_id)
+            ).fetchone()
+            rows = conn.execute(
+                "SELECT position, question_id, draft FROM session_questions "
+                "WHERE session_id=? ORDER BY position", (session_id,),
+            ).fetchall()
+            if not session or session["status"] != "active" or not rows:
+                self._answer_callback(callback_id, "This batch is already submitted or closed.")
+                return
+            missing = [int(row["position"]) + 1 for row in rows if not row["draft"]]
+            if missing:
+                self._answer_callback(callback_id, "Select an answer for every question first.")
+                self.telegram.send_message(
+                    chat_id,
+                    "Still unanswered: " + ", ".join(str(position) for position in missing) + ".",
+                )
+                return
+            score = 0
+            for row in rows:
+                question = self.catalog.by_id.get(row["question_id"])
+                if not question:
+                    log.error("Question %s is missing while submitting session %s", row["question_id"], session_id)
+                    self._answer_callback(callback_id, "This batch is temporarily unavailable.")
+                    return
+                selected = str(row["draft"])
+                correct = int(selected == question["answer"])
+                score += correct
+                conn.execute(
+                    "UPDATE session_questions SET selected=?, is_correct=? "
+                    "WHERE session_id=? AND position=?",
+                    (selected, correct, session_id, row["position"]),
+                )
+                conn.execute(
+                    "INSERT INTO attempts(user_id, question_id, is_correct, attempted_at) VALUES (?, ?, ?, ?)",
+                    (user_id, row["question_id"], correct, utc_now()),
+                )
+            total = int(session["total"])
+            conn.execute("UPDATE sessions SET score=? WHERE id=?", (score, session_id))
+        self._answer_callback(callback_id, "Batch submitted.")
+        self.finish_set(chat_id, session_id, score, total)
 
     def finish_set(self, chat_id: int, session_id: int, score: int, total: int) -> None:
         with self.database.connect() as conn:

@@ -28,7 +28,7 @@ class Settings:
     pack_dir: Path
     db_path: Path
     poll_seconds: int = 25
-    quiz_length: int = 8
+    quiz_length: int = 5
     low_bank_threshold: int = 16
     log_level: str = "INFO"
 
@@ -42,7 +42,7 @@ class Settings:
             pack_dir=Path(os.getenv("QUESTION_PACK_DIR", str(root / "data" / "question_packs"))),
             db_path=Path(os.getenv("BOT_DB_PATH", str(root / "data" / "bot_state.sqlite3"))),
             poll_seconds=int(os.getenv("POLL_SECONDS", "25")),
-            quiz_length=int(os.getenv("QUIZ_LENGTH", "8")),
+            quiz_length=int(os.getenv("QUIZ_LENGTH", "5")),
             low_bank_threshold=int(os.getenv("LOW_BANK_THRESHOLD", "16")),
             log_level=os.getenv("LOG_LEVEL", "INFO").upper(),
         )
