@@ -348,7 +348,9 @@ def send_question(chat_id: int, session_id: int, pos: int, by_id: dict[str, dict
     if not session or session["status"] != "active" or not row:
         return
     q = by_id[row["question_id"]]
-    text = f"{pos + 1}/{session['total']} | {q['section']} - {q['topic']}\n\n{q['prompt']}"
+    source = q.get("source", "Source not recorded")
+    text = (f"{pos + 1}/{session['total']} | {q['section']} - {q['topic']}\n"
+            f"Source: {source}\n\n{q['prompt']}")
     keyboard = []
     for letter, option in q["options"].items():
         label = f"{letter}) {option}"
