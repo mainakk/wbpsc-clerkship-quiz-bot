@@ -1,0 +1,6 @@
+[project]
+name = "wbpsc-clerkship-quiz-bot"
+version = "0.1.0"
+description = "Local Telegram quiz bot for WBPSC Clerkship practice"
+requires-python = ">=3.11"
+dependencies = []

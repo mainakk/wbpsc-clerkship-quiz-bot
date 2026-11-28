@@ -1,0 +1,470 @@
+from __future__ import annotations
+
+import json
+import logging
+import os
+import random
+import sqlite3
+import time
+import urllib.error
+import urllib.request
+from contextlib import contextmanager
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Iterator
+
+ROOT = Path(__file__).resolve().parent
+
+
+def load_dotenv(path: Path) -> None:
+    if not path.exists():
+        return
+    for raw in path.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
+
+
+load_dotenv(ROOT / ".env")
+TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
+ADMIN_ID = os.getenv("ADMIN_TELEGRAM_ID", "").strip()
+BANK_PATH = Path(os.getenv("QUESTION_BANK_PATH", str(ROOT / "data" / "question_bank.json")))
+DB_PATH = Path(os.getenv("BOT_DB_PATH", str(ROOT / "data" / "bot_state.sqlite3")))
+API_ROOT = f"https://api.telegram.org/bot{TOKEN}"
+POLL_SECONDS = 25
+QUIZ_LENGTH = 8
+logging.basicConfig(level=os.getenv("LOG_LEVEL", "INFO"), format="%(asctime)s %(levelname)s %(message)s")
+log = logging.getLogger("clerkship_bot")
+
+
+def utc_now() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+@contextmanager
+def db() -> Iterator[sqlite3.Connection]:
+    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+    conn = sqlite3.connect(DB_PATH, timeout=20)
+    conn.row_factory = sqlite3.Row
+    try:
+        yield conn
+        conn.commit()
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
+
+
+def init_db() -> None:
+    with db() as conn:
+        conn.executescript(
+            """
+            CREATE TABLE IF NOT EXISTS meta(key TEXT PRIMARY KEY, value TEXT NOT NULL);
+            CREATE TABLE IF NOT EXISTS users(
+                user_id INTEGER PRIMARY KEY, first_name TEXT NOT NULL DEFAULT '',
+                username TEXT NOT NULL DEFAULT '', allowed INTEGER NOT NULL DEFAULT 0,
+                joined_at TEXT NOT NULL
+            );
+            CREATE TABLE IF NOT EXISTS sessions(
+                id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL,
+                status TEXT NOT NULL, created_at TEXT NOT NULL, finished_at TEXT,
+                score INTEGER NOT NULL DEFAULT 0, total INTEGER NOT NULL
+            );
+            CREATE TABLE IF NOT EXISTS session_questions(
+                session_id INTEGER NOT NULL, position INTEGER NOT NULL, question_id TEXT NOT NULL,
+                selected TEXT, is_correct INTEGER, PRIMARY KEY(session_id, position)
+            );
+            CREATE TABLE IF NOT EXISTS attempts(
+                id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL,
+                question_id TEXT NOT NULL, is_correct INTEGER NOT NULL, attempted_at TEXT NOT NULL
+            );
+            """
+        )
+        if ADMIN_ID.isdigit():
+            conn.execute(
+                """INSERT INTO users(user_id, allowed, joined_at) VALUES (?, 1, ?)
+                   ON CONFLICT(user_id) DO UPDATE SET allowed=1""",
+                (int(ADMIN_ID), utc_now()),
+            )
+
+
+def load_bank(path: Path) -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]]]:
+    data = json.loads(path.read_text(encoding="utf-8"))
+    questions = data.get("questions")
+    if not isinstance(questions, list) or not questions:
+        raise ValueError(f"No questions found in {path}")
+    by_id: dict[str, dict[str, Any]] = {}
+    for q in questions:
+        needed = ("id", "section", "topic", "prompt", "options", "answer", "explanation")
+        if any(field not in q for field in needed) or q["answer"] not in q["options"]:
+            raise ValueError(f"Invalid question record: {q!r}")
+        by_id[str(q["id"])] = q
+    return questions, by_id
+
+
+def api(method: str, payload: dict[str, Any]) -> Any:
+    body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+    request = urllib.request.Request(
+        f"{API_ROOT}/{method}", data=body,
+        headers={"Content-Type": "application/json"}, method="POST"
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=POLL_SECONDS + 15) as response:
+            result = json.loads(response.read().decode("utf-8"))
+    except urllib.error.URLError as exc:
+        raise RuntimeError(f"Telegram request failed: {exc}") from exc
+    if not result.get("ok"):
+        raise RuntimeError(f"Telegram API error in {method}: {result}")
+    return result.get("result")
+
+
+def send(chat_id: int, text: str, markup: dict[str, Any] | None = None) -> None:
+    payload: dict[str, Any] = {"chat_id": chat_id, "text": text}
+    if markup is not None:
+        payload["reply_markup"] = markup
+    api("sendMessage", payload)
+
+
+def admin(user_id: int) -> bool:
+    return ADMIN_ID.isdigit() and user_id == int(ADMIN_ID)
+
+
+def ensure_user(user: dict[str, Any]) -> None:
+    with db() as conn:
+        conn.execute(
+            """INSERT INTO users(user_id, first_name, username, allowed, joined_at)
+               VALUES (?, ?, ?, ?, ?)
+               ON CONFLICT(user_id) DO UPDATE SET
+                 first_name=excluded.first_name, username=excluded.username""",
+            (int(user["id"]), user.get("first_name", ""), user.get("username", ""),
+             int(admin(int(user["id"]))), utc_now()),
+        )
+
+
+def is_allowed(user_id: int) -> bool:
+    if admin(user_id):
+        return True
+    with db() as conn:
+        row = conn.execute("SELECT allowed FROM users WHERE user_id=?", (user_id,)).fetchone()
+    return bool(row and row["allowed"])
+
+
+def approve(user_id: int) -> None:
+    with db() as conn:
+        conn.execute(
+            """INSERT INTO users(user_id, allowed, joined_at) VALUES (?, 1, ?)
+               ON CONFLICT(user_id) DO UPDATE SET allowed=1""",
+            (user_id, utc_now()),
+        )
+
+
+def offset_get() -> int | None:
+    with db() as conn:
+        row = conn.execute("SELECT value FROM meta WHERE key='update_offset'").fetchone()
+    return int(row["value"]) if row else None
+
+
+def offset_set(value: int) -> None:
+    with db() as conn:
+        conn.execute(
+            """INSERT INTO meta(key, value) VALUES ('update_offset', ?)
+               ON CONFLICT(key) DO UPDATE SET value=excluded.value""",
+            (str(value),),
+        )
+
+
+def command_parts(text: str) -> tuple[str, list[str]]:
+    parts = text.strip().split()
+    return (parts[0].split("@", 1)[0].lower(), parts[1:]) if parts else ("", [])
+
+
+def handle_message(message: dict[str, Any], questions: list[dict[str, Any]], by_id: dict[str, dict[str, Any]]) -> None:
+    chat, user, text = message.get("chat", {}), message.get("from", {}), message.get("text", "")
+    if chat.get("type") != "private" or not user or not text:
+        return
+    ensure_user(user)
+    user_id, chat_id = int(user["id"]), int(chat["id"])
+    command, args = command_parts(text)
+
+    if command in ("/id", "/myid"):
+        send(chat_id, f"Your Telegram user ID is {user_id}.")
+        return
+    if command == "/allow":
+        if not admin(user_id):
+            send(chat_id, "Only the bot owner can approve a user.")
+        elif not args or not args[0].isdigit():
+            send(chat_id, "Use /allow followed by the learner's numeric Telegram ID.")
+        else:
+            approve(int(args[0]))
+            send(chat_id, f"Access enabled for Telegram user {args[0]}.")
+        return
+    if command in ("/start", "/help"):
+        if not is_allowed(user_id):
+            send(chat_id, f"Access is not enabled yet. Send your ID ({user_id}) to the bot owner.")
+            return
+        send(chat_id, "WBPSC Clerkship Practice Bot\n\n"
+             "/next - start an 8-question mixed set\n"
+             "/stats - see your practice totals\n"
+             "/cancel - cancel an open set\n"
+             "/myid - show your Telegram ID\n"
+             "/help - show this menu\n\n"
+             "Choose an option button for each question. Answers and explanations appear at the end.")
+        return
+    if not is_allowed(user_id):
+        send(chat_id, f"Access is not enabled yet. Send your ID ({user_id}) to the bot owner.")
+    elif command == "/next":
+        start_set(chat_id, user_id, questions, by_id)
+    elif command == "/cancel":
+        cancel_set(chat_id, user_id)
+    elif command == "/stats":
+        show_stats(chat_id, user_id)
+    else:
+        send(chat_id, "Use /next to start a quiz, /stats for results, or /help for commands.")
+
+
+def active(conn: sqlite3.Connection, user_id: int) -> sqlite3.Row | None:
+    return conn.execute(
+        "SELECT * FROM sessions WHERE user_id=? AND status='active' ORDER BY id DESC LIMIT 1",
+        (user_id,),
+    ).fetchone()
+
+
+def choose_set(conn: sqlite3.Connection, user_id: int, questions: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    recent = {r["question_id"] for r in conn.execute(
+        "SELECT question_id FROM attempts WHERE user_id=? ORDER BY id DESC LIMIT 40", (user_id,)
+    ).fetchall()}
+    fresh = [q for q in questions if str(q["id"]) not in recent]
+    pool = fresh if len(fresh) >= QUIZ_LENGTH else questions
+    patterns = [
+        {"English": 2, "Arithmetic": 3, "General Studies": 3},
+        {"English": 3, "Arithmetic": 2, "General Studies": 3},
+        {"English": 2, "Arithmetic": 2, "General Studies": 4},
+    ]
+    completed = conn.execute(
+        "SELECT COUNT(*) AS n FROM sessions WHERE user_id=? AND status='complete'", (user_id,)
+    ).fetchone()["n"]
+    quotas = patterns[completed % len(patterns)]
+    rng = random.SystemRandom()
+    chosen: list[dict[str, Any]] = []
+    chosen_ids: set[str] = set()
+    for section, quota in quotas.items():
+        candidates = [q for q in pool if q["section"] == section]
+        rng.shuffle(candidates)
+        for q in candidates[:quota]:
+            chosen.append(q)
+            chosen_ids.add(str(q["id"]))
+    rest = [q for q in pool if str(q["id"]) not in chosen_ids]
+    rng.shuffle(rest)
+    for q in rest[: max(0, QUIZ_LENGTH - len(chosen))]:
+        chosen.append(q)
+        chosen_ids.add(str(q["id"]))
+    if len(chosen) < QUIZ_LENGTH:
+        rest = [q for q in questions if str(q["id"]) not in chosen_ids]
+        rng.shuffle(rest)
+        chosen.extend(rest[: QUIZ_LENGTH - len(chosen)])
+    rng.shuffle(chosen)
+    return chosen[:QUIZ_LENGTH]
+
+
+def start_set(chat_id: int, user_id: int, questions: list[dict[str, Any]], by_id: dict[str, dict[str, Any]]) -> None:
+    with db() as conn:
+        if active(conn, user_id):
+            send(chat_id, "You already have a set in progress. Answer the current question or use /cancel.")
+            return
+        selected = choose_set(conn, user_id, questions)
+        cur = conn.execute(
+            "INSERT INTO sessions(user_id, status, created_at, total) VALUES (?, 'active', ?, ?)",
+            (user_id, utc_now(), len(selected)),
+        )
+        session_id = int(cur.lastrowid)
+        for pos, q in enumerate(selected):
+            conn.execute(
+                "INSERT INTO session_questions(session_id, position, question_id) VALUES (?, ?, ?)",
+                (session_id, pos, str(q["id"])),
+            )
+    send(chat_id, f"Starting a mixed set of {len(selected)} questions. I'll show one at a time.")
+    send_question(chat_id, session_id, 0, by_id)
+
+
+def send_question(chat_id: int, session_id: int, pos: int, by_id: dict[str, dict[str, Any]]) -> None:
+    with db() as conn:
+        session = conn.execute("SELECT total, status FROM sessions WHERE id=?", (session_id,)).fetchone()
+        row = conn.execute(
+            "SELECT question_id FROM session_questions WHERE session_id=? AND position=?",
+            (session_id, pos),
+        ).fetchone()
+    if not session or session["status"] != "active" or not row:
+        return
+    q = by_id[row["question_id"]]
+    text = f"{pos + 1}/{session['total']} | {q['section']} - {q['topic']}\n\n{q['prompt']}"
+    keyboard = []
+    for letter, option in q["options"].items():
+        label = f"{letter}) {option}"
+        keyboard.append([{"text": label[:64], "callback_data": f"a:{session_id}:{pos}:{letter}"}])
+    send(chat_id, text, {"inline_keyboard": keyboard})
+
+
+def handle_callback(callback: dict[str, Any], by_id: dict[str, dict[str, Any]]) -> None:
+    callback_id = callback["id"]
+    user, message, data = callback.get("from", {}), callback.get("message", {}), callback.get("data", "")
+    chat = message.get("chat", {})
+    if not user or chat.get("type") != "private":
+        api("answerCallbackQuery", {"callback_query_id": callback_id, "text": "Use the bot in a private chat."})
+        return
+    user_id = int(user["id"])
+    if not is_allowed(user_id):
+        api("answerCallbackQuery", {"callback_query_id": callback_id, "text": "Access is not enabled."})
+        return
+    try:
+        prefix, sid_text, pos_text, letter = data.split(":")
+        if prefix != "a":
+            raise ValueError()
+        session_id, pos = int(sid_text), int(pos_text)
+    except ValueError:
+        api("answerCallbackQuery", {"callback_query_id": callback_id, "text": "This button is no longer valid."})
+        return
+
+    with db() as conn:
+        session = conn.execute(
+            "SELECT * FROM sessions WHERE id=? AND user_id=?", (session_id, user_id)
+        ).fetchone()
+        item = conn.execute(
+            "SELECT * FROM session_questions WHERE session_id=? AND position=?",
+            (session_id, pos),
+        ).fetchone()
+        if not session or session["status"] != "active" or not item or item["selected"] is not None:
+            api("answerCallbackQuery", {"callback_query_id": callback_id, "text": "Already answered or closed."})
+            return
+        answered = conn.execute(
+            "SELECT COUNT(*) FROM session_questions WHERE session_id=? AND selected IS NOT NULL",
+            (session_id,),
+        ).fetchone()[0]
+        if pos != answered:
+            api("answerCallbackQuery", {"callback_query_id": callback_id, "text": "Please answer the current question."})
+            return
+        q = by_id[item["question_id"]]
+        if letter not in q["options"]:
+            api("answerCallbackQuery", {"callback_query_id": callback_id, "text": "Invalid choice."})
+            return
+        correct = int(letter == q["answer"])
+        conn.execute(
+            "UPDATE session_questions SET selected=?, is_correct=? WHERE session_id=? AND position=?",
+            (letter, correct, session_id, pos),
+        )
+        conn.execute("UPDATE sessions SET score=score+? WHERE id=?", (correct, session_id))
+        conn.execute(
+            "INSERT INTO attempts(user_id, question_id, is_correct, attempted_at) VALUES (?, ?, ?, ?)",
+            (user_id, item["question_id"], correct, utc_now()),
+        )
+        answered += 1
+        total, score = int(session["total"]), int(session["score"]) + correct
+    api("answerCallbackQuery", {"callback_query_id": callback_id, "text": "Answer recorded."})
+    if answered < total:
+        send(int(chat["id"]), f"Recorded ({answered}/{total}).")
+        send_question(int(chat["id"]), session_id, answered, by_id)
+    else:
+        finish_set(int(chat["id"]), session_id, by_id, score, total)
+
+
+def finish_set(chat_id: int, session_id: int, by_id: dict[str, dict[str, Any]], score: int, total: int) -> None:
+    with db() as conn:
+        conn.execute(
+            "UPDATE sessions SET status='complete', finished_at=? WHERE id=?",
+            (utc_now(), session_id),
+        )
+        rows = conn.execute(
+            "SELECT position, question_id, selected, is_correct FROM session_questions "
+            "WHERE session_id=? ORDER BY position",
+            (session_id,),
+        ).fetchall()
+    lines = [f"Set complete: {score}/{total} correct."]
+    for row in rows:
+        q = by_id[row["question_id"]]
+        letter = q["answer"]
+        mark = "Correct" if row["is_correct"] else "Not quite"
+        lines.append(
+            f"{row['position'] + 1}. {mark}. Your answer: {row['selected']}; "
+            f"correct: {letter}) {q['options'][letter]}\n{q['explanation']}"
+        )
+    chunk = ""
+    for line in lines:
+        if len(chunk) + len(line) + 2 > 3900:
+            send(chat_id, chunk)
+            chunk = ""
+        chunk += ("\n\n" if chunk else "") + line
+    if chunk:
+        send(chat_id, chunk)
+
+
+def cancel_set(chat_id: int, user_id: int) -> None:
+    with db() as conn:
+        session = active(conn, user_id)
+        if not session:
+            send(chat_id, "You don't have a set in progress.")
+            return
+        conn.execute(
+            "UPDATE sessions SET status='cancelled', finished_at=? WHERE id=?",
+            (utc_now(), session["id"]),
+        )
+    send(chat_id, "Set cancelled. Previously submitted answers remain in your history.")
+
+
+def show_stats(chat_id: int, user_id: int) -> None:
+    with db() as conn:
+        totals = conn.execute(
+            "SELECT COUNT(*) AS attempts, COALESCE(SUM(is_correct),0) AS correct "
+            "FROM attempts WHERE user_id=?", (user_id,)
+        ).fetchone()
+        rounds = conn.execute(
+            "SELECT COUNT(*) AS n FROM sessions WHERE user_id=? AND status='complete'", (user_id,)
+        ).fetchone()["n"]
+    accuracy = 100 * totals["correct"] / totals["attempts"] if totals["attempts"] else 0
+    send(chat_id, f"Completed sets: {rounds}\nQuestions answered: {totals['attempts']}\n"
+         f"Correct: {totals['correct']}\nAccuracy: {accuracy:.1f}%")
+
+
+def handle_update(update: dict[str, Any], questions: list[dict[str, Any]], by_id: dict[str, dict[str, Any]]) -> None:
+    if "message" in update:
+        handle_message(update["message"], questions, by_id)
+    elif "callback_query" in update:
+        handle_callback(update["callback_query"], by_id)
+
+
+def main() -> None:
+    if not TOKEN:
+        raise SystemExit("Set TELEGRAM_BOT_TOKEN in the local .env file first.")
+    if not BANK_PATH.exists():
+        raise SystemExit(f"Question bank not found: {BANK_PATH}")
+    questions, by_id = load_bank(BANK_PATH)
+    init_db()
+    log.info("Loaded %d questions. Starting Telegram long polling.", len(questions))
+    offset = offset_get()
+    while True:
+        try:
+            payload: dict[str, Any] = {
+                "timeout": POLL_SECONDS,
+                "allowed_updates": ["message", "callback_query"],
+            }
+            if offset is not None:
+                payload["offset"] = offset
+            updates = api("getUpdates", payload) or []
+            for update in updates:
+                try:
+                    handle_update(update, questions, by_id)
+                except Exception:
+                    log.exception("Could not process update %s", update.get("update_id"))
+                offset = int(update["update_id"]) + 1
+                offset_set(offset)
+        except KeyboardInterrupt:
+            log.info("Bot stopped.")
+            return
+        except Exception:
+            log.exception("Polling failed; retrying in five seconds.")
+            time.sleep(5)
+
+
+if __name__ == "__main__":
+    main()
