@@ -5,7 +5,7 @@ import unittest
 import urllib.error
 from unittest.mock import patch
 
-from clerkship_bot.telegram_api import TelegramClient
+from clerkship_bot.telegram_api import TelegramClient, TelegramNetworkError
 
 
 class FakeResponse:
@@ -56,6 +56,22 @@ class TelegramApiTests(unittest.TestCase):
             logger.removeHandler(handler)
 
         self.assertEqual(stream.getvalue(), "")
+
+    def test_read_timeout_is_classified_as_retryable_network_failure(self) -> None:
+        client = TelegramClient("secret-token", timeout=1)
+        stream = io.StringIO()
+        handler = logging.StreamHandler(stream)
+        logger = logging.getLogger("clerkship_bot.telegram_api")
+        logger.addHandler(handler)
+        logger.setLevel(logging.INFO)
+        try:
+            with patch("urllib.request.urlopen", side_effect=TimeoutError()):
+                with self.assertRaisesRegex(TelegramNetworkError, "timed out in getUpdates"):
+                    client.get_updates(None, 25)
+        finally:
+            logger.removeHandler(handler)
+
+        self.assertIn("outcome=network_timeout", stream.getvalue())
 
     def test_stale_callback_http_400_is_logged_without_raising(self) -> None:
         client = TelegramClient("secret-token", timeout=1)

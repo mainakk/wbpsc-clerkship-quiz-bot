@@ -626,7 +626,7 @@ class QuizBot:
             self.handle_callback(update["callback_query"])
 
     def report_error(self, update: dict[str, Any], reference: int, error: Exception) -> None:
-        """Send safe user/admin notices; detailed tracebacks stay in the local console."""
+        """Send safe user/admin notices; detailed tracebacks stay in the local log."""
         message = update.get("message") or update.get("callback_query", {}).get("message", {})
         chat = message.get("chat", {})
         user = update.get("message", {}).get("from") or update.get("callback_query", {}).get("from", {})
@@ -645,8 +645,8 @@ class QuizBot:
                 self.telegram.send_message(
                     int(self.settings.admin_id),
                     f"The bot encountered an error on Telegram update {reference} "
-                    f"({type(error).__name__}) for learner {user_id or 'unknown'}. Check the VS Code terminal running the bot; "
-                    "it contains the traceback. The learner was given this reference number.",
+                    f"({type(error).__name__}) for learner {user_id or 'unknown'}. Check the local diagnostic log; "
+                    "it contains the details. The learner was given this reference number.",
                 )
             except Exception:
                 log.exception("Could not send admin error notice for update %s", reference)

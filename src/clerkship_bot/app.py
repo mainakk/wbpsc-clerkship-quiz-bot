@@ -12,7 +12,7 @@ from .logging_setup import configure_logging
 from .process_lock import SingleInstanceLock
 from .service import QuizBot
 from .storage import Database
-from .telegram_api import TelegramClient
+from .telegram_api import TelegramClient, TelegramNetworkError
 
 log = logging.getLogger(__name__)
 
@@ -61,7 +61,13 @@ def main() -> None:
                                 log.exception("Could not reload question packs; keeping the last valid catalog.")
                             bot.handle_update(update)
                         except Exception as exc:
-                            log.exception("Could not process update %s", update.get("update_id"))
+                            if isinstance(exc, TelegramNetworkError):
+                                log.warning(
+                                    "Could not process update %s because Telegram transport failed: %s",
+                                    update.get("update_id"), exc,
+                                )
+                            else:
+                                log.exception("Could not process update %s", update.get("update_id"))
                             bot.report_error(update, int(update["update_id"]), exc)
                         offset = int(update["update_id"]) + 1
                         database.offset_set(offset)
@@ -72,6 +78,9 @@ def main() -> None:
                 except KeyboardInterrupt:
                     log.info("Bot stopped.")
                     return
+                except TelegramNetworkError as exc:
+                    log.warning("Telegram polling transport failed: %s; retrying in five seconds.", exc)
+                    time.sleep(5)
                 except Exception:
                     log.exception("Polling failed; retrying in five seconds.")
                     time.sleep(5)

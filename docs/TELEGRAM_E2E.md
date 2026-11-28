@@ -69,7 +69,7 @@ Keep the console at warning/error level during normal operation. For a timing in
 
 ```powershell
 $logPath = 'logs/staging-clerkship_bot.log'
-Select-String -Path $logPath -Pattern 'telegram_api|telegram_update|network_error|traceback' |
+Select-String -Path $logPath -Pattern 'telegram_api|telegram_update|network_error|network_timeout|traceback' |
     Select-Object -Last 100
 ```
 
@@ -96,7 +96,7 @@ Interpretation:
 - A long `editMessageReplyMarkup` duration points to Telegram/network delay while the selected mark is updated.
 - A short API duration but long `telegram_update` duration points to local database/service work.
 - A stale or expired callback query is recorded as `outcome=stale_callback` without a traceback; other HTTP failures remain warnings and should be investigated.
-- A `network_error` record should be correlated with the update and retry logs; it does not by itself prove that an update was lost.
+- A `network_error` or `network_timeout` record should be correlated with the update and retry logs; it does not by itself prove that an update was lost.
 
 ## Local repeatability checks
 

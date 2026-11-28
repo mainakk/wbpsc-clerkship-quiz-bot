@@ -39,8 +39,8 @@ After a learner submits a batch, the result message offers **Yes** or **No** but
 - Run unit tests with `python -m unittest discover -s tests -v`.
 - Keep runtime dependencies empty unless a real runtime need is established. Telegram polling uses the Python standard library.
 - The bot reloads question packs when Telegram updates arrive. A new local pack is active on the next update; no restart is needed. Invalid packs and duplicate question IDs are logged and skipped.
-- Unexpected per-update exceptions must be logged with a traceback to the console, reported to the learner with a safe reference ID, and sent to the owner as a Telegram notice. Never expose exception text or credentials to learners. Telegram/network outages may prevent bot-side notices; log and retry them.
-- Detailed application records and tracebacks go to the rotating local log under `logs/`; keep the terminal at warning/error level for normal operation. Use `LOG_LEVEL=DEBUG` only when investigating timing or update behavior, and never commit or share the log without checking it for operational details.
+- Expected Telegram transport failures must be classified, logged as concise retryable warnings, and retried without learner-facing exception details. Unexpected per-update exceptions must be logged with a traceback to the rotating local log, reported to the learner with a safe reference ID, and sent to the owner as a Telegram notice. Never expose exception text or credentials to learners. Telegram/network outages may prevent bot-side notices; log and retry them.
+- The terminal shows short warning/error summaries only; tracebacks and detailed application records go to the rotating local log under `logs/`. Use `LOG_LEVEL=DEBUG` only when investigating timing or update behavior, and never commit or share the log without checking it for operational details.
 
 ## Data and secrets
 

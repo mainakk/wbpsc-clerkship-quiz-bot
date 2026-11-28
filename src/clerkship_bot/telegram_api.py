@@ -12,6 +12,10 @@ from typing import Any
 log = logging.getLogger(__name__)
 
 
+class TelegramNetworkError(RuntimeError):
+    """A transport failure that the application can retry safely."""
+
+
 class TelegramClient:
     def __init__(self, token: str, timeout: int = 40):
         self.api_root = f"https://api.telegram.org/bot{token}"
@@ -50,10 +54,14 @@ class TelegramClient:
                 method, exc.code, elapsed_ms,
             )
             raise RuntimeError(f"Telegram HTTP error {exc.code} in {method}") from exc
-        except urllib.error.URLError as exc:
+        except TimeoutError as exc:
+            elapsed_ms = (time.perf_counter() - started) * 1000
+            log.warning("telegram_api method=%s outcome=network_timeout duration_ms=%.1f", method, elapsed_ms)
+            raise TelegramNetworkError(f"Telegram request timed out in {method}") from exc
+        except (urllib.error.URLError, OSError) as exc:
             elapsed_ms = (time.perf_counter() - started) * 1000
             log.warning("telegram_api method=%s outcome=network_error duration_ms=%.1f", method, elapsed_ms)
-            raise RuntimeError(f"Telegram request failed: {exc}") from exc
+            raise TelegramNetworkError(f"Telegram network request failed in {method}") from exc
         elapsed_ms = (time.perf_counter() - started) * 1000
         if not result.get("ok"):
             log.warning("telegram_api method=%s outcome=api_error duration_ms=%.1f", method, elapsed_ms)

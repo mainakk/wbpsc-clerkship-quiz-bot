@@ -391,7 +391,7 @@ class QuizServiceTests(unittest.TestCase):
             admin_notice = next(text for chat_id, text, _ in telegram.messages if chat_id == 100)
             self.assertIn("contact the bot owner", learner_notice)
             self.assertIn("9876", learner_notice)
-            self.assertIn("VS Code terminal", admin_notice)
+            self.assertIn("diagnostic log", admin_notice)
             self.assertIn("ValueError", admin_notice)
             self.assertNotIn("private diagnostic text", learner_notice + admin_notice)
 
